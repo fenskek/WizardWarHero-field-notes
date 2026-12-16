@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For your AI · Wizard War Hero field notes</title>
+<meta name="description" content="Hand this site to your AI assistant: a prompt, a plain-text version of every page and starter files it can copy into your own game project.">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/plain" href="llms-full.txt" title="The whole site as plain text">
+</head>
+<body>
+<main class="sheet">
+<header class="topbar">
+  <a class="home" href="index.html">Wizard War Hero · Field Notes</a>
+  <nav aria-label="Topics">
+    <a href="index.html">Start</a>
+    <span class="navgroup"><span class="navlabel">The game</span> <a href="story.html">Story</a> <a href="missions.html">Missions</a> <a href="limits.html">Known limits</a> <a href="next.html">Next</a></span>
+    <span class="navgroup"><span class="navlabel">The method</span> <a href="sessions.html">Sessions</a> <a href="rules.html">Memory &amp; rules</a> <a href="critic.html">Critic</a> <a href="reviews.html">Review pages</a> <a href="tripo.html">Tripo</a> <a href="testing.html">Testing</a> <a href="art.html">Art</a> <a href="levels.html">Levels</a> <a href="audio.html">Audio</a> <a href="words.html">Words</a> <a href="ai.html" aria-current="page">For your AI</a></span>
+  </nav>
+</header>
+
+<h1>For Your AI</h1>
+<p class="kicker">Give your assistant this link and a prompt, and let it use these lessons to improve your own pipeline</p>
+
+<p class="lede">This site was written for people, but you don't have to read it all yourself. Your AI
+assistant can read it, look at your project, and suggest which of these habits fit your game. Claude Code,
+Cursor, ChatGPT and the like all work. This page gives it what it needs: one prompt, a plain-text copy of the
+whole site, and starter files it can copy and adapt.</p>
+
+<h2>The short way</h2>
+<p>Open your assistant in your game's project folder and paste this:</p>
+<pre><code>Read https://fenskek.github.io/WizardWarHero-field-notes/llms-full.txt. It's one
+developer's field notes on making a game with Claude Code sessions, an AI critic,
+AI-generated models and a lot of hard-won rules.
+
+Then look at my project: its files, any CLAUDE.md or agent rules, how tests and
+engine runs work, and how art gets made and checked. Ask me up to five short
+questions about anything you can't tell from the files (how many AI sessions I run
+at once, what keeps going wrong, what I'm proudest of).
+
+Then give me:
+1. The three changes from those notes that would help my project most right now,
+   each with the lesson it comes from, what it fixes for me, and the first small
+   step. Prefer lessons marked [Tried] over [To try].
+2. Anything in the notes that does NOT fit my project, and why.
+3. A draft of the first change (usually a CLAUDE.md or a hand-over note template),
+   adapted to my engine, folders and machine. Don't copy their game's specifics.
+
+Don't change any files until I've said which changes I want.</code></pre>
+
+<h2>Files made for machines</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td><a href="llms.txt">llms.txt</a></td><td>A short index of the site in the <code>llms.txt</code> convention: what it is and one line per page.</td></tr>
+<tr><td><a href="llms-full.txt">llms-full.txt</a></td><td>Every page in reading order as markdown, in one file. This is what the prompt points at.</td></tr>
+<tr><td><a href="kit/CLAUDE.md">kit/CLAUDE.md</a></td><td>The project's rules for every session, boiled down. Adapt the paths and numbers.</td></tr>
+<tr><td><a href="kit/game-critic.md">kit/game-critic.md</a></td><td>A critic subagent for Claude Code (<code>.claude/agents/</code>): harsh, read-only, scores against named games.</td></tr>
+<tr><td><a href="kit/handover-template.md">kit/handover-template.md</a></td><td>The hand-over note every session keeps, so a cut-off session can be resumed.</td></tr>
+<tr><td><a href="kit/feedback-note-example.md">kit/feedback-note-example.md</a></td><td>A memory note in the shape that works: the rule, why, and how to apply it.</td></tr>
+<tr><td><a href="kit/quit-timer.gd">kit/quit-timer.gd</a></td><td>The one line that stops a hung Godot test run from holding the graphics card.</td></tr>
+</tbody>
+</table></div>
+
+<h2>What to adopt first</h2>
+<p>In the order we'd recommend them to a small team or a solo developer starting out with AI help:</p>
+<ol>
+  <li><strong>A rules file with reasons</strong> (<a href="rules.html">Memory &amp; rules</a>). Every correction is written once, with the story behind it.</li>
+  <li><strong>Hand-over notes</strong> (<a href="sessions.html">Sessions</a>). Sessions get cut off without warning, and a note written before each long step saves the work.</li>
+  <li><strong>Commit every day</strong>, even mid-work, as a local checkpoint (see the lesson below).</li>
+  <li><strong>A critic with a round cap</strong> (<a href="critic.html">Critic</a>). Brief it blind, keep the camera shots fixed, and stop when the score stops rising.</li>
+  <li><strong>Picture-review pages for decisions</strong> (<a href="reviews.html">Review pages</a>). Once several sessions are running, you are the bottleneck.</li>
+  <li><strong>A run gate and quit timers</strong> (<a href="testing.html">Testing</a>), but only once you run more than one or two engine instances at a time.</li>
+</ol>
+
+<h2>Two lessons from our own review</h2>
+<p>We had an AI review this site against the project in December. Two findings are worth passing on before you copy anything.</p>
+
+<article class="lesson doing" id="commit-daily">
+  <div class="head"><h3>Commit every day, even mid-work</h3><span class="tag doing">Doing</span></div>
+  <dl>
+    <dt>Problem</dt><dd>With many sessions sharing one checkout and a rule not to commit until a piece passes, nothing was committed for 18 days.
+    Over a thousand changed files sat in one folder, one bad overwrite away from losing weeks.</dd>
+    <dt>What we tried</dt><dd>A local checkpoint commit of everything, marked as mid-work, with no push.</dd>
+    <dt>What happened</dt><dd>Done in a minute. The risk was never the commit; it was the habit of waiting for "finished".</dd>
+    <dt>The rule</dt><dd class="rule-line">A checkpoint commit isn't a claim that the work is done. Make one every day.</dd>
+  </dl>
+</article>
+
+<article class="lesson doing" id="root-causes">
+  <div class="head"><h3>Fix a fault once, not once per level</h3><span class="tag doing">Doing</span></div>
+  <dl>
+    <dt>Problem</dt><dd>The bar audit found the same two faults in nearly every mission: things placed by a loop instead of
+    composed by hand, and flat surfaces standing in for solid volumes. Each mission fought them on its own, three tries at a time,
+    while the critic loops spent rounds polishing single props.</dd>
+    <dt>What we tried</dt><dd>Naming the shared cause and making the fix shared: one modelled kit per material family (rock shelf,
+    masonry, crystal, cave), used across every level that needs it.</dd>
+    <dt>What happened</dt><dd>Underway. The levels rebuilt from modelled kits are the ones that jumped (one went 28 → 58 in three rounds).</dd>
+    <dt>The rule</dt><dd class="rule-line">When the same fault shows up in three places, stop fixing places and fix the cause.</dd>
+  </dl>
+</article>
+
+<div class="rule"><strong>And one about time:</strong> we set ourselves a finish date and then let it go. Kyle's call:
+the game takes as long as it takes to get right. A date pushes AI sessions to lower the bar quietly. A clear bar with no date doesn't.</div>
+
+<h2>Notes for the assistant</h2>
+<ul>
+  <li>Numbers here (6 critic rounds, 80% CPU, 3-5 sessions) fit one machine and one game. Treat them as starting points.</li>
+  <li><em>Wizard War Hero</em> specifics (mission names, file names, Tripo, Godot) are examples, not requirements. The habits carry over to other engines and tools.</li>
+  <li>Lessons marked [To try] haven't been tested yet. Say so if you recommend one.</li>
+  <li>Never copy art, models or reference material from anyone's reference packs. This project only studies them.</li>
+</ul>
+
+<div class="pager"><a href="words.html">&larr; Words</a><a href="index.html">Start &rarr;</a></div>
+</main>
+<footer>Wizard War Hero field notes · December 2026</footer>
+</body>
+</html>

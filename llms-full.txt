@@ -1,0 +1,1559 @@
+# Wizard War Hero field notes: the whole site as one text file
+
+Source: https://fenskek.github.io/WizardWarHero-field-notes/
+This is every page of the site in reading order, as markdown, for AI assistants. Lessons carry a
+status: [Tried] (done, with a result), [Doing] (underway) or [To try] (not yet tried). Each lesson
+gives the problem, what was tried, what worked or failed and why, and the rule it left.
+Ready-to-copy starter files (CLAUDE.md, critic agent, hand-over note, feedback note) are in
+https://fenskek.github.io/WizardWarHero-field-notes/kit/. If someone sent you here to improve their own game pipeline, start with the page
+"For your AI" near the end of this file.
+
+
+---
+
+<!-- page: https://fenskek.github.io/WizardWarHero-field-notes/index.html -->
+
+# Making a Game with a Room Full of Claudes
+
+Field notes from Wizard War Hero: a broom-flying storybook game built in Godot by one developer, a dozen Claude Code sessions, a 3D model shop and a very harsh critic
+
+[Picture: A rider on a broom flying low down a painted cobbled street between timber houses]
+
+Port Vael after its rebuild: flying inside the town, not over it.
+
+Kyle started Wizard War Hero on 9 October 2026. Within a day there was a playable mission. Within two days, all sixteen existed in rough form. Getting from there to something that looks and plays like a finished game took months, and almost every hour of it was spent learning how to steer a lot of AI help without drowning in it.
+
+The site has two strands. [The game](#game) is the development progress: how Wizard War Hero got from greybox to painted, mission by mission, and what's left before the beta. [The method](#method) is how Kyle builds it with Claude, written as a tutorial for anyone doing the same: making a game with **Claude Code** sessions in parallel, an engine like **Godot**, AI-generated 3D models from **Tripo**, and an **AI critic** that grades screenshots. It isn't a victory lap. Most pages are about things that went wrong, why they went wrong, and the rule each one left behind. Copy the rules. Skip the mistakes. Both strands mark each lesson:   [Tried] settled: we did it and know the answer  [Doing] underway now  [To try] not tried yet
+
+## The game: how it got here
+
+The development progress: from greybox to painted, mission by mission, with what's still open before the beta.  [The game
+
+### The story so far
+
+From a grey day-one build to painted missions, in dates and pictures.](https://fenskek.github.io/WizardWarHero-field-notes/story.html) [The game
+
+### Mission by mission
+
+All seventeen missions: October frames, December frames, scores and what's left.](https://fenskek.github.io/WizardWarHero-field-notes/missions.html) [The game
+
+### Known limits and open problems
+
+The faults that beat three honest tries, and why.](https://fenskek.github.io/WizardWarHero-field-notes/limits.html) [The game
+
+### What's next before the beta
+
+The reopen list, the beta checklist and everything still to try.](https://fenskek.github.io/WizardWarHero-field-notes/next.html)
+
+## The method: building it with Claude
+
+How Kyle works with Claude Code, as a tutorial: the parallel sessions, the rules and memory, the critic loop, review pages, the model shop and the tests.  [The method
+
+### Running many sessions at once
+
+The coordinator, the shop, waves, hand-over notes and the run gate.](https://fenskek.github.io/WizardWarHero-field-notes/sessions.html) [The method
+
+### Memory, rules and models
+
+CLAUDE.md, feedback notes, the story behind each rule, and where the tokens go.](https://fenskek.github.io/WizardWarHero-field-notes/rules.html) [The method
+
+### The critic loop
+
+An AI reviewer that says NOT YET, and how to keep it honest and affordable.](https://fenskek.github.io/WizardWarHero-field-notes/critic.html) [The method
+
+### Review pages for decisions
+
+One card per problem, a recommended pick, and a working example.](https://fenskek.github.io/WizardWarHero-field-notes/reviews.html) [The method
+
+### Tripo: image first
+
+A model shop session, concepts before credits, fitting models to the game.](https://fenskek.github.io/WizardWarHero-field-notes/tripo.html) [The method
+
+### Test pilots and seeds
+
+A scripted pilot is an instrument. Check the instrument first.](https://fenskek.github.io/WizardWarHero-field-notes/testing.html) [The method
+
+### Directing the art
+
+The target frames, the sea of milk, play distance and the player's seat.](https://fenskek.github.io/WizardWarHero-field-notes/art.html) [The method
+
+### Levels you fly inside
+
+Broom-scale gaps, a ceiling with teeth, building from the camera out.](https://fenskek.github.io/WizardWarHero-field-notes/levels.html) [The method
+
+### Audio
+
+Record real things, build the magic, and remember the AI can't hear.](https://fenskek.github.io/WizardWarHero-field-notes/audio.html) [The method
+
+### Dialog voice and hand edits
+
+Redraft every line, let the human edit, write it back by script.](https://fenskek.github.io/WizardWarHero-field-notes/words.html) [The method
+
+### For your AI
+
+A prompt, a plain-text copy of the site and starter files, so your assistant can improve your own pipeline.](https://fenskek.github.io/WizardWarHero-field-notes/ai.html)
+
+## Twelve rules worth stealing
+
+If you read nothing else, these are the rules that cost the most to learn. Each one links to the story behind it.
+
+| # | Rule | Learned when |
+| --- | --- | --- |
+| 1 | **Every engine run goes through a gate** that waits while CPU, memory or GPU memory are busy. | [~18 runs at once locked up the PC](https://fenskek.github.io/WizardWarHero-field-notes/sessions.html#gate) |
+| 2 | **Every test or scratch scene arms a hard quit timer first.** | [a hung window held the graphics card 4 hours](https://fenskek.github.io/WizardWarHero-field-notes/sessions.html#quit-timer) |
+| 3 | **Compile every shared script after every edit**, and refuse all runs while one fails. | [one typo stopped every session](https://fenskek.github.io/WizardWarHero-field-notes/sessions.html#guard) |
+| 4 | **Keep a hand-over note per piece of work**, overwritten at every step. | [usage limits end sessions without warning](https://fenskek.github.io/WizardWarHero-field-notes/sessions.html#handover) |
+| 5 | **Cap critic rounds** (we use 6), and stop early if the score stalls. | [12 and 14 rounds on zoom-only faults](https://fenskek.github.io/WizardWarHero-field-notes/critic.html#cap) |
+| 6 | **Brief the critic blind**: frames, concept and round number, never what you changed. | [scores drifted with the builder's framing](https://fenskek.github.io/WizardWarHero-field-notes/critic.html#blind) |
+| 7 | **Frozen review cameras**: the same 5-6 poses every round. | [score changes were really camera changes](https://fenskek.github.io/WizardWarHero-field-notes/critic.html#frozen) |
+| 8 | **Three tries per fault**, then it's a written-down known limit. | [single faults ate whole round budgets](https://fenskek.github.io/WizardWarHero-field-notes/critic.html#three-tries) |
+| 9 | **Judge art from the closest real game camera**, never closer. | [faults chased at zoom no player reaches](https://fenskek.github.io/WizardWarHero-field-notes/art.html#distance) |
+| 10 | **Every visible surface is painted.** No flat fill, no copy-pasted rocks. | ["a sea of milk"](https://fenskek.github.io/WizardWarHero-field-notes/art.html#milk) |
+| 11 | **AI 3D models: image first, then 3D.** Never straight from text. | [20 models rebuilt as slop](https://fenskek.github.io/WizardWarHero-field-notes/tripo.html#image-first) |
+| 12 | **Decisions go to the human as picture pages**: crop, cause, recommended pick, copy-my-picks. | [questions buried in chat](https://fenskek.github.io/WizardWarHero-field-notes/reviews.html) |
+
+## The setup, in one paragraph
+
+One person (Kyle) directs. A **coordinator** Claude Code session plans the work and starts other sessions: one per mission (seventeen, m00 to m16, counting the tutorial), plus sessions for shared pieces like ground textures, water foam, the HUD and the camera. One **shop** session drives Tripo for 3D models and takes orders from the others. Every session shares one git checkout on one Windows PC with an 8 GB graphics card. Visible work goes past a **game-critic** agent, a Claude subagent with a harsh brief, before it counts as done. When Kyle has to decide something, he gets a **picture-review page**. Kyle's wife makes the music and sound as her own learning project. The one-line test from the game's style guide, which turned out to apply to the process too: could this be a real object in the world, and does it show you something about that world? If it's a plain shape, a bare number or a grey box, it isn't done yet.
+
+
+---
+
+<!-- page: https://fenskek.github.io/WizardWarHero-field-notes/story.html -->
+
+# The Story So Far
+
+October to December 2026, in dates and pictures
+
+The first lesson is the shape of the whole project. Claude Code is fast at *breadth*: sixteen missions, split-screen, online play and a hangar existed within two days. It's slow at *depth*: making one cliff look like a cliff took weeks. Plan your time the other way round from what the first week suggests.
+
+[Picture: Plain white menu text on black]
+
+**9 Oct** The first title screen.
+
+[Picture: A painted spellbook menu with a wooden title plaque]
+
+**Now** The storybook menu.
+
+[Picture: A grey-white world with primitive shapes and a debug HUD]
+
+**9 Oct** Day one combat: playable, grey, honest.
+
+[Picture: Rows of identical houses on a flat plain seen from high above]
+
+**12 Nov** Kyle's own screenshot: "a grid town with no roads".
+
+[Picture: A milky white void with pale crystal spikes]
+
+**10 Oct** The glass city, first pass.
+
+[Picture: A walled arena interior with painted HUD and a rider]
+
+**Later** The same mission as a walled arena.
+
+## October: rough draft to systems
+
+| Date | What happened | What it taught |
+| --- | --- | --- |
+| 9 Oct | First commit: a design bible, a playable Mission 1, spells, hangar, factions, split-screen and online play. | Breadth is cheap with AI. Depth isn't. |
+| 10-11 Oct | All 16 missions in rough form; generated music, painterly procedural graphics, a flight-school tutorial, an export script. | A rough version of everything makes the real problems visible early. |
+| 12-17 Oct | Painted-look slices; the storybook HUD as painted SVG objects; the style guide written. | Write the look down before scaling it. |
+| 18 Oct | The [game-critic agent](https://fenskek.github.io/WizardWarHero-field-notes/critic.html) is born: judge against named shipped games, answer SHIP or NOT YET plus the single biggest gap. | An AI reviewer only helps if it's harsh and specific. |
+| 25 Oct | Kyle's own playtest: ring courses removed ("felt like Superman 64"). | A person playing beats any automated metric. |
+| 28-30 Oct | Concept sheets for all 16 maps from one brief; each becomes that map's target image. | A target picture per level gives the critic something to compare with. |
+
+## November: the painted rebuild
+
+| Date | What happened | What it taught |
+| --- | --- | --- |
+| 1 Nov | Kyle's new bar: painted, dense, cinematic, flown *inside* the stage. A lighting stack (SSAO, SSIL, volumetric fog). Blender kits built by script overnight. | Shared systems first: they lift every map at once. See [Art](https://fenskek.github.io/WizardWarHero-field-notes/art.html). |
+| 2-3 Nov | Tripo starts: 78 model prompts, all made in two days. 20 later rebuilt as "slop". | [Image first, never text-to-3D.](https://fenskek.github.io/WizardWarHero-field-notes/tripo.html#image-first) |
+| 5 Nov | Kyle sets the art bar (closest real camera) and the critic cap (4 rounds). | Without a cap, critic loops eat the budget. See [the cap](https://fenskek.github.io/WizardWarHero-field-notes/critic.html#cap). |
+| 7 Nov | Claude redrafts all 870 dialog lines; Kyle hand-edits them. | See [Words](https://fenskek.github.io/WizardWarHero-field-notes/words.html). |
+| 8 Nov | GitHub Actions minutes reach 90%. Everything is built and tested locally after this. | CI on every push is expensive for a big game repo. |
+| 12-13 Nov | One session per mission, all at once. About 18 Godot runs lock the PC. | [The run gate](https://fenskek.github.io/WizardWarHero-field-notes/sessions.html#gate); 3-5 working sessions. |
+| 14 Nov | Process overhaul: "why not yet" analysis, a level build order, the critic must name a *cause*, the script guard, hand-over notes, test windows on a hidden desktop. | When everything fails the same way, the fault is the process. |
+| 15 Nov | One Tripo shop session for everyone: 31 models in a day. Paint-overs become critic targets. | [One shop, many customers.](https://fenskek.github.io/WizardWarHero-field-notes/tripo.html#shop) |
+| 17 Nov | Picture-review pages begin. Work pauses at 92% of the weekly usage. | [Decisions as pictures.](https://fenskek.github.io/WizardWarHero-field-notes/reviews.html) |
+| 21 Nov | Blind critic briefs, frozen review shots, three tries per fault, "textures on everything". | [Keeping the critic honest.](https://fenskek.github.io/WizardWarHero-field-notes/critic.html) |
+| 25 Nov | Performance deliberately deferred: "get everything right first". | One performance pass at the end, costs logged meanwhile. |
+| 27 Nov | Audio redo; a hung test held the graphics card for 4 hours. | [Quit timers.](https://fenskek.github.io/WizardWarHero-field-notes/sessions.html#quit-timer) |
+| 28 Nov | Kyle's 375 edited lines written back into 21 scripts. | [Scripted write-back.](https://fenskek.github.io/WizardWarHero-field-notes/words.html#writeback) |
+
+## December: kits, stalls and a reset bar
+
+| Date | What happened | What it taught |
+| --- | --- | --- |
+| 1-4 Dec | Four missions rebuilt with Tripo kits; many pieces stall at rounds 4-6. | Changing the method beats another round. |
+| 3 Dec | Kyle rejects a review page that showed a broken-looking build. | [Nothing broken reaches the human.](https://fenskek.github.io/WizardWarHero-field-notes/reviews.html#nothing-broken) |
+| 4 Dec | A side route cut; one piece closed after Kyle asked why it had reached round 19. | [Rounds must improve.](https://fenskek.github.io/WizardWarHero-field-notes/critic.html#stall) |
+| 12-14 Dec | The bar audit: 13 missions re-scored blind against the new bar. All NOT YET, 27-56 out of 100, including the old reference mission at 31. | [Scores are relative to the bar.](https://fenskek.github.io/WizardWarHero-field-notes/critic.html#audit) |
+| 14-16 Dec | Reopens begin, worst first; seated rider poses; rider motion. | See [What's next](https://fenskek.github.io/WizardWarHero-field-notes/next.html). |
+
+## Where to find old screenshots
+
+Kyle wanted to show how the game grew, so screenshots are never squashed out of history. If you want the same, keep screenshots in the repo, overwrite them as screens change, and never rewrite history. Every old version stays reachable:
+
+```
+# one old version by hand
+git show <commit>~1:docs/screenshots/<name> > old.png
+
+# every replaced version, dated (the project's own helper)
+python tools/progress_shots.py
+```
+
+> **Rule:** **Rule:** merge with merge commits, never squash, and keep an index of which screenshots were replaced and when. The "before" pictures on this page came out of git history.
+
+
+---
+
+<!-- page: https://fenskek.github.io/WizardWarHero-field-notes/missions.html -->
+
+# Mission by Mission
+
+Seventeen missions, from the October rough draft to mid-December 2026
+
+Every mission existed in rough form by 10 October. Since then each has been rebuilt at least once against Kyle's painted, fly-inside bar, most of them by their own Claude session. Below is each one: an October frame where one survives in git history, a frame from December, and what's left before the beta.
+
+About the scores: in mid-December an [audit](https://fenskek.github.io/WizardWarHero-field-notes/critic.html#audit) re-scored every mission not in active work, blind, in one critic round each, against a new and higher bar. They're out of 100 and only mean something next to each other. Missions marked "in active work" weren't audited; they're each in their own long look loop. The December frames come from that audit's real-window flights, or from the mission's own latest review.
+
+## Act I
+
+### m00 · Flight School [Doing]
+
+[Picture: Flight school in October: a rider over flat blue water and a green coast, debug HUD]
+
+**11 Oct**
+
+[Picture: Flight school in December: painted fields and a town below a rider on a broom]
+
+**Dec**
+- **Setting**: Port Vael Roads: the tutorial over the home harbour.
+- **Audit**: 46 / 100
+- **Left**: Targeted fixes: a curved harbour instead of straight quay rows, and painted fields.
+
+### m01 · First Wind [Doing]
+
+[Picture: October: a rider over open water toward a green coast with white box houses]
+
+**10 Oct**
+
+[Picture: December: painted sea stacks with grass caps and surf]
+
+**Dec**
+- **Setting**: Port Vael Roads: sea stacks, a canyon head and heather moor.
+- **Audit**: 56 / 100, the highest of the audit.
+- **Story**: Its canyon rim reached critic round 18 before Kyle closed it, which led to the ["rounds must improve"](https://fenskek.github.io/WizardWarHero-field-notes/critic.html#stall) rule.
+- **Left**: A close-range ground layer (the heather reads as a pink smear at the seat) and more variety in the stacks.
+
+### m02 · Harbor of Ash [Doing]
+
+[Picture: October: a rider over a flat blue sea with a white glare]
+
+**10 Oct**
+
+[Picture: December: a burning harbour of warehouses at dusk, seen from the seat]
+
+**Dec**
+- **Setting**: The Ash Quays: a burning harbour at dusk. The first "vertical slice" of the painted look, built from a Blender kit on 1 November.
+- **Status**: In active work.
+- **Left**: The quay walls still read as "a textured slab" ([known limit](https://fenskek.github.io/WizardWarHero-field-notes/limits.html#quay)); a big-block rebuild is next. Kyle trimmed the foam.
+
+### m03 · Gull's Cradle [Doing]
+
+[Picture: December frozen review shot: a chalk sea arch and stacks over green water]
+
+December, one of the mission's frozen review shots.
+- **Setting**: The Kittiwake Stacks: a chalk coast, a sea arch, a needle with a ruined chapel and a fishing hamlet.
+- **Status**: In active work, at round 11 with Kyle's extensions. Its rebuild with the shop's kit set the new bar the audit used.
+- **Left**: The chalk faces read as clay ([parked by Kyle](https://fenskek.github.io/WizardWarHero-field-notes/limits.html#clay)), and the cove shore is a too-perfect arc ([open](https://fenskek.github.io/WizardWarHero-field-notes/limits.html#arc)).
+
+### m04 · Ninefold [Doing]
+
+[Picture: October: a rider over pale water toward a coast, a red 'bolt reloading' message]
+
+**10 Oct**
+
+[Picture: December: inside a cathedral nave with stained-glass windows]
+
+**Dec**
+- **Setting**: Bellstorm: a siege camp, then a flight through a cathedral.
+- **Audit**: 46 / 100
+- **Left**: The cathedral's exterior shell rebuilt as modelled pieces instead of a stamped surface.
+
+### m05 · The Ashwing [Doing]
+
+[Picture: October: a dark night scene with grey ovals and a lock-on circle]
+
+**10 Oct**
+
+[Picture: December: a purple-lit hall with a glowing well]
+
+**Dec**
+- **Setting**: Hask Ridge at night: halls under the ridge, lit by blue ley flame.
+- **Audit**: 28 / 100: "one tiled-brick room".
+- **Left**: Reopened at full scope: hall zones and materials, modelled ducts, the ridge itself built.
+
+## Act II
+
+### m06 · Low Road [Doing]
+
+[Picture: December: a rider flying low up a narrow rock gorge with a river]
+
+December, from the seat.
+- **Setting**: The Thornfold Gorge: a river run between cliff walls.
+- **Status**: In active work. The reach was rebuilt over three rounds of Kyle's picks; the last round's critic scored look 55, feel 62.
+- **Story**: A waterfall side route here was [cut](https://fenskek.github.io/WizardWarHero-field-notes/levels.html#side-routes): too small to feel like anything.
+- **Left**: Round 4: a rock material whose darks follow the form, re-toned banks, three new rock masses from the shop.
+
+### m07 · Heron's Veil [Doing]
+
+[Picture: October: a rider over a grey rainy sea]
+
+**10 Oct** Open water.
+
+[Picture: December: inside a swirling teal storm tunnel with a cross-shaped loom]
+
+**Dec** The storm tunnel.
+- **Setting**: The Eye of the Loom: once an open-water courier run, rebuilt as a corkscrew storm tunnel. [Why.](https://fenskek.github.io/WizardWarHero-field-notes/levels.html#water)
+- **Audit**: 31 / 100. In November it was the reference mission, signed off at about 90%. Against the newer bar its looms read as flat primitives.
+- **Left**: Modelled looms and rods; keep the camera off the loom hubs.
+
+### m08 · Seven Spires [Doing]
+
+[Picture: December: a rider over a green valley with a waterfall and cliffs]
+
+December, from the seat.
+- **Setting**: The Grenmoor Table: a plateau rim with ward towers. Its rebuild helped set the new bar.
+- **Status**: In active work: kit rock as the cliff wall scored 4/10 ("brick wallpaper"); new shelf pieces are being seated.
+- **Left**: The [heightfield walls](https://fenskek.github.io/WizardWarHero-field-notes/limits.html#heightfield); the stone courses stay off until the kit arrives, after their collision boxes [broke the campaign test](https://fenskek.github.io/WizardWarHero-field-notes/levels.html#collision).
+
+### m09 · Ironbell Toll [Doing]
+
+[Picture: December: a long bridge across a rainy green valley]
+
+December.
+- **Setting**: The Toll Span: a bridge and kilns in the rain.
+- **Audit**: 42 / 100: even scatter, one house per pier.
+- **Left**: Composed groups and clumped trees.
+
+### m10 · Glass City [Doing]
+
+[Picture: October: a milky void with crystal spikes]
+
+**10 Oct**
+
+[Picture: December: crystal spires by a lake under a blue sky]
+
+**Dec**
+- **Setting**: Glassreach: a city of crystal spires and a glass dome.
+- **Audit**: 27 / 100, the lowest: "one procedural shell", windows stamped in rings by a loop.
+- **Left**: Reopened at full scope: a painted crystal material and hand-placed clusters of homes.
+
+### m11 · Open Channel [Doing]
+
+[Picture: December: a forested gorge with a river and a striped airship]
+
+December.
+- **Setting**: The Veyle Reach: a river gorge, orchards and bombers.
+- **Audit**: 44 / 100: orchards in grid rows, one pine stamped at even density.
+- **Left**: Gorge outcrops, the river surface, orchards that aren't a grid.
+
+## Act III
+
+### m12 · Saltmarrow [Doing]
+
+[Picture: December: a dark blue sea cave with rock walls]
+
+December.
+- **Setting**: The Smugglers' Run: sea caves.
+- **Audit**: 48 / 100
+- **Left**: A cave rock material and a closed cave volume (no black voids).
+
+### m13 · Ceasefire [Doing]
+
+[Picture: October: pale water and a coast under a grey sky]
+
+**10 Oct**
+
+[Picture: December: a stadium with a glowing pool, crowds and masts]
+
+**Dec**
+- **Setting**: The Kindling Bowl: a stadium bowl, during a ceasefire.
+- **Audit**: 36 / 100: a clean stadium where the concept has a rock chasm.
+- **Left**: Authored rim sectors, a varied crowd, masts kept out of the camera. Its test pilot [wins only some seeds](https://fenskek.github.io/WizardWarHero-field-notes/testing.html#seeds).
+
+### m14 · Crown Rising [Doing]
+
+[Picture: December: terraced green hills under a heavy purple storm ceiling]
+
+December.
+- **Setting**: Harrowdale: terraced hills under a storm lid.
+- **Audit**: 44 / 100
+- **Story**: The storm ceiling took [five methods](https://fenskek.github.io/WizardWarHero-field-notes/critic.html#cause); the fifth, a painted puff deck, shipped in four rounds.
+- **Left**: Terrace blocks with breaks; the river cut into the ground.
+
+### m15 · Five Against the Sky [Doing]
+
+[Picture: December: floating rock islands over a golden cloud deck]
+
+December.
+- **Setting**: The Skirts of the Crown: a duel above the clouds.
+- **Audit**: 36 / 100
+- **Story**: The cloud deck read as a desert through seven methods; Kyle [accepted it](https://fenskek.github.io/WizardWarHero-field-notes/limits.html#clouds). The ace duel was closed after one method pass.
+- **Left**: Reopened at full scope: 6-8 modelled island bodies, composed clusters, the underside of the Crown painted.
+
+### m16 · Underspine [Doing]
+
+[Picture: October: a grey tube with a white ring]
+
+**10 Oct**
+
+[Picture: December: a purple vortex strike inside a fortress]
+
+**Dec**
+- **Setting**: The Underspine: the finale, through the fortress's spine to its heart.
+- **Audit**: 28 / 100, then 41 → 48 → 58 over three rounds of its reopen.
+- **Left**: First in line: paint the Crown's exterior, and the spine tunnel as a closed, lit cave. The tunnel's walls are a known limit after three tries ("a lofted tube with one material standing in for a volume").
+
+> **Rule:** **What the whole list says:** breadth came fast and depth comes slowly. Every mission moved a long way from October, and every one is still NOT YET against today's bar. The faults left are mostly the same two: things placed by a loop instead of composed by hand, and surfaces standing in for volumes. [What's next](https://fenskek.github.io/WizardWarHero-field-notes/next.html) has the plan.
+
+
+---
+
+<!-- page: https://fenskek.github.io/WizardWarHero-field-notes/limits.html -->
+
+# Known Limits and Open Problems
+
+Faults that beat three honest tries, and what each one teaches
+
+The project's [three-tries rule](https://fenskek.github.io/WizardWarHero-field-notes/critic.html#three-tries) says that a fault surviving three genuine fixes gets written down with what was tried and why each attempt failed. That list turned out to be the most educational document in the repo. The pattern is clear: most stubborn faults came from asking **a surface to stand in for a volume**, or from **art built for one distance and seen at another**.
+
+### A cloud deck that reads as a desert [Tried · accepted]
+- **Problem**: The gold cloud deck under the final duel read as "a desert of dunes", and it fills most of every frame.
+- **Tries**: Colour only (white became golden sand). Billowy cushions with per-pixel normals (meringue, then dunes). Soft light falloff with a silver lining (calmer, still dunes). Painted cloud cards heaped on the deck (flat cut-outs). About 8,800 soft puffs (soft but see-through). Opaque lobed mounds ("cobblestones, marshmallows"). Cards near, mounds far (scores 5, 5, 4, 5).
+- **Why**: A displaced surface seen low from the side can't give volume; clouds read by soft silhouettes and light through thin edges. Heaps tall enough to read hid the enemy fliers.
+- **Status**: Kyle accepted it: "Honestly this looks great and I'm fine with it as is." Untried: raymarched volumetric heaps near the fight, or stacked rows of lit cloud tops with shadowed bellies.
+
+### Walls made of heightfield terrain [Doing]
+- **Problem**: Cliffs on four maps are the world's heightfield: one height per spot, so no overhangs, ledges or block faces. Rock pieces laid over them as cladding show the slab wherever they stop.
+- **Tries**: Stone courses over every steep face ("patterned wallpaper, not a mountain", stalled at 65). A generated rim-face kit ("brick wallpaper", 4/10). A deeper shelf test (worse, reverted). Gap-filling sections (each closed bare ground; the flat ends showed).
+- **Why**: Lots of small dressing over a heightfield that is still the real wall.
+- **Where it stands**: Big shelf pieces (blocks 6-15 m, 3-4 strata bands) are being seated, or the kit becomes the wall with the terrain cut back. The general lesson: [block out the route first and build art for that space](https://fenskek.github.io/WizardWarHero-field-notes/levels.html#order).
+
+[Picture: Rock texture patches reading as stickers on a cliff face]
+
+Rock patches on a heightfield cliff read as stickers.
+
+### Masonry painted onto generated models [Doing]
+- **Problem**: Harbour quay walls read as "a textured slab".
+- **Tries**: Pilasters and a weed band (52, then 46). The shop's plinth, bays and coping (44, falling). A Blender kit of 12 modelled pieces (50, 44, 56, 56). Smaller staggered blocks: about 30 thin courses gave 0.1-0.65 m of relief, under a pixel at play distance. A basin-edge set (scores of 5-6 out of 10).
+- **Why**: "Image-to-3D, so the masonry is painted, not modelled." Every round changed stone size and paint, never the volume, and each fix moved the fault to the next junction.
+- **Where it stands**: A big-block rebuild as a new piece. The critic's latest diagnosis is the layout itself: the wall is 11 m or more above the water and reads as a fortress.
+
+### Edge foam on water [Tried · accepted]
+- **Tries**: Shore surf baked from a distance field (6 rounds, 55 to 79, then 52 blind). A dusk mode for the water (7 rounds, best 72). Contact foam cut along each mesh's waterline (6 rounds, best 70).
+- **Why**: A bake knows where mass is, not where the surface crosses the water, so small sea stacks seen from 300 m stand on a pale oval. A fixed-width strip reads as a shelf from high up and a hairline up close. The real fix, foam from the depth buffer, would push the sea into the transparent pass on every map (no screen-space reflections, sorting fights with haze and smoke).
+- **Status**: Accepted. Kyle trimmed foam off posts and debris.
+
+### A shoreline that's a perfect arc [Doing]
+- **Tries**: A wandering row of rocks on the sand (sat under the sea). A shingle band (didn't read from the seat). Dark wet sand (invisible past the surf line). Bays and points (an even sawtooth). A crescent ("a compass-perfect arc").
+- **Why**: The waterline comes from a smoothstep in the height function, and the shore bake traces that line. Anything laid on top sits under water or foam.
+- **Lesson**: Fix shape faults where the shape is made, not in the layers drawn on top.
+
+### Grass streaks on steep banks [Tried · known limit]
+- **Tries**: Anisotropic sampling (crisper, streaks stay). Handing fine paint to a coarser scale by pixel footprint (no change). The same by footprint squash (traded crisp tufts for coarse brushwork). Three ways of turning the texture down the fall line (contour lines or moiré).
+- **Why**: "It's foreshortening of flat paint, not sampling; a flat stamp seen edge-on is a streak."
+- **What would close it**: Grass that stands up (tuft cards), or a bank material that switches past about 35-40°. A related fix did land: steep slopes now blend top and side projections by the mesh normal raised to the 8th power, handing over at 45° with no frame cost.
+
+[Picture: A cliff with a stretched, smeared texture band boxed in red]
+
+**Before** Steep-slope smear (boxed).
+
+[Picture: The same cliff with the smear fixed]
+
+**After** The projection fix.
+
+### Earth banks painted from pixel masks [Tried · closed for beta]
+- **Scores**: 45, 54, 58, 64, 55, 63 over six rounds. The earth bands read as planks, then camouflage, then flat tan cut-outs.
+- **Why**: "A bank reads by its lip, an overhang with a shadow, and paint can't make one."
+- **Status**: Closed for the beta at round 6; a modelled turf-lip strip is ordered.
+
+### Clay-looking generated rock [Tried · parked]
+- **Problem**: At 20-40 m, generated chalk pieces read as "bald clay" or "inflated clay pillows".
+- **Tries**: Eleven rounds (with Kyle's extensions), scores 45-74: a bake per set piece (seams at every join); one shared chalk material (lost the darks); darks baked back in (still one pale value); sculpted Blender wall runs; a painted chalk sheet (read as sandstone masonry); a chalk kit with turf caps (faces read as clay, caps "as plates with frosting drips").
+- **Why**: The models are smooth sculpts sized for 300 m. Image-to-3D gives the forms but no grain.
+- **Status**: Parked by Kyle. Recommended path: one form-following chalk material, proved first on the worst frame.
+
+### The fill mesh nobody could see [Tried · fixed]
+- **Problem**: Dark purple striped wedges at the foot of canyon walls, logged as a known limit after three cover-ups (more scree, a rock skin, resized pieces).
+- **What found it**: Hiding one mesh class at a time. It was a fill mesh behind the walls that a "never out of the ground" clamp had pinned to the cut's floor, leaving an open trench lit by the sky. A related bug: a reversed `smoothstep` made a NaN that bloomed into a white orb that moved every run.
+- **The rule**: Cover-ups fail when the cause is unknown. Bisect by hiding each mesh class before trying a fourth patch.
+
+### Three repaints of the wrong term [Doing]
+- **Problem**: A pale patch on a hill above the harbour. Darker meadow colours changed the rest of the hill; a scree tint and darker rock changed nothing; a fourth try drew a black sawtooth.
+- **Why**: None of the three edited the shader term that paints the patch.
+- **Next**: A debug mode that renders each terrain term alone. When three repaints of one spot do nothing, you aren't editing the right input.
+
+### The chase camera inside halls [Tried · known limit]
+- **Faults**: Rolled past about 90° in a hall, the rider can be cropped at the frame's foot (7 of 54 frames). On the push-over into a steep dive the aiming reticle sits on her hat for a quarter to half a second.
+- **Why**: Halls use a second camera path that the shared camera work never touched, and the outdoor dive lift is switched off indoors. The shared camera piece stalled at 55, 80, 72, 72.
+- **Lesson**: Two camera code paths mean two sets of faults. Route every space through one.
+
+### Riders at chase distance [Doing]
+- **Fists on the shaft**: Elbows out, more lean, grip further back: none showed the fists. The arms were at full reach (0.36 m reach against a 0.30 m arm) and the chibi body and cape hide them. Kyle picked a seated pose per broom class, now being built.
+- **Classes behind the cape**: Four classes read the same from behind. Per-class legs and seats didn't help; lifting the cape at speed showed it edge-on as a black slab, because it is one rigid sheet on one pivot.
+- **Glove colour**: Stalled at 4, 4, 4. A warm rim-light overlay copied onto the first-person view was washing every glove tan whatever the paint. The real cause: "nobody designed the closest camera."
+
+[Picture: Dwarf and wraith class models before and after a rebuild]
+
+Class models before and after. Readability from behind is still the open part.
+
+### Open bugs from the bar audit [Doing]
+- **The list**: Cameras pressing into crystals, loom hubs and gate masts; rain streaks spawning at the lens as white bars; a second moon; black voids in caves; a cave texture projected on the wrong axis; a river drawn as a raised tube; vortex quads cutting through islands. About 25 in all, each found by eye in full frames from a real flight. None of them showed up in a headless test.
+
+[Picture: A tiled brick hall interior]
+
+**28/100** One tiled brick room.
+
+[Picture: A review frame with two bald turf domes boxed in red]
+
+**Annotated** "Bald turf domes", boxed by the critic.
+
+
+---
+
+<!-- page: https://fenskek.github.io/WizardWarHero-field-notes/next.html -->
+
+# What's Next Before the Beta
+
+Where things stand in mid-December 2026, and everything still to try
+
+The target is a finished game by about the end of December 2026, then a private beta. Kyle's call on timing: "as close to done as possible so we don't have to beta test the same stuff over and over." Here's what stands between now and then, written so you can see what a project like this looks like near the end.
+
+## What "polished" means here
+
+The project's polish plan defines seven bars. They're a good checklist for any small game:
+1. The game starts on Windows, macOS and Linux.
+2. A new player learns it from the tutorial.
+3. The whole campaign can be finished with no crash or soft-lock.
+4. Every action has a response you can see, hear and feel.
+5. No placeholders.
+6. Full options.
+7. 60 fps on Low on a modest laptop.
+
+| Phase | Exit check | Status |
+| --- | --- | --- |
+| 0 · Foundations | Tests green, downloadable builds, a performance baseline | [Doing] done except the laptop baseline |
+| 1 · In front of players | Every mission finished by a person; a ranked issue list | [To try] Kyle's own sign-off flights still pending |
+| 2 · Feel and clarity | No blanks in the action-response audit; testers rate feel 4/5+ | [Doing] partly done |
+| 3 · Complete and consistent | Style guide's "next" table empty; one full script read without a note | [Doing] credits screen built, dialog edits written back |
+| 4 · Ship readiness | A release candidate passes tests, the performance bar and a fresh-player run | [Doing] early; performance deliberately held |
+
+## Underway now
+
+### Reopens after the bar audit [Doing]
+- **Full scope**: Four missions reopened in full: the finale (paint its exterior and rebuild a tunnel as a closed, lit cave; first in line, already 41 → 48 → 58 over three rounds), a crystal city (a painted crystal material, hand-placed home clusters), a mission of halls (hall zones and materials, modelled ducts) and a sky-island duel (6-8 modelled island bodies, composed clusters).
+- **Targeted fixes**: The other nine: model the storm looms and keep the camera off their hubs; authored stadium rim sectors; composed groups and clumped trees; gorge outcrops; terrace blocks with breaks; a curved harbour; a modelled cathedral shell; cave rock as a closed volume; a close ground layer.
+
+### Riders [Doing]
+- **Seated pose**: Both fists on the shaft, a pose per broom class, then glove detail.
+- **Rider motion**: A long cape that flaps, legs that kick, one class riding astride. Six-round budget.
+
+### The long look loops [Doing]
+- **Where they stand**: The harbour, the chalk coast, the river gorge and the cliff wards are each in their own look loop, several stopped at the cap with Kyle's calls pending or parked. See [Known limits](https://fenskek.github.io/WizardWarHero-field-notes/limits.html).
+
+## The beta checklist
+- The shop's reset list of models built in.
+- The two finale missions and the ground pass reporting "held" (nothing more planned before beta).
+- A "commit all" checkpoint of the large uncommitted working tree.
+- Scratch tests cleaned out.
+- Kyle checks the audio generators' terms for a sold game.
+- Export Windows, Linux and macOS builds locally, through the run gate; publish as a private pre-release.
+
+## Still to try
+
+Ideas named in the known-limits list and the lessons audit that nobody has tried yet. If you build something similar, these are the cheapest experiments to start with.
+
+### Process [To try]
+- **Enclosure first**: Build the level's enclosure as plain geometry, flight-test it, then do art. The build order says so; most maps predate it.
+- **Art budget per distance**: Decide per camera distance how much detail a piece needs before ordering it.
+- **Cause from round 1**: The critic names the method-level cause in the first round, and every round compares against a paint-over of the real camera's frame.
+- **One worktree per piece**: Separate branches for long-running pieces instead of one shared checkout.
+
+### Look [To try]
+- **Clouds**: Raymarched volumetric heaps within about 1.5 km of the camera (cost measured first), or rows of lit cloud tops with shadowed bellies, proved on one patch.
+- **Water**: Depth-buffer contact foam (needs a transparent sea everywhere); foam lit by the scene with a dark wet line at the contact.
+- **Rock**: A flat-backed veneer piece with 3 m of relief or less for faces near the action; painting terrain steeper than about 55° as the kit's stone in the shader; the kit as the wall with collision that follows the face.
+- **Ground**: A close-range ground layer everywhere (scattered heather and grass meshes plus a detail texture); tuft cards on steep banks; a modelled talus kit instead of scattered props.
+- **Diagnosis**: A debug view per terrain-shader term; hiding one mesh class at a time as a standard first step.
+
+### Gameplay [To try]
+- **Hazards that bite both ways**: Let each level's hazards hit enemies the player drags into them. No mission does this yet, and one shared change would lift most of them.
+- **Aces with a signature**: Each named ace gets their own flying trick, speaker colour and way of falling.
+- **Praise on the radio**: Lines for good flying, not just mistakes.
+- **A low-altitude skim**: Spray, dust and a tighter wind sound when you fly close to the ground or water.
+- **Ranks per mission**: Grades that measure each mission's own goal, not one generic score.
+
+### After the beta [To try]
+- **Performance pass**: GPU texture compression for the 8K textures, level-of-detail back on landmarks, caching or threading the heavy map builds (some take 3-17 s).
+- **Co-op**: Fly all sixteen missions in split-screen and online, settle player two's callsign, and check the radio lines with a human in the wingman's seat.
+- **Players**: 3-5 fresh testers; native-speaker translation checks.
+
+**If you're starting a project like this:** copy the [CLAUDE.md rules](https://fenskek.github.io/WizardWarHero-field-notes/sessions.html#claudemd), set up the [critic](https://fenskek.github.io/WizardWarHero-field-notes/critic.html) with a cap and blind briefs from day one, build your levels [from the camera out](https://fenskek.github.io/WizardWarHero-field-notes/levels.html#order), and send your human [pictures, not questions](https://fenskek.github.io/WizardWarHero-field-notes/reviews.html). You'll still hit your own known limits. Write them down.
+
+
+---
+
+<!-- page: https://fenskek.github.io/WizardWarHero-field-notes/sessions.html -->
+
+# Running Many Sessions at Once
+
+A coordinator, a shop, a dozen workers, one PC and one git checkout
+
+Parallel Claude Code sessions multiply what you can get done, and they also multiply every shared-resource accident. Nearly every rule in the project's `CLAUDE.md` exists because two sessions collided over something: the CPU, the graphics card, a shared script, the test pilot or the usage limit.
+
+## The shape
+- **The coordinator** plans, writes briefs, starts sessions in waves, collects their reports, keeps the work board (`docs/work.md`, Doing and Done) and turns Kyle's decisions into next steps. It does little building itself.
+- **Worker sessions**: one per mission, plus one per shared piece (ground, shore foam, camera, HUD, radio cast, test pilot). Each owns its piece and its hand-over note.
+- **The shop**: a single session that drives the 3D model tool and takes orders from the others. Details on [the Tripo page](https://fenskek.github.io/WizardWarHero-field-notes/tripo.html#shop).
+- **Subagents** inside a session do bounded jobs: the critic, research sweeps, reading big logs. Their result comes back to the session that asked.
+
+Sessions message each other, and leave longer findings in a shared notes folder instead of pasting them into messages. Questions that can wait go into `docs/issues.md`, not to Kyle mid-flow.
+
+### The run gate [Tried]
+- **Problem**: Kyle asked for a session per mission "all at once". About 18 sessions each launched Godot, and his PC locked up.
+- **What we tried**: Fewer sessions (3-5, up to 8 when the machine is quiet), and a wrapper script that every engine run must go through.
+- **What happened**: `tools/godot_gate.sh` starts a run only while CPU and memory are both under 80%, and a windowed run only while graphics memory is under 85%. One run may always start; the rest queue. The lockups stopped.
+- **The rule**: Never call the engine directly. Every run, from every session, goes through one gate that checks the machine first.
+
+### Quit timers [Tried]
+- **Problem**: A windowed scratch test read a mission object after the mission had freed it on a win. The script died before calling `quit()`, the game sat on its results screen, and it held the graphics card for four hours, blocking every other session's windowed runs.
+- **What we tried**: A hard quit timer armed at the very start of every scratch scene, separate from its main logic, plus a validity check before touching objects after a win or loss.
+- **What happened**: No hung runs since. The gate also learned to watch graphics memory.
+- **The rule**: The first line of any test scene is its own death warrant.
+
+```
+# Godot 4: first thing in _ready() of any scratch or capture scene
+get_tree().create_timer(120.0, true, false, true).timeout.connect(get_tree().quit)
+```
+
+Two more machine-sharing tricks: every run is silent unless you ask for audio, and windowed test runs draw on a hidden Windows desktop so they never pop up over Kyle's work.
+
+### One typo stops everyone [Tried]
+- **Problem**: All sessions share one checkout. About five times, one session saved a script with a parse error and every session's runs broke. Worse, one mission's test "died with 0 kills" and read like a gameplay result.
+- **What we tried**: `tools/script_guard.sh`: after every script or shader edit, compile every script, shader and the test pilot headless (about 10 seconds) and name the file and line. Then the gate itself refuses all runs (exit code 97) while anything fails to compile.
+- **What happened**: A broken tree can no longer produce a fake result. A run with exit 97 "didn't happen".
+- **The rule**: Compile everything after every edit. A run on a broken tree must fail loudly, not quietly produce numbers.
+
+A Godot-specific gotcha from the same family: a new script with a `class_name` isn't visible to headless runs until the editor has cached it. New scripts get no `class_name` and are preloaded where used instead.
+
+### Usage limits and hand-over notes [Tried]
+- **Problem**: The usage limit gives no warning. A critic round was cut off mid-report; whole waves paused at 92% of the weekly allowance, and the five-hour limit hit 60% within hours of a restart.
+- **What we tried**: One hand-over note per piece of work (`docs/handover/<piece>.md`), overwritten (never appended) at pass start, after every critic round or frame batch, and before any long run.
+- **What happened**: A fresh session that has read only `CLAUDE.md` can pick up any piece. At each pause the coordinator writes a state table: one row per piece, verdict, score, next step.
+- **The rule**: Assume you'll be cut off in the next minute. Write the note before the long thing, not after.
+
+The template's fields, which you can copy:
+
+```
+## Where it stands       (one paragraph)
+## Next step             (an instruction, not a wish)
+## Resume with           (exact commands)
+## Critic                (round N of 6, verdict, biggest gap, frame paths)
+## Frames                (where the latest frames are)
+## Uncommitted (mine)    (so your edits aren't confused with other sessions')
+## Shared files touched
+## Tests
+## Open questions
+```
+
+Link the note once from the work board, so five sessions aren't all editing the board every few minutes.
+
+### One checkout, many writers [Tried]
+- **Problem**: The scripted test pilot is shared by every mission's tests. One mission's fix for its own pilot behaviour broke another mission. Review screenshots taken while another session saved a shader came out as a mix of two builds.
+- **What we tried**: Mission-only pilot behaviour goes in opt-in `pilot_*` hooks on the mission, never in the shared file; every edit to the shared pilot gets a dated log line and a hash stamp (`tools/pilot_log.py`). Review shots run from a code snapshot copied aside for the shoot and deleted after.
+- **What happened**: A shoot taken during a live shader edit came out clean with the snapshot and broken without it.
+- **The rule**: Shared files change only with a log line; anything that must be consistent (a review shoot, a test baseline) runs from a frozen copy.
+
+### Committing on a shared tree [Doing]
+- **Problem**: With many sessions in one working tree and a rule against committing unasked, almost every Doing entry says "not committed". Git shows only about ten commits in five weeks, several of them checkpoints.
+- **Where it stands**: A "commit all" checkpoint is waiting for the beta cut.
+- **What we'd do differently**: Give each long-running piece its own git worktree and branch from the start, and merge them in on a schedule. A shared tree is simple until you need to know which change broke something.
+
+### CI cost and building locally [Tried]
+- **Problem**: Every pull request ran the full test suite (up to 75 minutes) and every push to main also ran a 45-minute export. The GitHub Actions minutes hit 90% in a month.
+- **What we tried**: Workflows switched to manual only; tests run locally with `tools/run_tests.sh`; playtest builds for Windows, Linux and macOS come from `tools/export.sh`.
+- **The rule**: For a big game repo, CI that runs on every push needs a budget. Run it by hand before releases.
+
+## A CLAUDE.md to start from
+
+These are the project's rules boiled down. Adapt the paths and numbers to your machine.
+
+```
+# Rules for every session
+- Run the engine only through tools/gate.sh (waits for CPU/RAM < 80%, GPU memory < 85%).
+- 3-5 working sessions at a time. One engine run per session at a time.
+- Every scratch/test scene arms a hard quit timer at the start of _ready().
+- After editing any script or shader: run tools/script_guard.sh. Don't move on while it fails.
+- Shared files (the test pilot, shared shaders) change only with a dated log line.
+- Keep docs/handover/<piece>.md current: overwrite it at pass start, after every critic
+  round, and before any long run. The usage limit gives no warning.
+- Every visible change goes past the critic agent, briefed blind, at most 6 rounds per piece.
+- Three genuine tries per fault, then log it as a known limit with what was tried.
+- Judge art at the closest distance a real game camera gets. Nothing closer matters.
+- Every visible surface carries a painted texture. Check your own frames before the critic does.
+- Decisions for the human go on a picture-review page, never as a chain of chat questions.
+- Tests set a test flag so they never touch the player's real save.
+- Never import anything from reference packs: study only.
+```
+
+
+---
+
+<!-- page: https://fenskek.github.io/WizardWarHero-field-notes/rules.html -->
+
+# Memory, Rules and Models
+
+How Kyle teaches Claude once instead of every session, and where the tokens go
+
+Every new Claude Code session starts knowing nothing about the project except what's written down for it. So the real way Kyle "trains" Claude on this game is through three kinds of writing: a project rules file every session reads, a memory of his feedback, and documents the sessions keep for each other. This page shows how each works and the story behind the rules in them.
+
+## Three layers of written memory
+
+| Layer | What it holds | Who writes it |
+| --- | --- | --- |
+| `CLAUDE.md` in the repo | Hard rules every session must follow: the run gate, the script guard, quit timers, critic method, texture rule. Short, and each line exists because of an accident. | Claude, on Kyle's word, after a lesson |
+| Auto-memory notes | One small file per fact: Kyle's feedback with *why* and *how to apply*, project facts, pointers. An index line per note is loaded into every session. | Claude, when Kyle corrects or confirms something |
+| Project docs | The style guide, voice guide, pipeline workflows, the work board, the issue log, hand-over notes, a generated per-mission atlas. | Sessions, for each other and for Kyle |
+
+### Write feedback down with its reason [Tried]
+- **Problem**: Kyle kept having to repeat himself. "Textures on everything" had to be said more than once before it stuck, because a correction in one session's chat dies with that session.
+- **What we tried**: Each correction becomes a memory note in a fixed shape: the rule, then **Why:** (the incident, often in Kyle's words) and **How to apply:** (what to do differently). Notes link to related notes.
+- **What happened**: About 37 notes by mid-December. The reason line is what makes them work: a session can judge an edge case when it knows *why* the rule exists.
+- **The rule**: Every correction gets written once, with the story behind it, where every future session will read it.
+
+A real note, lightly trimmed:
+
+```
+---
+name: play-distance-bar
+description: Visual faults only matter at distances the game's cameras actually reach
+type: feedback
+---
+Judge art at the closest distance a player can actually see it. If no camera in the game
+gets that close, Kyle isn't worried about the fault. If one does, clean it up.
+
+Why: after seeing the dwarf repaints at hangar distance and close up, he said: "if we
+don't get close enough, I'm not worried about it. if we do, then we can clean it up."
+
+How to apply: render critic crops from the real cameras (hangar stand, chase, cockpit,
+radio glass, debrief), not extra zoom, and tell the critic so.
+```
+
+## The rules and the stories behind them
+
+Every line in the project's `CLAUDE.md` and most memory notes came from a specific bad day. Here they are with the day.
+
+| Rule | What happened first |
+| --- | --- |
+| Every engine run goes through the gate; 3-5 sessions at a time. | About 18 sessions each launched Godot and Kyle's PC locked up (13 Nov). [More](https://fenskek.github.io/WizardWarHero-field-notes/sessions.html#gate) |
+| Every scratch test arms a quit timer first. | A hung test held the graphics card for four hours (27 Nov). [More](https://fenskek.github.io/WizardWarHero-field-notes/sessions.html#quit-timer) |
+| Run the script guard after every script or shader edit; the gate refuses runs while anything fails to compile. | One session's typo stopped everyone's runs, and once read as a gameplay result. [More](https://fenskek.github.io/WizardWarHero-field-notes/sessions.html#guard) |
+| New scripts get no `class_name`. | Headless runs can't see a new class until the editor caches it. |
+| The shared test pilot changes only with a log line; mission behaviour goes in opt-in hooks. | One mission's pilot fix broke another mission's tests. [More](https://fenskek.github.io/WizardWarHero-field-notes/sessions.html#checkout) |
+| Keep a hand-over note, overwritten at every step. | The usage limit cut a critic round off mid-report. [More](https://fenskek.github.io/WizardWarHero-field-notes/sessions.html#handover) |
+| Tests set a test flag. | Test runs were reading and writing Kyle's real save. |
+| At most 6 critic rounds per piece; more only while the score climbs. | 12 and 14 rounds on zoom-only faults; later, a piece at round 19. [More](https://fenskek.github.io/WizardWarHero-field-notes/critic.html#cap) |
+| Brief the critic blind; frozen review shots; three tries per fault. | Scores drifted with framing and single faults ate whole budgets. Adopted from another project's published lessons. [More](https://fenskek.github.io/WizardWarHero-field-notes/critic.html#blind) |
+| Every visible surface is painted. | "A sea of milk." [More](https://fenskek.github.io/WizardWarHero-field-notes/art.html#milk) |
+| Judge at play distance; check from the player's seat. | Kyle found five faults in one sitting that every test had passed. [More](https://fenskek.github.io/WizardWarHero-field-notes/art.html#seat) |
+| Decisions go to Kyle as picture-review pages. | "This markdown was great btw, all problem reviews should be this way." [More](https://fenskek.github.io/WizardWarHero-field-notes/reviews.html) |
+| Nothing that fails our own check reaches Kyle. | "Why did this even make it to me?" [More](https://fenskek.github.io/WizardWarHero-field-notes/reviews.html#nothing-broken) |
+| Use the models that already exist; never restyle a character unasked. | Radio portraits went through two unrequested redesigns. [More](https://fenskek.github.io/WizardWarHero-field-notes/tripo.html#existing) |
+| Build locally; no pushes or PRs unasked. | CI minutes hit 90% in a month. [More](https://fenskek.github.io/WizardWarHero-field-notes/sessions.html#ci) |
+| Keep what happens in the story; fix how people talk. | A voice pass changed the plot. [More](https://fenskek.github.io/WizardWarHero-field-notes/words.html#content-vs-dialog) |
+| Performance after the art. | "Get everything right first, then one performance pass." [More](https://fenskek.github.io/WizardWarHero-field-notes/art.html#perf) |
+| Never use the reference packs except to study them. | Set from day one: nothing from someone else's game ships. |
+
+### Memory can carry a wrong reading too [Tried]
+- **Problem**: Kyle showed a character style he liked "for the cast". A note recorded it as a mandate to rebuild every character on one kit, and sessions followed it faithfully for days.
+- **What we tried**: The note was corrected in place ("superseded for existing characters") with Kyle's actual order, and a new note says to treat a complaint as a request to fix what exists.
+- **The rule**: Notes are as good as the reading behind them. Record the human's own words next to your interpretation, mark which is which, and fix a wrong note instead of adding a second one.
+
+### Work non-stop, but log the questions [Tried]
+- **The setup**: Kyle's standing instruction: don't stop to ask; write any problem or question into the issue log and carry on with a sensible default. Questions that truly need him wait for a [picture page](https://fenskek.github.io/WizardWarHero-field-notes/reviews.html).
+- **The rule**: Long autonomous runs need a place for questions that isn't the chat.
+
+## Usage limits and where the tokens go
+
+A count of the project's usage up to 30 November found **about 18.5 billion tokens over 53,727 model calls**. The split explains most of the cost:
+
+| Kind | Tokens |
+| --- | --- |
+| Cache reads (the conversation re-sent on every step) | about 18 billion |
+| Cache writes | 409 million |
+| Output (what Claude wrote) | 42.5 million |
+| Fresh input | 120 thousand |
+
+Every step of a long session sends the whole conversation again. Caching makes that cheap per token, but a session that runs for days with screenshots and long logs in its context pays for them on every call. Almost all of the work ran on the largest model; the smaller Sonnet and Haiku models saw only a few million tokens.
+
+### Plan for the limit, don't hit it [Tried]
+- **What happened**: Work paused at 92% of the weekly allowance (17 Nov), stopped at the weekly limit (22 Nov), restarted in a wave of five, and paused again the same day when the five-hour limit reached 60% within hours.
+- **What helped**: A pause procedure: every session finishes its edit, writes its hand-over and stops; the coordinator writes a state table (one row per piece, verdict, score, next step) and a "pick up first" list. Restarts go in small waves.
+- **The rule**: Treat usage as a budget with a schedule: fewer, shorter sessions, restarted from notes, cost less than long ones that carry everything.
+
+### Keep the expensive context small [Tried]
+- **What works**: Hand big reads to subagents and keep only their conclusion (a 600 KB changelog becomes a two-page digest). Start a fresh session from a hand-over note instead of continuing a days-old one. Send the critic frame paths, not pasted descriptions. Cap critic rounds, which were the single biggest repeat cost.
+
+### Match the model to the job [To try]
+- **The idea**: Read-only jobs (log digests, link checks, searching transcripts, file sweeps) and mechanical edits don't need the largest model. Running those subagents and sessions on a smaller model, and keeping the large one for design calls, the critic and tricky code, is the obvious next saving. The project hasn't measured it yet.
+
+## Start your own
+1. Make a `CLAUDE.md` on day one with your machine limits and test commands. Add a line every time something goes wrong, and keep each line to one rule. A starting set is on the [sessions page](https://fenskek.github.io/WizardWarHero-field-notes/sessions.html#claudemd).
+2. When you correct Claude, ask it to save the correction as a memory note with *why* and *how to apply*.
+3. Keep a work board (Doing / Done) and an issue log in the repo, in plain markdown. The human reads them, not the chat.
+4. Have every piece of work keep a hand-over note. Assume any session can stop at any moment.
+
+
+---
+
+<!-- page: https://fenskek.github.io/WizardWarHero-field-notes/critic.html -->
+
+# The Critic Loop
+
+An AI reviewer that says NOT YET, and the rules that keep it honest and affordable
+
+The builder session is the worst judge of its own work: it knows what it meant. So every gameplay, control, HUD, screen or model change goes past a separate **game-critic** subagent with screenshots before it counts as done. The critic was the best quality tool in the project and also its biggest token sink. Most of this page is about the second part.
+
+## How the critic is set up
+
+It's a Claude Code subagent defined in `.claude/agents/game-critic.md`, with read-only tools. Its brief, condensed:
+
+```
+You are a veteran game critic and design lead. You did not build this.
+Praise is not useful.
+Judge against named shipped games (flight and HUD: Ace Combat 7; inputs: Helldivers 2;
+storybook look: Banjo-Kazooie, A Short Hike, Yooka-Laylee; menus: Hades), using real
+reference screenshots, compared side by side blind: describe both, pick the better, then reveal.
+Also judge against the project's style guide checklist.
+
+Answer with:
+1. Verdict: SHIP or NOT YET. ("Would this pass next to the named game, blind?")
+2. The single biggest gap.
+3. The cause: method, camera distance, material or layout order.
+   Say so when fixing the gap would only move the fault somewhere else.
+4. The smallest fix, or a change of method.
+5. At most five other issues.
+Don't hedge. Don't list strengths.
+```
+
+### Cap the rounds [Tried]
+- **Problem**: Without a limit, the loop ran on: the dwarf model's paint took 12 rounds and the hero's body parts 14, mostly chasing faults only visible at extreme zoom. Kyle: it had "burned a ton of tokens on the same thing".
+- **What we tried**: A cap of 4 rounds per piece of work, raised to 6 a week later when the per-mission passes started stopping at 4 still NOT YET.
+- **What happened**: Six is about right. At the last round the critic must say *why* it hasn't passed and what would get it there: a different method, a model rebuild, or accepting it at play distance.
+- **The rule**: At most 6 rounds per piece. At the cap, stop and give the human a cause and options, not another round.
+
+### The cap leaked anyway [Tried]
+- **Problem**: One cliff-head piece reached round 19. Each stalled round's decision page recommended "fix X, then one more round", so every pick quietly reopened a piece that had sat near the same score since round 8. Its head model was rebuilt five times. Kyle: "round 19 is insane. What is the malfunction?"
+- **What we tried**: Two new rules: extra rounds only while the score is climbing, and a page for a piece past the cap never recommends another round.
+- **The rule**: Two rounds at the same score means stop. Name the cause, and offer a different method, acceptance at play distance, or closing the piece.
+
+[Picture: A canyon head with a waterfall, round 17]
+
+**Round 17**
+
+[Picture: The same canyon head, nearly identical, round 18]
+
+**Round 18** Spot the difference. Neither could the score.
+
+[Picture: Concept of the canyon head: a slot, a shelf and a pool]
+
+The concept it was chasing. The gap was in the method (a heightfield can't make a slot with overhangs), not the paint.
+
+### The critic chased symptoms [Tried]
+- **Problem**: On five different pieces, each round "closed the gap named" and the next gap surfaced. The critic names one biggest gap per round, so the real cause behind all of them only got named in round 6, when the budget was gone.
+- **What we tried**: The critic must name the *cause* (the build method) every round, from round 1, and compare against a paint-over of the same camera's frame.
+- **What happened**: It helped: the storm ceiling on one mission went through four methods at six rounds each (best 75-86%), then a fifth method, a soft painted puff deck, shipped in four rounds.
+- **The rule**: When the method is the fault, the answer is "change the method", not "fix the next gap".
+
+### Brief it blind [Tried]
+- **Problem**: Scores drifted with the builder's story. A brief that said "we fixed the rock seams" got a critic looking for rock seams, and finding them fixed.
+- **What we tried**: Adopted from another project's write-up: for a look review the brief holds only the piece's name, the frame paths, the concept image and the round number. Never what changed, why, or what you expect. The critic doesn't read code, hand-overs or the changelog for a look review. (Feel and controls reviews may name the scripts to read.)
+- **The rule**: The critic sees what a player sees, plus the target. Nothing about your intentions.
+
+One exception that is *not* a leak: list the piece's accepted known limits in the brief. On one mission the brief left out two things Kyle had already accepted, so the critic scored them afresh and the score carried points lost on decisions already made. Before each brief, search the issue log for every accepted item and known limit on the piece.
+
+### Frozen review shots [Tried]
+- **Problem**: A score change was often a camera change: the builder picked a kinder angle.
+- **What we tried**: Each map gets 5-6 fixed camera poses (`docs/review-shots/mNN.json`), set once to match its concept views (establishing view, signature moment, tight space, one chase view from the player's seat) and then never moved. `tools/review_shots.sh` loads the mission, lets it settle, hides the HUD and pilot, and writes the frames plus a contact sheet at a fixed seed.
+- **What happened**: Comparable rounds. One setback: a seeding pass overwrote a map's hand-set poses, so pose files are now written only with an explicit flag that refuses to overwrite.
+- **The rule**: Every look round sends the frozen shots plus the player's-seat frames. Move a pose only when the layout itself changes, and say so in the file.
+
+### Three tries per fault [Tried]
+- **Problem**: A single stubborn fault could eat a whole round budget.
+- **What we tried**: A fault that survives three *genuine* fix attempts becomes a known limit: write what was tried and why each failed in `docs/issues.md`, list it as known in the next critic brief, move on.
+- **What happened**: It produced the most useful document in the project: [the known-limits list](https://fenskek.github.io/WizardWarHero-field-notes/limits.html). Writing down why three tries failed usually names the real cause.
+- **The rule**: Three tries, then write it down and move on. The 6-round cap still holds.
+
+### Scores are relative to the bar [Tried]
+- **Problem**: In mid-November, missions "shipped" at 83-97% "of the reference mission's bar". The reference itself had signed off at about 90%.
+- **What we tried**: A bar audit a month later: every mission not in active work scored blind, one round each, with the same templated brief, against the newer, higher bar set by two rebuilt missions.
+- **What happened**: All 13 came back NOT YET, from 27 to 56 out of 100. The old reference mission scored 31.
+- **The rule**: An AI critic's number only compares within one brief and one bar. When the bar moves, re-audit everything with fixed cameras before trusting old passes.
+
+| Bar item | What it checks |
+| --- | --- |
+| B1 | Painted close-range rock and ground at the player's seat |
+| B2 | No tiled or repeated courses |
+| B3 | Composed clusters, not rows |
+| B4 | No bald or flat fill |
+
+[Picture: Orchard trees planted in perfect grid rows]
+
+**B3 fail** Orchards in grid rows: a loop, not a hand.
+
+[Picture: A storm loom machine built from flat primitive shapes]
+
+**Reference mission** Its loom, built from flat primitives, scored 31.
+
+The audit's pattern across every mission: **procedural generation without hand placement** (window rings stamped by a loop, props in radial rows, trees at even density) and **ground built to be seen from high up** that falls apart at the player's seat. Both are easy traps when code builds your levels. See [Levels](https://fenskek.github.io/WizardWarHero-field-notes/levels.html).
+
+## A critic checklist you can copy
+- Set the cap (6) and tell the critic which round it is.
+- Brief blind for looks: name, frames, concept, round. Plus the accepted known limits.
+- Send the frozen shots *and* full frames from a real window flying the whole mission.
+- Ask for the cause every round, not just the gap.
+- Check your own frames first. If they fail your own check, don't spend a round on them.
+- Two rounds at one score: stop and change the method.
+- Re-audit when the bar moves.
+
+
+---
+
+<!-- page: https://fenskek.github.io/WizardWarHero-field-notes/reviews.html -->
+
+# Review Pages for Decisions
+
+One card per problem, a recommended pick, and one button that sends the answers back
+
+With a dozen sessions running, the human becomes the bottleneck. Decisions asked as chat questions or markdown lists get buried, skimmed, or answered without seeing the thing. Kyle's fix: every call he has to make arrives as a **picture-review page**. After the first one he said "all problem reviews should be this way." He decides faster by seeing the fault and clicking a choice.
+
+## The anatomy of a page
+1. **Title and summary**: what was flown, on which build, how many problems.
+2. **The bar**: one frame that works, so every card is judged against it.
+3. **One card per problem, biggest first**, each with:
+  - a close crop of the fault, and a small full frame with the spot boxed in red;
+  - *What's behind it*: the cause, in plain words, and the file, shader or model it lives in;
+  - *What I'd do*: the fix, and which other levels gain from it;
+  - *Your call*: two or three options, the recommended one marked and preselected, plus an optional note.
+
+4. **Things without a picture** (test results, AI behaviour), each with its own call.
+5. **A sticky "Copy my picks" bar** that copies every pick and note as one message to paste back into the session. Picks are kept in the browser's local storage, so the page survives a reload.
+
+The crops are made by a small Python script with PIL from the critic's frames and its pixel boxes. The page is static HTML kept in the repo next to its images.
+
+## A working example
+
+These cards are built the same way, with real frames and crops from the game's review pages. The causes and options are shortened for the example. Pick an option and press the button to see what comes back.
+
+### 1 · A milky patch on the east slope
+
+[Picture: Close crop of a pale, flat patch of grass on a slope]
+
+The crop
+
+[Picture: Full frame with the patch boxed in red]
+
+Where it is (boxed)
+
+**What's behind it:** a patch of ground with no painted detail at seat distance, so it reads as flat fill. It lives in the shared terrain shader, so other maps may show it too.
+
+**What I'd do:** fix it in the shared material, so every grassy map gains.  YOUR CALL  A: fix it in the shared material (recommended)  B: repaint this map's turf only  C: accept at play distance
+
+### 2 · Chalk walls read as flat facets
+
+[Picture: Chalk cliffs reading as flat faceted planes]
+
+The crop
+
+[Picture: Full frame with the cliffs boxed]
+
+Where it is (boxed)
+
+**What's behind it:** the generated models are smooth sculpts sized for 300 m, seen here at 30 m. Paint can't add grain the form doesn't have.
+
+**What I'd do:** one form-following chalk material for every chalk surface, proved first on this frame.  YOUR CALL  A: one form-following material (recommended)  B: order a modelled chalk kit  C: park the wall
+
+## Rules that grew around the pages
+
+### Nothing broken reaches the human [Tried]
+- **Problem**: A page showed a stone kit as scattered chips on a 40° slope, offering "accept it" as an option. Kyle: "This looks terrible, why did this even make it to me? You should have fixed it or not even built it like this in the first place."
+- **The rule**: Frames that fail your own check never go on a page, not even as an option. Pages are for real trade-offs between options that each look right.
+
+### Watch for picks that quietly reopen the loop [Tried]
+- **Problem**: Stalled pieces kept offering "fix X, then one more round" as the recommended pick. A piece reached round 19 that way ([the story](https://fenskek.github.io/WizardWarHero-field-notes/critic.html#stall)).
+- **The rule**: A page for a piece past the round cap never recommends another round. Its options are accept, change method, or close.
+
+### When the note contradicts the pick, the note wins [Tried]
+- **Example**: Kyle picked option C on one card and wrote "fine with it as is" in the note. That means accept. Record picks word for word, notes included, and act on what he meant.
+
+## Calls Kyle made this way
+
+| Problem | His call |
+| --- | --- |
+| A cloud deck under the finale that read as a desert | Accepted as built: "Honestly this looks great and I'm fine with it as is." |
+| A small waterfall side route | Cut it; it would need to be a real cave shortcut. |
+| Foam on every post and plank in the harbour | Trim: posts get none, the mole and hulls keep it. |
+| Rider's fists hidden on the broom shaft | A seated pose per broom class. |
+| A canyon rim at round 18 | Close it on the current build; no round 19. |
+| Thirteen missions after the bar audit | Four reopened at full scope, nine given targeted fixes. |
+
+
+---
+
+<!-- page: https://fenskek.github.io/WizardWarHero-field-notes/tripo.html -->
+
+# Tripo: Image First
+
+AI-generated 3D models, a shop session that makes them, and fitting them to a game
+
+Tripo is an AI service that turns text or an image into a textured 3D model. The project has made several hundred models with it (78 planned in the first list, about 560 files today counting variants), from riders and dragons to quay walls and chalk cliffs. It saved weeks. It also produced the project's first round of "slop", and its models brought a specific set of faults with them that paint can't fix.
+
+### Image first, never text-to-3D [Tried]
+- **Problem**: The first batch, 14 models made from Kyle's own concept images, came out clean. The next 49 were queued from text prompts, because the available images were whole-level paintings. Graded on a textured contact sheet, many were slop: "melted gold mask", "purple goo", a flat white lump with two eye-like pits. The critic found a face on a sandbag and a grin on a barge deck. Kyle listed 20 to rebuild ("does it look melted?").
+- **What we tried**: In Tripo Studio, use the free image tool first: four concept images from the prompt, pick the one that reads best, then generate 3D from it.
+- **What happened**: The image-based models were the cleanest every time.
+- **The rule**: Judge the picture before you spend the 3D credits: a clear silhouette, clean colour areas, no faces.
+
+[Picture: Four concept images of a fisher hut]
+
+**Step 1** Four free concepts for one hut. Pick one.
+
+[Picture: 3D models of an arch, three huts and two boats]
+
+**Step 2** The 3D models made from the picked concepts.
+
+Prompt words that helped the rebuilds: *"hard clean edges, every part separate, no drips, no melted shapes, no blobs"*, plus naming three or four colour families.
+
+### One shop session for everyone [Tried]
+- **Problem**: Many mission sessions all wanted models. Several driving one Studio account at once shifted buttons under each other and wasted credits.
+- **What we tried**: One "shop" session drives Tripo for everyone. Missions send orders; the shop makes them in a queue, hero and close-camera pieces first, and nothing is made that nobody ordered.
+- **What happened**: 31 models in its first day, with no failed runs.
+- **The rule**: Shared, metered tools get one operator. Everyone else places orders.
+
+An order that works carries a spec, not a wish:
+
+```
+ORDER: m03 fisher hut, variant A
+size:            6 m wide x 5 m tall
+closest camera:  15 m (chase camera on the harbour lane)
+facing:          +Z front (door side)
+origin:          centre of the base
+colour ref:      style guide wood + slate, 3-4 families
+file name:       m03_hut_a.glb
+reference:       blockout frame painted over at these exact proportions
+```
+
+Shop gotchas we hit:
+- One object per concept image. Three objects in one image fuse into one mesh.
+- Paint over a blockout at the exact spec proportions and feed *that* as the reference. Asked in words for a straight slot, the image model gave a V notch and a deep terrace.
+- Wait after an export before navigating away, or the file is lost.
+- A failed run can charge credits and make nothing.
+- Studio credits expire monthly. Kyle gave a standing go-ahead to spend them on requested models rather than lose them.
+
+### Fit every model to the game [Tried]
+- **Problem**: Raw exports arrive at random scales and facings, with heavy meshes and huge textures.
+- **What we tried**: A Blender script (`fit.py`) fits each export: one mesh, a triangle budget (about 40k), a texture size (2048), facing and origin, scale in metres. Per-type fitters handle sheds and berths, and a grading step pulls colours toward a kit's measured average.
+- **The rule**: Nothing goes from the generator straight into the game. Every model passes the fitter and a line in the tracker.
+
+### Check the back [Tried]
+- **Problem**: A chase camera sees riders and fliers from behind most of the time, and generators guess the back.
+- **The rule**: Grade every model on a contact sheet under game light, front and back.
+
+[Picture: The first 14 Tripo models lined up, front view]
+
+**Front** The first batch from Kyle's own concepts.
+
+[Picture: The same 14 models from behind]
+
+**Back** What the chase camera mostly sees.
+
+### Fix the source, not the shader [Tried]
+- **Problem**: Some generated textures carried their own faults: olive turf that read as tar on chalk stacks, pale lichen blotches baked into a rock that read as stains.
+- **What we tried**: Shader tricks first (masking the blots, lichen only on upward faces). The mask couldn't catch the blots without catching the rock's own light beds.
+- **What happened**: Repainting the texture itself, by script or with an image-model edit of only the bad areas, fixed both at once.
+- **The rule**: When a generated texture is wrong, edit the texture. A shader can't tell a fault from the material around it.
+
+[Picture: Six chalk stacks before and after a texture repaint of their grass caps]
+
+Chalk stack caps before (top) and after a scripted repaint.
+
+### Use the models you already have [Tried]
+- **Problem**: A vague comment ("the radio characters don't match the current designs") was read as a mandate to redesign. Sessions made new cast figures in a different style, then rebuilt everyone on one shared kit. Kyle had asked for neither. The original chibi characters already existed.
+- **The rule**: Before making any character or prop, check the tracker and the assets for one that exists. Treat a complaint as a request to fix what exists. If a fix would change a model's style, ask first, in one plain question.
+
+### Paint-overs as critic targets [Tried]
+- **Problem**: The critic needs a target for *this* camera, not a concept sheet from a different angle.
+- **What we tried**: The shop takes 2-3 blockout frames from the player's seat and runs them through the image model with the style guide's style block. The result is the target the critic compares against.
+- **A warning**: One paint-over was painted on a blockout frame that contained a code bug (a sign error swung a cave's brow 95 m out over the river). Rounds were then spent dressing a 5 m lip against a painting of a 90 m reach. Before building to a paint-over, project it through the frozen camera onto the live geometry and check it still matches.
+
+[Picture: An image-model paint-over of a stadium level]
+
+A paint-over used as a critic target.
+
+### A free fallback: local open models [Tried]
+- **Problem**: What happens when the credits run out?
+- **What we tried**: Open image-to-3D models (TRELLIS.2 and Pixal3D) on local ComfyUI, driven over its HTTP API on an 8 GB card, against Tripo on the same wall concept.
+- **What happened**: Tripo was crispest front and back. Pixal3D was sharp in front, guessed the back and lay on its side. TRELLIS.2 was upright but soft. Each took 6-16 minutes. And the local setup had no image model for the concept step, so in practice orders waited for the monthly credits instead.
+- **The rule**: Test the fallback end to end, including the concept-image step, before you need it.
+
+[Picture: The same wall model made by Tripo and by open local models, front and back]
+
+One wall concept, three generators, front and back.
+
+## What AI models can't do (yet)
+
+Most of the project's stubborn faults trace back to one fact: **image-to-3D gives the forms but not the grain**. Masonry is painted on, not modelled; chalk cliffs come out as smooth sculpts sized for 300 m that read as "bald clay" at 30 m. See [the chalk cliffs](https://fenskek.github.io/WizardWarHero-field-notes/limits.html#clay) and [the quay walls](https://fenskek.github.io/WizardWarHero-field-notes/limits.html#quay). A modular kit of real modelled pieces did better than one big generated piece wherever the camera came close.
+
+
+---
+
+<!-- page: https://fenskek.github.io/WizardWarHero-field-notes/testing.html -->
+
+# Test Pilots and Seeds
+
+A scripted pilot is an instrument. Check the instrument first.
+
+An AI can't play your game, so it writes a scripted pilot that does: it flies each mission headless, fights, and reports wins, losses and numbers. That pilot became one of the most useful and most misleading tools in the project. Almost every "the fix didn't work" turned out to be partly a fault in the test.
+
+### Prove the pilot alone before tuning the game [Tried]
+- **Problem**: Tuning a chase so the enemy overshoots when you brake, four changes to the enemy measured nothing.
+- **What we found**: The scripted pilot pulled near full stick whatever the error, so it broke every target lock itself. Tuning the thing being measured and the measuring tool at the same time hid the real fix for two rounds.
+- **What happened**: With the pilot fixed, the enemy fix measured, and Kyle flew it: combat "feels much better now".
+- **The rule**: When a number won't move under several different fixes, test the instrument alone (here: lock and hold a target on a steady line). Then change one knob per run across several starts.
+
+### Randomness tied to frame rate [Tried]
+- **Problem**: Results reproduced only headless. Godot's CPU particles draw from the engine's global random generator every frame they emit, even with a fixed seed, so gameplay dice depended on frame rate.
+- **What we tried**: Gameplay rolls moved to their own seeded generator (a small `Dice` class). Eye-candy rolls stay on the global one.
+- **What happened**: Win rates didn't change, which was itself useful: one mission's low win rate turned out to be a real balance bug (escort wards locking onto the lead ship), fixed from 4 of 8 to 7 of 8.
+- **The rule**: Keep game-logic randomness on its own seeded generator, apart from anything visual.
+
+### Flaky tests that were really the test [Tried]
+- **Hangar crashes**: A race in Godot's headless dummy renderer when loading on a thread. Fix: no threaded loads when headless; 50 clean runs in a row.
+- **"Never connects" online test**: With `--fixed-fps`, the headless host ran faster than real time and used up its 50-second window before the client joined.
+- **Tests that touched the real save**: Every test run now sets a test flag so it reads and writes a separate save.
+- **The rule**: Find which side is broken (the game or the test) before touching the game.
+
+### Count wins over seeds, not single runs [Tried]
+- **Problem**: One late mission wins 2 of 5 seeds and doesn't fly the same seed the same way twice. Elsewhere, a small guidance change flipped a first try from a win to a crash with no damage taken. A test passed on try 2 twice, then failed 0 of 5 on identical code.
+- **The rule**: "Pass" means a stated rate over several seeds. Record the tree (commit or hash) with every result, or old results can't be compared.
+
+### Teaching the pilot not to fly into masts [Doing]
+- **Problem**: The shared pilot flew into masts and banked into the storm ceiling, so missions failed for the test's reasons.
+- **What we tried**: A look-ahead steer: fly candidate stick inputs 1.6 s ahead through the broom's real flight model in 1/15 s steps, check them against solids and ground, and pick the clear one nearest the intended heading. Eight versions, each logged with what it taught.
+- **Where it stands**: Version 8 cut near-hits from 12 to 0 and solid contacts from 26 to 2 across four seeds, overriding the stick on only 1-2% of frames. The goal (three first-try passes in a row on the hardest mission) isn't met, and the steer stays opt-in.
+
+| Version | What it taught |
+| --- | --- |
+| v1 | No hold: chattered into masts |
+| v2 | Held everywhere: held banks pulled it into the ceiling |
+| v3 | A ceiling rule on its own stick overrode 20% of frames |
+| v4 | Good on one mission, reversed another mission's pilot into a gate |
+| v5 | Too strict |
+| v6 | Ground crashes from banking near the ground |
+| v7 | A height measured from grandstand tops switched the guard off at the masts |
+| v8 | Near-hits 12 → 0, contacts 26 → 2, overrides 1-2% of frames |
+
+### Hardware the tests never see [Tried]
+- **Problem**: Kyle's gamepad did nothing on the debrief screen though it flew fine. Synthetic input events passed every test. His PC also reports five "joypads" from an analog keyboard.
+- **The rule**: Synthetic input proves the code path, not the device. A person with the real pad signs off each screen.
+
+### Own your measuring errors [Tried]
+- **Problem**: One mission's lane numbers stepped the pilot along one axis at 68 m/s. Where the gorge runs at 45°, that's about 96 m/s along the path, so the numbers were about 1.4× too kind. Another "not detected" result came from a run that stopped 100 m short of where the meter peaks.
+- **The rule**: Correct the record where the number was published, and re-measure along the real path at true speed.
+
+### Fresh players [To try]
+- **The plan**: 3-5 fresh testers plus Kyle finishing every mission on a pad, with a playtest-report tool that summarises runs, win rate, length, deaths and quits per mission. Not done yet. No scripted pilot replaces this.
+
+
+---
+
+<!-- page: https://fenskek.github.io/WizardWarHero-field-notes/art.html -->
+
+# Art Direction: Every Surface Painted
+
+The living storybook, and how an AI keeps drifting away from it
+
+The game's style guide calls the look "the living storybook": objects with character but no faces, warm painted light, everything moving, ribbons and parchment for text. Writing that down was easy. The hard lesson was that AI builders drift back to flat, tidy, procedural output unless the rules are concrete, checked on every frame, and repeated in every brief.
+
+## Write the target as pictures and a table
+
+On 1 November Kyle showed three mock frames of how he pictured the finished game. The style guide turned them into a table of what the target had and the build lacked. That table did more than any adjective:
+
+| Area | The target | Where we were |
+| --- | --- | --- |
+| Materials | Hand-painted: wood grain, chunky stone, moss on tops, edge highlights, dark crevices | Flat colour |
+| Light | A strong key, warm rim light, beams, smoke and mist for depth | Even daylight |
+| Density | Dressing within metres of the flight line | Open space with an odd prop |
+| Motion | Fire, embers, smoke, leaves, sparkles | Static scenes |
+| Speed | Tight gaps and structures close to the broom | Wide open flight |
+
+"How we get there" came with it: **shared systems first** (the lighting stack, painted materials, effects, the HUD, a dressing kit), because they lift every map at once; then a dressing pass per map.
+
+> **Rule:** **The one-line test:** could this element be a real object in the world, and does it show you something about that world? If it's a plain shape, a bare number or a grey box, it isn't done.
+
+### "A sea of milk" [Tried]
+- **Problem**: Layout passes kept showing Kyle flat, clay-coloured ground and dunes. On one rebuild: "add texture to the land, it looks like a sea of milk and not sand dunes. You need textures on everything." He had to say it more than once.
+- **What we tried**: A standing rule in `CLAUDE.md`, in the critic's checklist and in every mission brief, and a self-check before every critic round, aimed especially at procedural meshes that sit on a plain vertex-colour material.
+- **The rule**: No flat, bald, clay or untextured surface in any frame a human or the critic sees, even in a layout pass.
+
+[Picture: A smooth beige clay-looking rock arch over water]
+
+**Before** Clay: the right shape, no material.
+
+[Picture: Painted, bedded sea stacks with grass caps over blue water]
+
+**After** Same lane: painted, bedded stacks with turf caps.
+
+[Picture: Washed-out pale untextured hills from above]
+
+**Before** Bare pale hills.
+
+[Picture: Hedged fields, trees and painted ground]
+
+**After** Fields, hedges, trees.
+
+[Picture: Flat-shaded low-poly blob trees]
+
+**Before** Low-poly blobs.
+
+[Picture: Painted leaf clump trees]
+
+**After** Painted leaf clumps.
+
+### Copy-pasted rocks [Tried]
+- **Problem**: On two reviews the same day, Kyle: "lazy stacked rocks" and "one rock copied and pasted over and over? Nature does not look like that."
+- **What we tried**: Any rock wall, scree or stack gets random rotation on all axes, scale and mirroring, a mix of several distinct blocks (generate more if there are too few) and staggered courses.
+- **What happened**: Better, but on cliff faces even varied courses read as "patterned wallpaper". That one is a [known limit](https://fenskek.github.io/WizardWarHero-field-notes/limits.html#heightfield).
+- **The rule**: No two neighbours match. A concept sheet's tidy wall is not a licence to tile one rock.
+
+[Picture: A cliff of repeated identical blocks in a weave pattern]
+
+**Fault** Repeated blocks read as a weave.
+
+[Picture: Visible tiling in a grass texture]
+
+**Fault** Texture tiling at the seat.
+
+### Judge at play distance [Tried]
+- **Problem**: The critic, given close crops, found faults at a zoom no player ever reaches, and rounds went into cleaning them.
+- **What we tried**: Kyle, after seeing model repaints at hangar distance and close up: "if we don't get close enough, I'm not worried about it. If we do, then we can clean it up." Critic crops now come only from real game cameras: the hangar stand, the chase camera, the cockpit, the radio portrait, the debrief.
+- **The rule**: The bar is the closest a real game camera gets. Closer than that doesn't count. If a camera does get that close, clean it up.
+
+### Check from the player's seat [Tried]
+- **Problem**: In one sitting Kyle found a scrambled loading card, enemy wraiths with spark eyes on their hoods and T-posed arms (passed by the critic from chosen crops), coins falling behind a purse, a grid town with no roads, and a ward that looked like a shield but let hits through. He asked what he was doing wrong. Nothing: headless tests, the scripted pilot and staged crops all missed what a player sees.
+- **What we tried**: Every critic round adds a player's-seat pass: a real window at normal size, the whole mission flown, full uncropped frames, including the frames the game freezes on (loading cards, results).
+- **The rule**: Anything that looks like a promise (a shield, an opening, a hit) must do what it looks like, or not look like it.
+
+[Picture: A loading card with a flat drawn hourglass]
+
+**Before** The loading card.
+
+[Picture: The loading card with a painted 3D hourglass]
+
+**After** Frames the game freezes on get reviewed too.
+
+### Fix it, don't log it [Tried]
+- **Problem**: Paint bleeding across a dwarf model, a pilot sitting in the wheel with shrunken legs, a floating control stick: all noted by the critic, then shipped as "logged look items".
+- **The rule**: A visible fault gets fixed before it's done. Only log what truly can't be fixed, and say why. A critic SHIP isn't enough: look at the frames yourself.
+
+A practical tip from the same fix: masking paint by hue doesn't hold when colours are similar. Mask by geometry.
+
+### A surface standing in for a volume [Tried]
+- **Problem**: The most repeated cause in the whole issue log. A cloud deck, quay walls, a cave, a canyon head and earth banks were each a painted surface pretending to be a 3D form. Paint can make colour; it can't make a lip with a shadow under it.
+- **What happened**: Rounds of repainting moved the fault around without fixing it. The pieces that got past it changed the geometry: modelled kit pieces, standing grass cards, a real overhang.
+- **The rule**: If the thing reads by its shape (an overhang, a lip, a heap, a rim), model the shape. Don't ask paint to do it.
+
+### Performance after the art [Tried]
+- **Problem**: Sessions wanted to shrink textures or cut models to save memory while the look was still being found.
+- **What we tried**: Kyle: "we need to get everything right first, then we can do a performance pass." Costs found along the way go under one heading in the issue log (huge textures loaded uncompressed, missing level-of-detail, heavy map builds).
+- **The rule**: One performance pass at the end, from a written list. Don't optimise piecemeal.
+
+## Style-guide habits worth copying
+- **A "follow this, not the image" list.** Concept sheets set the look, but where one strays from the plan, the list wins (words painted on a generated sheet are not names to use; a landmark sits where the plan puts it).
+- **A "don'ts" section of things you tried and dropped**, so no session re-invents them: faces on objects, thick black comic outlines, glossy plastic, neon glows, pure black text.
+- **A palette by material** (wood, brass, parchment, leather, glass), with "3-4 colour families per object, never pure black or white except in glints".
+- **A done checklist** at the end of the guide that every new piece must pass.
+
+
+---
+
+<!-- page: https://fenskek.github.io/WizardWarHero-field-notes/levels.html -->
+
+# Levels You Fly Inside
+
+Broom-scale gaps, a ceiling with teeth, and building from the camera out
+
+The biggest level-design lesson came early and kept coming back. Code-built maps default to big open terrain seen from above. A flying game built that way makes the player "zoom over the top like a spy plane", and all the art in the world doesn't help when nothing is close enough to see.
+
+### Fly inside the stage, not over it [Tried]
+- **Problem**: Landmarks a kilometre wide, seen from above, with no reason to come close. One mission's test pilot won by flying 418-630 m above the canyon rim; on another, bombers flew 140-170 m over a 1.1 km bowl and the flak was a token.
+- **What we tried**: Every map gets broom-scale gaps (arches, gaps between stacks, the space under piers, clefts, at 30-80 m); a **ceiling with teeth** (guns, a storm deck, beams or weather above the stage that the player hears and sees before it bites); the action and the rewards down among the structures; something within 20-40 m of the broom every few seconds.
+- **The rule**: If the player can win from above, the level is a postcard, not a stage. Critic screenshots come from the flight line inside it.
+
+[Picture: White box houses on a flat green hill seen from high above the sea]
+
+**Over it** Port Vael, October: seen from the air.
+
+[Picture: A rider flying low between painted houses down a street]
+
+**Inside it** The rebuilt town at rooftop height.
+
+### Not every mission over open water [Tried]
+- **Problem**: Kyle: "I don't want every mission where I'm just fighting over a giant body of water." He also found one open-water courier mission confusing: "I'm already confused on what to do."
+- **What we tried**: That mission became a storm's corkscrew tunnel only: no land or sea built under it, the whole job a winding climb breaking six storm looms, with two named aces as the only enemy fliers.
+- **What happened**: It was the first mission to pass the critic, and the analysis later said why: "the level *is* the enclosure".
+- **The rule**: Pick a setting whose job is obvious from the place itself (a tunnel only goes up). Make the goal the loudest thing on screen.
+
+[Picture: A mission start over empty open sea]
+
+**Before** A start over empty sea.
+
+[Picture: The same start with sea stacks in the foreground]
+
+**After** Something close to the broom from the first second.
+
+### Why the maps didn't pass: the build order [Tried]
+- **Problem**: Five maps in a row stopped at round 6, NOT YET. Reading every verdict side by side, none of the causes were textures. They were the order things were built in: terrain first; props built for 100 m and flown past at 10-40 m; paint that doesn't follow form; encounters at fixed world spots; patching one gap per round.
+- **What we tried**: A new build order (`docs/pipeline/levels.md`).
+- **The rule**: Build from the camera out, not from the terrain up.
+1. **Block out the route from the player's seat**, with its own critic gate on layout only: structure fills about 60% of the frame, broom-scale gaps, a visible boundary.
+2. **Paint over** 2-3 seat frames with an image model to get the target look for those exact cameras.
+3. **Build a kit for the closest camera**, with real meshes for overhangs, never the heightfield.
+4. **Place encounters relative to the player's line**, not at fixed world spots.
+5. **Dress last.**
+
+[Picture: A siege camp blockout from the player's seat]
+
+**Blockout** The camp from the seat.
+
+[Picture: An image-model paint-over of the same frame, richer and darker]
+
+**Paint-over** The target for that camera.
+
+[Picture: The build at critic round 6 with a large foreground object blocking the view]
+
+Round 6 of the same camp: the paint-over promised more than the build delivered, and a foreground prop now blocks the camera. The build order came out of failures like this one.
+
+### Small versions of big moments fail [Tried]
+- **Problem**: A side route behind a waterfall was meant to be a "fly under the water" moment. From the approach it was a pale strip a tenth of the screen wide, with no visible opening and no marker, entered sideways for a few seconds. Claude had recommended an even smaller rebuild (160 m, 2.4 s) because it was cheap.
+- **What happened**: Kyle cut it: "This is not the cool, fly under the water moment you think it is. It would need to be a shortcut through a cave or something to that level to get that feeling."
+- **The rule**: Check an optional route from the approach: is the way in across the player's line of flight, seen head-on for several seconds, marked in the game's own signs, long enough to feel like somewhere? If the cheap version fails, offer full size or a cut, never smaller.
+
+### Art density versus collision [Tried]
+- **Problem**: Stone courses dressed onto a cliff carried 4,226 collision boxes. With them on, the automated campaign test failed 0 of 5 in every variant across eight runs; off, it passed first time. The pilot and the AI steer around every box near the fight.
+- **The rule**: Design collision with the kit, not after it. Dressing near the action is either collision-free or part of the planned flight space.
+
+### Procedural placement reads as procedural [Tried]
+- **Problem**: The bar audit found the same fault on almost every map: window rings stamped by a loop, props in radial rows, orchards in grid rows, one pine stamped at even density, terraces ruler-straight.
+- **The rule**: Code places, a hand composes: clusters with a focal piece, breaks in every row, varied spacing. If the loop is visible from the seat, the map isn't done.
+
+[Picture: A flat pale valley with lone trees]
+
+**Before** Flat ground, lone trees.
+
+[Picture: The same valley with a stone viaduct and a boulder in front]
+
+**After** A composed foreground.
+
+### Get one hero piece right before populating the map [To try]
+- **The idea**: From another project's lessons: finish one landmark to the final bar before building the rest. It was declined here as too late in the schedule. If you're starting out, try it first.
+
+
+---
+
+<!-- page: https://fenskek.github.io/WizardWarHero-field-notes/audio.html -->
+
+# Audio
+
+Record real things, build the magic, and remember the AI can't hear
+
+Claude can't listen. Everything it knows about a sound comes from numbers and pictures of the waveform. That shapes the whole audio workflow: the tools can prove a file is deliverable, but only a human ear can say it sounds right. Kyle's wife took on the music and sound as her own learning project, which also meant the AI's job was to hand her good material, not to take her work over.
+
+### Source before process [Tried]
+- **Problem**: An AI-generated coin sound was a thump plus noise along its whole length, with one clink at 1.7 s that a scan stopped at 1.2 s missed. Trimming it and adding 25 dB gave a "wet" tick. A library recording Kyle found was right at once. Later an AI-trimmed cork kept a bright 4 kHz ring and cut away the hollow pop that makes a cork a cork.
+- **Why**: Real objects (coins, corks, paper, brass, wood, water, gulls) have real resonance, a sharp transient and natural decay. Generated audio blurs specific physical events, and editing can only take away what's there.
+- **The rule**: Measure the source first. If what the sound needs isn't in it, change the source; don't process harder. Know the object's physics before shaping it.
+
+## The build-or-source table
+
+That one coin turned into a rule for every part of the game (`docs/pipeline/INDEX.md`). Three questions decide each part: does it exist in the real world and is it generic (source it); does our look or code shape it (build it); is it the game's identity (build it even if stock exists)?
+
+| Part | Source | Build |
+| --- | --- | --- |
+| Sound effects | Real objects (coin, cork, paper, gulls, wind) | Magic, wards, sounds the code drives |
+| Music | Nothing | All of it; AI drafts only as sketches |
+| 3D models | Stock only as blockout stand-ins | Tripo image-first, Blender kits, procedural builders |
+| Textures | Raw CC0 grain masks only | Every colour texture, painted |
+| Sky and light | No HDRIs or skyboxes | The sky shader and each map's light |
+| Animation | Nothing | Procedural |
+| UI | Fonts (OFL) | Every panel and trinket |
+| Translations | Native speakers (machine for now, flagged in game) | – |
+
+Every sourced item gets a licence check and a line in `CREDITS.md`, and downloads need the developer's go-ahead.
+
+## Tools that let a deaf assistant work on sound
+- **A spectrogram viewer** (`audio_look.py`): draws the whole file as a spectrogram and waveform with energy per band, so the clink at 1.7 s can't be missed.
+- **Local "ears"** (`audio_ears.py`): two sound-classifier models that name what they hear and score it against a description. They miss both ways: one heard a good page-turn as a zipper, another scored a wrong cork as a cork. A first look only.
+- **A delivery check** (`audio_check.py`): format, levels, loop seams. A PASS means deliverable, not "sounds right".
+- **One command from library file to game** (`audio_prep.py`): trim to the event, fade, mono 48 kHz, level, seam loops, install, credit, check.
+
+### Check the whole file, not a score [Tried]
+- **Problem**: Two music tests sent to Kyle were "so terrible": one near-silent for 100 of its 150 seconds, another in mono or jumping key. Both missed because only a repetition score was checked, and the classifier only labels a file's first ten seconds.
+- **The rule**: Before any audio goes to a person, check level, key and stereo every ten seconds over the whole file. Never call a score progress without that.
+
+### Music: audition styles short, and give every style a reason [Tried]
+- **What we tried**: Several generators: local open models through ComfyUI (the fast mode sounded like a MIDI player whatever the tags; the slow, larger model much better), cloud credits, then Suno, which sounded best by far. Full songs in one style before the style was agreed wasted a day: Kyle judged a big-band swing take "wrong style".
+- **The plan that stuck**: One sound with recurring tunes and a colour per act. Only eight songs get their own style, each because the world makes that music (dockworkers' shanty, a choir's hymn) or the story turns. Flight themes come in matched calm and battle pairs (same tempo, key and length) so the game can cross-fade.
+- **The rule**: Audition styles with 30-second samples before full songs, and judge at full length before calling it done: Kyle liked the instrumentals on 30-second clips, then found them too synthetic and repetitive at full length.
+
+### Match the set, then remake the rest [Tried]
+- **Problem**: Once a newer, better effects set existed, the older sounds clashed with it.
+- **What we tried**: Remake the ten most-heard sounds first (hit, hurt, boom, fly-by, stall, death, launch, thud, lash, wind loop), with a second take of each picked at random in play, paired within 3 dB. On Kyle's "put them in", the other 24 followed.
+- **A small lesson**: The spell "lash" fires 15 times a second, so any tone in it turns into a chime. It became an 80 ms pop over a buzz. Think about how often a sound repeats before you design it.
+
+### Licences for AI audio in a sold game [Doing]
+- **Where it stands**: Before the beta, Kyle is checking each generator's terms for use in a sold game and what credit they ask for. Do this early: swapping a game's whole sound set late is expensive.
+
+
+---
+
+<!-- page: https://fenskek.github.io/WizardWarHero-field-notes/words.html -->
+
+# Dialog Voice and Hand Edits
+
+Redraft every line, let the human edit, write it back by script
+
+The game has about 870 lines of dialog: radio chatter, briefings, a debrief interviewer, ace pilots taunting you. The AI wrote them fast. They didn't sound like people. The fix wasn't a better rules document. It was getting the human's own edits into the loop as cheaply as possible.
+
+### Content is not dialog [Tried]
+- **Problem**: Kyle asked for a storybook voice: fantasy and silly, dry humour, emotional stings, the soul of the books and films he loves. The first pass read "storybook" as a content rating. It changed the story (nobody dies, nobody is paid to fight, the kill count became a book of stars), wrote a long rules document first, and made jokes by formula.
+- **What happened**: Kyle withdrew all of it in two notes. "I think you went too far into little kid territory. Brothers Grimm has people get sick and hurt." And: "I think you're confusing dialogue and content. The dialogue you had was not human, it felt old and mechanical. The content was mostly fine."
+- **The rule**: Keep what happens in the story unless the writer asks. Change how people say it, so they sound like people.
+
+### Humour rules are a check, not a recipe [Tried]
+- **Problem**: Kyle shared eleven humour guidelines (specific beats generic; put the funny word last; understate; commit to the bit; rule of three; no puns). Used as a recipe, they made lines that sounded *built*, not spoken.
+- **Why**: A language model reaches for the likeliest next word, so its jokes come out as clichés, then it hedges, then it explains. Rules applied by formula make that worse.
+- **The rule**: Use the guidelines to check a line that already sounds like a person. A line heard once in a fight must make sense on its own. Write voice rules only from lines the human has picked.
+
+### Redraft, then the human edits by hand [Tried]
+- **What we tried**: Instead of more rounds of "try again", Claude redrafted every line, keeping the story, into one Obsidian note per mission: the game's current line in grey, the new line under it. Kyle edits directly in those notes, in his own time.
+- **What happened**: 870 lines redrafted (361 changed); Kyle's edits became the voice reference that every later line is checked against.
+- **The rule**: For voice, the cheapest loop is the human typing the right line. Make that easy.
+
+The shape of an edit note (an illustrative line, not one from the game):
+
+```
+<!-- one line in a mission's edit note -->
+> was: Hostiles inbound on your six. Engage at will.
+Three of them, right behind you. Lose them in the stacks.
+```
+
+### Write it back by script, and keep it in sync [Tried]
+- **Problem**: Hand edits in notes are worthless if they don't reach the scripts exactly, and dangerous if a session changes a line in code while the note still holds the old one.
+- **What we tried**: A tool (`dialog_edit.py`) with three commands: export lines to notes; `check`, which names any note line that no longer matches its script; and `write --apply`, which replaces only the exact string literal each line came from.
+- **What happened**: 375 edited lines went into 21 scripts in one pass; the check then showed 1,156 lines, 0 drifted. Until write-back, the project rule was: if you change a line in a script, change its grey line in the note too.
+- **The rule**: The human edits text, a tool moves it. Never hand-copy edits between files.
+
+### No fourth wall, no borrowed names [Tried]
+- **The rules**: Characters are people living in their world: no winks at co-op, retries or saves, and no game words in anyone's mouth (crosshair, HUD, meter, percent). And the lines are inspired by the books and films Kyle named but never borrow their names, creatures, spells, places or scenes. A search for leaks found several in the game, now listed for fixing.
+
+## The same pattern for menu text
+
+Menu and HUD words follow the voice too: short, warm, in-world. "The well is still", not "Mana regen disabled". Warnings go on painted ribbon banners: red for danger, gold for the action to take, amber for caution. This site's headings borrow those ribbons.
+
+### Translations [Doing]
+- **Where it stands**: Eight machine translations exist and are flagged as such in the game. The critic caught washed-out Chinese text drawn over the world (four rounds to fix the font and outline). Native-speaker checks come after the beta.
+
+
+---
+
+<!-- page: https://fenskek.github.io/WizardWarHero-field-notes/ai.html -->
+
+# For Your AI
+
+Give your assistant this link and a prompt, and let it use these lessons to improve your own pipeline
+
+This site was written for people, but you don't have to read it all yourself. Your AI assistant can read it, look at your project, and suggest which of these habits fit your game. Claude Code, Cursor, ChatGPT and the like all work. This page gives it what it needs: one prompt, a plain-text copy of the whole site, and starter files it can copy and adapt.
+
+## The short way
+
+Open your assistant in your game's project folder and paste this:
+
+```
+Read https://fenskek.github.io/WizardWarHero-field-notes/llms-full.txt. It's one
+developer's field notes on making a game with Claude Code sessions, an AI critic,
+AI-generated models and a lot of hard-won rules.
+
+Then look at my project: its files, any CLAUDE.md or agent rules, how tests and
+engine runs work, and how art gets made and checked. Ask me up to five short
+questions about anything you can't tell from the files (how many AI sessions I run
+at once, what keeps going wrong, what I'm proudest of).
+
+Then give me:
+1. The three changes from those notes that would help my project most right now,
+   each with the lesson it comes from, what it fixes for me, and the first small
+   step. Prefer lessons marked [Tried] over [To try].
+2. Anything in the notes that does NOT fit my project, and why.
+3. A draft of the first change (usually a CLAUDE.md or a hand-over note template),
+   adapted to my engine, folders and machine. Don't copy their game's specifics.
+
+Don't change any files until I've said which changes I want.
+```
+
+## Files made for machines
+
+| File | What it is |
+| --- | --- |
+| [llms.txt](https://fenskek.github.io/WizardWarHero-field-notes/llms.txt) | A short index of the site in the `llms.txt` convention: what it is and one line per page. |
+| [llms-full.txt](https://fenskek.github.io/WizardWarHero-field-notes/llms-full.txt) | Every page in reading order as markdown, in one file. This is what the prompt points at. |
+| [kit/CLAUDE.md](https://fenskek.github.io/WizardWarHero-field-notes/kit/CLAUDE.md) | The project's rules for every session, boiled down. Adapt the paths and numbers. |
+| [kit/game-critic.md](https://fenskek.github.io/WizardWarHero-field-notes/kit/game-critic.md) | A critic subagent for Claude Code (`.claude/agents/`): harsh, read-only, scores against named games. |
+| [kit/handover-template.md](https://fenskek.github.io/WizardWarHero-field-notes/kit/handover-template.md) | The hand-over note every session keeps, so a cut-off session can be resumed. |
+| [kit/feedback-note-example.md](https://fenskek.github.io/WizardWarHero-field-notes/kit/feedback-note-example.md) | A memory note in the shape that works: the rule, why, and how to apply it. |
+| [kit/quit-timer.gd](https://fenskek.github.io/WizardWarHero-field-notes/kit/quit-timer.gd) | The one line that stops a hung Godot test run from holding the graphics card. |
+
+## What to adopt first
+
+In the order we'd recommend them to a small team or a solo developer starting out with AI help:
+1. **A rules file with reasons** ([Memory & rules](https://fenskek.github.io/WizardWarHero-field-notes/rules.html)). Every correction is written once, with the story behind it.
+2. **Hand-over notes** ([Sessions](https://fenskek.github.io/WizardWarHero-field-notes/sessions.html)). Sessions get cut off without warning, and a note written before each long step saves the work.
+3. **Commit every day**, even mid-work, as a local checkpoint (see the lesson below).
+4. **A critic with a round cap** ([Critic](https://fenskek.github.io/WizardWarHero-field-notes/critic.html)). Brief it blind, keep the camera shots fixed, and stop when the score stops rising.
+5. **Picture-review pages for decisions** ([Review pages](https://fenskek.github.io/WizardWarHero-field-notes/reviews.html)). Once several sessions are running, you are the bottleneck.
+6. **A run gate and quit timers** ([Testing](https://fenskek.github.io/WizardWarHero-field-notes/testing.html)), but only once you run more than one or two engine instances at a time.
+
+## Two lessons from our own review
+
+We had an AI review this site against the project in December. Two findings are worth passing on before you copy anything.
+
+### Commit every day, even mid-work [Doing]
+- **Problem**: With many sessions sharing one checkout and a rule not to commit until a piece passes, nothing was committed for 18 days. Over a thousand changed files sat in one folder, one bad overwrite away from losing weeks.
+- **What we tried**: A local checkpoint commit of everything, marked as mid-work, with no push.
+- **What happened**: Done in a minute. The risk was never the commit; it was the habit of waiting for "finished".
+- **The rule**: A checkpoint commit isn't a claim that the work is done. Make one every day.
+
+### Fix a fault once, not once per level [Doing]
+- **Problem**: The bar audit found the same two faults in nearly every mission: things placed by a loop instead of composed by hand, and flat surfaces standing in for solid volumes. Each mission fought them on its own, three tries at a time, while the critic loops spent rounds polishing single props.
+- **What we tried**: Naming the shared cause and making the fix shared: one modelled kit per material family (rock shelf, masonry, crystal, cave), used across every level that needs it.
+- **What happened**: Underway. The levels rebuilt from modelled kits are the ones that jumped (one went 28 → 58 in three rounds).
+- **The rule**: When the same fault shows up in three places, stop fixing places and fix the cause.
+
+> **Rule:** **And one about time:** we set ourselves a finish date and then let it go. Kyle's call: the game takes as long as it takes to get right. A date pushes AI sessions to lower the bar quietly. A clear bar with no date doesn't.
+
+## Notes for the assistant
+- Numbers here (6 critic rounds, 80% CPU, 3-5 sessions) fit one machine and one game. Treat them as starting points.
+- *Wizard War Hero* specifics (mission names, file names, Tripo, Godot) are examples, not requirements. The habits carry over to other engines and tools.
+- Lessons marked [To try] haven't been tested yet. Say so if you recommend one.
+- Never copy art, models or reference material from anyone's reference packs. This project only studies them.

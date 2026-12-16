@@ -1,0 +1,34 @@
+# Wizard War Hero field notes
+
+> One developer's notes on making a broom-flying storybook game in Godot with many Claude Code sessions at once, AI-generated 3D models (Tripo) and an AI critic that grades screenshots. Two strands: the game's progress, mission by mission, and the method, written as a tutorial. Each lesson is marked [Tried], [Doing] or [To try] and ends in a rule.
+
+If a person sent you here to improve their own game pipeline, read the full text, look at their project, and follow the prompt on the "For your AI" page. Treat numbers and tool names as examples from one machine and one game.
+
+## Full text
+- [Every page as markdown, in reading order](https://fenskek.github.io/WizardWarHero-field-notes/llms-full.txt)
+
+## The game
+- [The story so far](https://fenskek.github.io/WizardWarHero-field-notes/story.html): October to December 2026, in dates and pictures
+- [Mission by mission](https://fenskek.github.io/WizardWarHero-field-notes/missions.html): Seventeen missions, from the October rough draft to mid-December 2026
+- [Known limits and open problems](https://fenskek.github.io/WizardWarHero-field-notes/limits.html): Faults that beat three honest tries, and what each one teaches
+- [What's next before the beta](https://fenskek.github.io/WizardWarHero-field-notes/next.html): Where things stand in mid-December 2026, and everything still to try
+
+## The method
+- [Running many Claude sessions at once](https://fenskek.github.io/WizardWarHero-field-notes/sessions.html): A coordinator, a shop, a dozen workers, one PC and one git checkout
+- [Memory, rules and models](https://fenskek.github.io/WizardWarHero-field-notes/rules.html): How Kyle teaches Claude once instead of every session, and where the tokens go
+- [The critic loop](https://fenskek.github.io/WizardWarHero-field-notes/critic.html): An AI reviewer that says NOT YET, and the rules that keep it honest and affordable
+- [Review pages for decisions](https://fenskek.github.io/WizardWarHero-field-notes/reviews.html): One card per problem, a recommended pick, and one button that sends the answers back
+- [Tripo: image first](https://fenskek.github.io/WizardWarHero-field-notes/tripo.html): AI-generated 3D models, a shop session that makes them, and fitting them to a game
+- [Test pilots and seeds](https://fenskek.github.io/WizardWarHero-field-notes/testing.html): A scripted pilot is an instrument. Check the instrument first.
+- [Art direction: every surface painted](https://fenskek.github.io/WizardWarHero-field-notes/art.html): The living storybook, and how an AI keeps drifting away from it
+- [Levels you fly inside](https://fenskek.github.io/WizardWarHero-field-notes/levels.html): Broom-scale gaps, a ceiling with teeth, and building from the camera out
+- [Audio](https://fenskek.github.io/WizardWarHero-field-notes/audio.html): Record real things, build the magic, and remember the AI can't hear
+- [Dialog voice and hand edits](https://fenskek.github.io/WizardWarHero-field-notes/words.html): Redraft every line, let the human edit, write it back by script
+- [For your AI](https://fenskek.github.io/WizardWarHero-field-notes/ai.html): Give your assistant this link and a prompt, and let it use these lessons to improve your own pipeline
+
+## Starter kit
+- [CLAUDE.md](https://fenskek.github.io/WizardWarHero-field-notes/kit/CLAUDE.md): rules every session reads
+- [game-critic.md](https://fenskek.github.io/WizardWarHero-field-notes/kit/game-critic.md): a read-only critic subagent for Claude Code
+- [handover-template.md](https://fenskek.github.io/WizardWarHero-field-notes/kit/handover-template.md): the note that lets a cut-off session be resumed
+- [feedback-note-example.md](https://fenskek.github.io/WizardWarHero-field-notes/kit/feedback-note-example.md): a memory note with its reason
+- [quit-timer.gd](https://fenskek.github.io/WizardWarHero-field-notes/kit/quit-timer.gd): stops hung Godot test runs
