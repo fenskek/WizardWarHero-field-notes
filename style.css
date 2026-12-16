@@ -1,0 +1,223 @@
+/* Wizard War Hero: lessons site. Storybook look: parchment, warm ink, ribbon headings.
+   Palette from the game's style guide (section 2): parchment #f7e3b3 / #f1dcaa, edge #8a5a24,
+   ink #3a2208 (never black), brass #e6b347, wood #9a5a2a, danger ribbon #db4238,
+   action ribbon #ffc740, caution #f28c33, ward blue #1e6fc4. */
+
+@font-face { font-family: "Cinzel Decorative"; src: url("fonts/CinzelDecorative-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "MedievalSharp"; src: url("fonts/MedievalSharp.ttf") format("truetype"); font-display: swap; }
+
+:root {
+  --parch: #f7e3b3;
+  --parch-mid: #f1dcaa;
+  --parch-deep: #e6c98c;
+  --edge: #8a5a24;
+  --ink: #3a2208;
+  --ink-soft: #5e3d1a;
+  --brass: #e6b347;
+  --brass-dark: #7a4e0c;
+  --wood: #9a5a2a;
+  --wood-dark: #683816;
+  --red: #db4238;
+  --gold: #ffc740;
+  --amber: #f28c33;
+  --ward: #1e6fc4;
+  --moss: #4f7a2e;
+  --night: #241509;
+  --title: "Cinzel Decorative", "Palatino Linotype", Palatino, Georgia, serif;
+  --hand: "MedievalSharp", "Palatino Linotype", Georgia, serif;
+  --body: Georgia, "Palatino Linotype", Palatino, "Book Antiqua", serif;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--night); }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 1.07rem/1.65 var(--body);
+  /* warm lamplight from the top left over a dark desk */
+  background:
+    radial-gradient(ellipse at 15% -10%, rgba(255, 190, 90, .35), transparent 55%),
+    radial-gradient(ellipse at 90% 110%, rgba(120, 50, 10, .5), transparent 60%),
+    linear-gradient(#2d1a0b, #1c1007);
+  min-height: 100vh;
+}
+
+a { color: #7a2f0c; text-decoration-color: rgba(122, 47, 12, .45); text-underline-offset: 2px; }
+a:hover { color: var(--red); }
+
+/* ---------- the page: a parchment sheet ---------- */
+.sheet {
+  max-width: 980px;
+  margin: 28px auto 40px;
+  padding: 34px 48px 40px;
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(138, 90, 36, .28) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .12  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    linear-gradient(170deg, var(--parch) 0%, var(--parch-mid) 60%, var(--parch-deep) 100%);
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px var(--edge), 0 0 0 7px #4a2a0e, 0 18px 50px rgba(0, 0, 0, .6);
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px;
+  padding-bottom: 12px; margin-bottom: 22px;
+  border-bottom: 2px solid rgba(138, 90, 36, .5);
+  font-family: var(--hand);
+}
+.topbar .home { font-family: var(--title); font-size: 1.05rem; text-decoration: none; color: var(--ink); }
+.topbar nav { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .95rem; }
+.topbar nav a { text-decoration: none; }
+.topbar nav a[aria-current="page"] { color: var(--red); border-bottom: 2px solid var(--red); }
+
+/* ---------- headings ---------- */
+h1 {
+  font-family: var(--title);
+  font-size: clamp(1.7rem, 4.4vw, 2.7rem);
+  line-height: 1.15;
+  text-align: center;
+  margin: 8px 0 4px;
+  color: var(--wood-dark);
+  text-shadow: 0 1px 0 #fff3cc, 0 2px 6px rgba(138, 90, 36, .35);
+}
+.kicker { text-align: center; font-family: var(--hand); color: var(--ink-soft); margin: 0 0 22px; font-size: 1.1rem; }
+
+/* the ribbon banner, as in the game's HUD callouts */
+h2 {
+  position: relative;
+  display: table;
+  margin: 46px auto 18px;
+  padding: 7px 34px 8px;
+  font-family: var(--title);
+  font-size: clamp(1.05rem, 2.6vw, 1.4rem);
+  color: #fff2c7;
+  text-shadow: 0 1px 0 #6b330f, 0 0 3px #6b330f;
+  background: linear-gradient(#e3564a, var(--red) 45%, #a52a22);
+  box-shadow: inset 0 1px 0 rgba(255, 220, 180, .5), 0 3px 0 #7d1d17, 0 5px 10px rgba(60, 20, 5, .35);
+  text-align: center;
+}
+h2::before, h2::after {
+  content: ""; position: absolute; top: 9px; bottom: -9px; width: 26px; z-index: -1;
+  background: #9e2620;
+}
+h2::before { left: -18px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 38% 50%); }
+h2::after { right: -18px; clip-path: polygon(0 0, 100% 0, 62% 50%, 100% 100%, 0 100%); }
+h2 { z-index: 0; isolation: isolate; }
+h2.gold { background: linear-gradient(#ffd86a, var(--gold) 45%, #d99a1c); color: var(--ink); text-shadow: 0 1px 0 #fff4c4; box-shadow: inset 0 1px 0 #fff8d8, 0 3px 0 #9a6a10, 0 5px 10px rgba(60, 20, 5, .35); }
+h2.gold::before, h2.gold::after { background: #b98012; }
+
+h3 { font-family: var(--title); font-size: 1.12rem; margin: 0 0 6px; color: var(--wood-dark); line-height: 1.3; }
+h4 { font-family: var(--hand); font-size: 1.05rem; margin: 18px 0 4px; }
+
+p, li { hyphens: auto; }
+.lede { font-size: 1.15rem; }
+code, kbd { font: .9em/1.4 Consolas, "Courier New", monospace; background: rgba(138, 90, 36, .13); padding: 1px 4px; border-radius: 3px; word-break: break-word; }
+pre { background: #2c1a0a; color: #f7e3b3; padding: 14px 16px; border-radius: 4px; overflow-x: auto; box-shadow: inset 0 0 0 1px #6b330f; font-size: .88rem; }
+pre code { background: none; padding: 0; color: inherit; }
+blockquote { margin: 16px 0; padding: 8px 18px; border-left: 4px solid var(--brass); background: rgba(255, 240, 190, .55); font-family: var(--hand); font-size: 1.08rem; }
+hr { border: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--edge), transparent); margin: 34px 0; }
+
+/* ---------- the rule card (brass plate) ---------- */
+.rule {
+  margin: 18px 0 26px; padding: 14px 18px 14px 56px; position: relative;
+  background: linear-gradient(#fff0b0, var(--brass) 70%, #c99430);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px var(--brass-dark), inset 0 0 0 4px #ffe8a0, 0 4px 10px rgba(80, 40, 5, .3);
+}
+.rule::before { content: "\2726"; position: absolute; left: 18px; top: 10px; font-size: 1.6rem; color: var(--brass-dark); }
+.rule strong:first-child { font-family: var(--title); }
+
+/* ---------- lesson cards ---------- */
+.lesson {
+  margin: 20px 0; padding: 18px 22px 16px;
+  background: rgba(255, 246, 214, .7);
+  border: 1px solid rgba(138, 90, 36, .55);
+  border-left: 7px solid var(--moss);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(80, 40, 5, .15);
+}
+.lesson.doing { border-left-color: var(--amber); }
+.lesson.totry { border-left-color: var(--ward); }
+.lesson .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.lesson dl { margin: 8px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; }
+.lesson dt { font-family: var(--hand); color: var(--ink-soft); font-size: 1rem; padding-top: 1px; }
+.lesson dd { margin: 0; }
+.lesson dd.rule-line { font-weight: bold; }
+
+.tag {
+  font: .78rem/1 var(--title); letter-spacing: .03em; white-space: nowrap;
+  padding: 5px 10px 4px; border-radius: 12px; color: #fff2c7;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .35);
+}
+.tag.tried { background: var(--moss); }
+.tag.doing { background: var(--amber); color: var(--ink); text-shadow: none; }
+.tag.totry { background: var(--ward); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; margin: 10px 0 4px; font-size: .95rem; }
+
+/* ---------- figures ---------- */
+figure { margin: 22px 0; }
+figure img, .pair img, .cards img {
+  display: block; width: 100%; height: auto;
+  border: 3px solid #fff5d6; outline: 2px solid var(--edge);
+  box-shadow: 0 6px 14px rgba(60, 25, 5, .35);
+  background: #2c1a0a;
+}
+figcaption { font-family: var(--hand); font-size: .98rem; color: var(--ink-soft); margin-top: 8px; text-align: center; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0 6px; }
+.pair figure { margin: 0; }
+.pair figcaption b { color: var(--red); font-family: var(--title); font-size: .85rem; }
+.pair figure + figure figcaption b { color: var(--moss); }
+
+/* ---------- index cards ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin: 24px 0; }
+.card {
+  display: flex; flex-direction: column; text-decoration: none; color: var(--ink);
+  background: rgba(255, 246, 214, .75); border: 1px solid var(--edge); border-radius: 5px;
+  box-shadow: 0 3px 8px rgba(80, 40, 5, .2); overflow: hidden; transition: transform .15s ease, box-shadow .15s ease;
+}
+.card:hover { transform: translateY(-3px) rotate(-.3deg); box-shadow: 0 8px 16px rgba(80, 40, 5, .3); color: var(--ink); }
+.card img { border: 0; outline: 0; box-shadow: none; aspect-ratio: 16 / 9; object-fit: cover; }
+.card .txt { padding: 12px 14px 14px; }
+.card h3 { font-size: 1rem; margin-bottom: 4px; }
+.card p { margin: 0; font-size: .95rem; }
+.card .num { font-family: var(--hand); color: var(--red); font-size: .9rem; }
+
+/* ---------- tables ---------- */
+.tablewrap { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; font-size: .96rem; background: rgba(255, 246, 214, .55); }
+th, td { border: 1px solid rgba(138, 90, 36, .5); padding: 7px 10px; text-align: left; vertical-align: top; }
+th { font-family: var(--hand); background: rgba(138, 90, 36, .16); }
+
+/* ---------- toc + prev/next ---------- */
+.toc { background: rgba(255, 246, 214, .6); border: 1px dashed var(--edge); padding: 10px 18px; border-radius: 4px; font-size: .96rem; }
+.toc ol { margin: 4px 0; padding-left: 22px; }
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; padding-top: 14px; border-top: 2px solid rgba(138, 90, 36, .5); font-family: var(--hand); }
+.pager a { text-decoration: none; }
+footer { text-align: center; color: #c9a86a; font: .88rem/1.5 var(--hand); padding: 0 16px 30px; }
+footer a { color: #f1cf86; }
+
+/* ---------- phones ---------- */
+@media (max-width: 700px) {
+  body { font-size: 1rem; }
+  .sheet { margin: 0; padding: 18px 16px 26px; border-radius: 0; box-shadow: none; }
+  .pair { grid-template-columns: 1fr; }
+  .lesson { padding: 14px 14px 12px; }
+  .lesson dl { grid-template-columns: 1fr; gap: 2px; }
+  .lesson dd { margin-bottom: 6px; }
+  h2 { padding: 6px 18px 7px; }
+  h2::before, h2::after { display: none; }
+  .rule { padding-left: 44px; }
+  .rule::before { left: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+
+/* two-strand navigation */
+.topbar nav { align-items: baseline; }
+.navgroup { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding-left: 10px; border-left: 2px solid rgba(138, 90, 36, .35); }
+.navlabel { font: .72rem/1 var(--title); color: var(--red); letter-spacing: .03em; }
+.strand-intro { text-align: center; max-width: 720px; margin: 0 auto 6px; }
+@media (max-width: 700px) { .navgroup { padding-left: 0; border-left: 0; } }

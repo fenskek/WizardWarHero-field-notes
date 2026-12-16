@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory, rules and models · Wizard War Hero field notes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="sheet">
+<header class="topbar">
+  <a class="home" href="index.html">Wizard War Hero · Field Notes</a>
+  <nav aria-label="Topics">
+    <a href="index.html">Start</a>
+    <span class="navgroup"><span class="navlabel">The game</span> <a href="story.html">Story</a> <a href="missions.html">Missions</a> <a href="limits.html">Known limits</a> <a href="next.html">Next</a></span>
+    <span class="navgroup"><span class="navlabel">The method</span> <a href="sessions.html">Sessions</a> <a href="rules.html" aria-current="page">Memory &amp; rules</a> <a href="critic.html">Critic</a> <a href="reviews.html">Review pages</a> <a href="tripo.html">Tripo</a> <a href="testing.html">Testing</a> <a href="art.html">Art</a> <a href="levels.html">Levels</a> <a href="audio.html">Audio</a> <a href="words.html">Words</a></span>
+  </nav>
+</header>
+
+<h1>Memory, Rules and Models</h1>
+<p class="kicker">How Kyle teaches Claude once instead of every session, and where the tokens go</p>
+
+<p class="lede">Every new Claude Code session starts knowing nothing about the project except what's
+written down for it. So the real way Kyle "trains" Claude on this game is through three kinds of
+writing: a project rules file every session reads, a memory of his feedback, and documents the
+sessions keep for each other. This page shows how each works and the story behind the rules in them.</p>
+
+<h2>Three layers of written memory</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Layer</th><th>What it holds</th><th>Who writes it</th></tr></thead>
+<tbody>
+<tr><td><code>CLAUDE.md</code> in the repo</td><td>Hard rules every session must follow: the run gate, the script guard, quit timers, critic method, texture rule. Short, and each line exists because of an accident.</td><td>Claude, on Kyle's word, after a lesson</td></tr>
+<tr><td>Auto-memory notes</td><td>One small file per fact: Kyle's feedback with <em>why</em> and <em>how to apply</em>, project facts, pointers. An index line per note is loaded into every session.</td><td>Claude, when Kyle corrects or confirms something</td></tr>
+<tr><td>Project docs</td><td>The style guide, voice guide, pipeline workflows, the work board, the issue log, hand-over notes, a generated per-mission atlas.</td><td>Sessions, for each other and for Kyle</td></tr>
+</tbody></table></div>
+
+<article class="lesson tried" id="feedback-notes">
+  <div class="head"><h3>Write feedback down with its reason</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Kyle kept having to repeat himself. "Textures on everything" had to be said more than once before it stuck,
+    because a correction in one session's chat dies with that session.</dd>
+    <dt>What we tried</dt><dd>Each correction becomes a memory note in a fixed shape: the rule, then <strong>Why:</strong> (the
+    incident, often in Kyle's words) and <strong>How to apply:</strong> (what to do differently). Notes link to related notes.</dd>
+    <dt>What happened</dt><dd>About 37 notes by mid-December. The reason line is what makes them work: a session can judge an edge case
+    when it knows <em>why</em> the rule exists.</dd>
+    <dt>The rule</dt><dd class="rule-line">Every correction gets written once, with the story behind it, where every future session will
+    read it.</dd>
+  </dl>
+</article>
+<p>A real note, lightly trimmed:</p>
+<pre><code>---
+name: play-distance-bar
+description: Visual faults only matter at distances the game's cameras actually reach
+type: feedback
+---
+Judge art at the closest distance a player can actually see it. If no camera in the game
+gets that close, Kyle isn't worried about the fault. If one does, clean it up.
+
+Why: after seeing the dwarf repaints at hangar distance and close up, he said: "if we
+don't get close enough, I'm not worried about it. if we do, then we can clean it up."
+
+How to apply: render critic crops from the real cameras (hangar stand, chase, cockpit,
+radio glass, debrief), not extra zoom, and tell the critic so.</code></pre>
+
+<h2>The rules and the stories behind them</h2>
+<p>Every line in the project's <code>CLAUDE.md</code> and most memory notes came from a specific bad day. Here they are with the day.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Rule</th><th>What happened first</th></tr></thead>
+<tbody>
+<tr><td>Every engine run goes through the gate; 3-5 sessions at a time.</td><td>About 18 sessions each launched Godot and Kyle's PC locked up (13 Nov). <a href="sessions.html#gate">More</a></td></tr>
+<tr><td>Every scratch test arms a quit timer first.</td><td>A hung test held the graphics card for four hours (27 Nov). <a href="sessions.html#quit-timer">More</a></td></tr>
+<tr><td>Run the script guard after every script or shader edit; the gate refuses runs while anything fails to compile.</td><td>One session's typo stopped everyone's runs, and once read as a gameplay result. <a href="sessions.html#guard">More</a></td></tr>
+<tr><td>New scripts get no <code>class_name</code>.</td><td>Headless runs can't see a new class until the editor caches it.</td></tr>
+<tr><td>The shared test pilot changes only with a log line; mission behaviour goes in opt-in hooks.</td><td>One mission's pilot fix broke another mission's tests. <a href="sessions.html#checkout">More</a></td></tr>
+<tr><td>Keep a hand-over note, overwritten at every step.</td><td>The usage limit cut a critic round off mid-report. <a href="sessions.html#handover">More</a></td></tr>
+<tr><td>Tests set a test flag.</td><td>Test runs were reading and writing Kyle's real save.</td></tr>
+<tr><td>At most 6 critic rounds per piece; more only while the score climbs.</td><td>12 and 14 rounds on zoom-only faults; later, a piece at round 19. <a href="critic.html#cap">More</a></td></tr>
+<tr><td>Brief the critic blind; frozen review shots; three tries per fault.</td><td>Scores drifted with framing and single faults ate whole budgets. Adopted from another project's published lessons. <a href="critic.html#blind">More</a></td></tr>
+<tr><td>Every visible surface is painted.</td><td>"A sea of milk." <a href="art.html#milk">More</a></td></tr>
+<tr><td>Judge at play distance; check from the player's seat.</td><td>Kyle found five faults in one sitting that every test had passed. <a href="art.html#seat">More</a></td></tr>
+<tr><td>Decisions go to Kyle as picture-review pages.</td><td>"This markdown was great btw, all problem reviews should be this way." <a href="reviews.html">More</a></td></tr>
+<tr><td>Nothing that fails our own check reaches Kyle.</td><td>"Why did this even make it to me?" <a href="reviews.html#nothing-broken">More</a></td></tr>
+<tr><td>Use the models that already exist; never restyle a character unasked.</td><td>Radio portraits went through two unrequested redesigns. <a href="tripo.html#existing">More</a></td></tr>
+<tr><td>Build locally; no pushes or PRs unasked.</td><td>CI minutes hit 90% in a month. <a href="sessions.html#ci">More</a></td></tr>
+<tr><td>Keep what happens in the story; fix how people talk.</td><td>A voice pass changed the plot. <a href="words.html#content-vs-dialog">More</a></td></tr>
+<tr><td>Performance after the art.</td><td>"Get everything right first, then one performance pass." <a href="art.html#perf">More</a></td></tr>
+<tr><td>Never use the reference packs except to study them.</td><td>Set from day one: nothing from someone else's game ships.</td></tr>
+</tbody></table></div>
+
+<article class="lesson tried" id="misread">
+  <div class="head"><h3>Memory can carry a wrong reading too</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Kyle showed a character style he liked "for the cast". A note recorded it as a mandate to rebuild every character on
+    one kit, and sessions followed it faithfully for days.</dd>
+    <dt>What we tried</dt><dd>The note was corrected in place ("superseded for existing characters") with Kyle's actual order, and a new note
+    says to treat a complaint as a request to fix what exists.</dd>
+    <dt>The rule</dt><dd class="rule-line">Notes are as good as the reading behind them. Record the human's own words next to your
+    interpretation, mark which is which, and fix a wrong note instead of adding a second one.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="work-nonstop">
+  <div class="head"><h3>Work non-stop, but log the questions</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>The setup</dt><dd>Kyle's standing instruction: don't stop to ask; write any problem or question into the issue log and carry on with a
+    sensible default. Questions that truly need him wait for a <a href="reviews.html">picture page</a>.</dd>
+    <dt>The rule</dt><dd class="rule-line">Long autonomous runs need a place for questions that isn't the chat.</dd>
+  </dl>
+</article>
+
+<h2 id="usage">Usage limits and where the tokens go</h2>
+<p>A count of the project's usage up to 30 November found <strong>about 18.5 billion tokens over 53,727 model calls</strong>.
+The split explains most of the cost:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Kind</th><th>Tokens</th></tr></thead>
+<tbody>
+<tr><td>Cache reads (the conversation re-sent on every step)</td><td>about 18 billion</td></tr>
+<tr><td>Cache writes</td><td>409 million</td></tr>
+<tr><td>Output (what Claude wrote)</td><td>42.5 million</td></tr>
+<tr><td>Fresh input</td><td>120 thousand</td></tr>
+</tbody></table></div>
+<p>Every step of a long session sends the whole conversation again. Caching makes that cheap per token, but a session that runs for
+days with screenshots and long logs in its context pays for them on every call. Almost all of the work ran on the largest model; the
+smaller Sonnet and Haiku models saw only a few million tokens.</p>
+
+<article class="lesson tried" id="limits-pauses">
+  <div class="head"><h3>Plan for the limit, don't hit it</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>What happened</dt><dd>Work paused at 92% of the weekly allowance (17 Nov), stopped at the weekly limit (22 Nov), restarted in a wave of
+    five, and paused again the same day when the five-hour limit reached 60% within hours.</dd>
+    <dt>What helped</dt><dd>A pause procedure: every session finishes its edit, writes its hand-over and stops; the coordinator writes a
+    state table (one row per piece, verdict, score, next step) and a "pick up first" list. Restarts go in small waves.</dd>
+    <dt>The rule</dt><dd class="rule-line">Treat usage as a budget with a schedule: fewer, shorter sessions, restarted from notes, cost less
+    than long ones that carry everything.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="context">
+  <div class="head"><h3>Keep the expensive context small</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>What works</dt><dd>Hand big reads to subagents and keep only their conclusion (a 600 KB changelog becomes a two-page digest). Start a
+    fresh session from a hand-over note instead of continuing a days-old one. Send the critic frame paths, not pasted descriptions.
+    Cap critic rounds, which were the single biggest repeat cost.</dd>
+  </dl>
+</article>
+
+<article class="lesson totry" id="models">
+  <div class="head"><h3>Match the model to the job</h3><span class="tag totry">To try</span></div>
+  <dl>
+    <dt>The idea</dt><dd>Read-only jobs (log digests, link checks, searching transcripts, file sweeps) and mechanical edits don't need the
+    largest model. Running those subagents and sessions on a smaller model, and keeping the large one for design calls, the critic and
+    tricky code, is the obvious next saving. The project hasn't measured it yet.</dd>
+  </dl>
+</article>
+
+<h2 class="gold">Start your own</h2>
+<ol>
+  <li>Make a <code>CLAUDE.md</code> on day one with your machine limits and test commands. Add a line every time something goes wrong,
+  and keep each line to one rule. A starting set is on the <a href="sessions.html#claudemd">sessions page</a>.</li>
+  <li>When you correct Claude, ask it to save the correction as a memory note with <em>why</em> and <em>how to apply</em>.</li>
+  <li>Keep a work board (Doing / Done) and an issue log in the repo, in plain markdown. The human reads them, not the chat.</li>
+  <li>Have every piece of work keep a hand-over note. Assume any session can stop at any moment.</li>
+</ol>
+
+<div class="pager"><a href="sessions.html">&larr; Running many sessions</a><a href="critic.html">The critic loop &rarr;</a></div>
+</main>
+<footer>Wizard War Hero field notes · December 2026</footer>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialog voice and hand edits · Wizard War Hero field notes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="sheet">
+<header class="topbar">
+  <a class="home" href="index.html">Wizard War Hero · Field Notes</a>
+  <nav aria-label="Topics">
+    <a href="index.html">Start</a>
+    <span class="navgroup"><span class="navlabel">The game</span> <a href="story.html">Story</a> <a href="missions.html">Missions</a> <a href="limits.html">Known limits</a> <a href="next.html">Next</a></span>
+    <span class="navgroup"><span class="navlabel">The method</span> <a href="sessions.html">Sessions</a> <a href="rules.html">Memory &amp; rules</a> <a href="critic.html">Critic</a> <a href="reviews.html">Review pages</a> <a href="tripo.html">Tripo</a> <a href="testing.html">Testing</a> <a href="art.html">Art</a> <a href="levels.html">Levels</a> <a href="audio.html">Audio</a> <a href="words.html" aria-current="page">Words</a></span>
+  </nav>
+</header>
+
+<h1>Dialog Voice and Hand Edits</h1>
+<p class="kicker">Redraft every line, let the human edit, write it back by script</p>
+
+<p class="lede">The game has about 870 lines of dialog: radio chatter, briefings, a debrief
+interviewer, ace pilots taunting you. The AI wrote them fast. They didn't sound like people. The
+fix wasn't a better rules document. It was getting the human's own edits into the loop as cheaply
+as possible.</p>
+
+<article class="lesson tried" id="content-vs-dialog">
+  <div class="head"><h3>Content is not dialog</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Kyle asked for a storybook voice: fantasy and silly, dry humour, emotional stings, the soul of the books and
+    films he loves. The first pass read "storybook" as a content rating. It changed the story (nobody dies, nobody is paid to fight,
+    the kill count became a book of stars), wrote a long rules document first, and made jokes by formula.</dd>
+    <dt>What happened</dt><dd>Kyle withdrew all of it in two notes. "I think you went too far into little kid territory. Brothers Grimm
+    has people get sick and hurt." And: "I think you're confusing dialogue and content. The dialogue you had was not human, it felt old
+    and mechanical. The content was mostly fine."</dd>
+    <dt>The rule</dt><dd class="rule-line">Keep what happens in the story unless the writer asks. Change how people say it, so they
+    sound like people.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="recipe">
+  <div class="head"><h3>Humour rules are a check, not a recipe</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Kyle shared eleven humour guidelines (specific beats generic; put the funny word last; understate; commit to the
+    bit; rule of three; no puns). Used as a recipe, they made lines that sounded <em>built</em>, not spoken.</dd>
+    <dt>Why</dt><dd>A language model reaches for the likeliest next word, so its jokes come out as clichés, then it hedges, then it
+    explains. Rules applied by formula make that worse.</dd>
+    <dt>The rule</dt><dd class="rule-line">Use the guidelines to check a line that already sounds like a person. A line heard once in a
+    fight must make sense on its own. Write voice rules only from lines the human has picked.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="handedit">
+  <div class="head"><h3>Redraft, then the human edits by hand</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>What we tried</dt><dd>Instead of more rounds of "try again", Claude redrafted every line, keeping the story, into one Obsidian
+    note per mission: the game's current line in grey, the new line under it. Kyle edits directly in those notes, in his own time.</dd>
+    <dt>What happened</dt><dd>870 lines redrafted (361 changed); Kyle's edits became the voice reference that every later line is
+    checked against.</dd>
+    <dt>The rule</dt><dd class="rule-line">For voice, the cheapest loop is the human typing the right line. Make that easy.</dd>
+  </dl>
+</article>
+<p>The shape of an edit note (an illustrative line, not one from the game):</p>
+<pre><code>&lt;!-- one line in a mission's edit note --&gt;
+&gt; was: Hostiles inbound on your six. Engage at will.
+Three of them, right behind you. Lose them in the stacks.</code></pre>
+
+<article class="lesson tried" id="writeback">
+  <div class="head"><h3>Write it back by script, and keep it in sync</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Hand edits in notes are worthless if they don't reach the scripts exactly, and dangerous if a session changes a
+    line in code while the note still holds the old one.</dd>
+    <dt>What we tried</dt><dd>A tool (<code>dialog_edit.py</code>) with three commands: export lines to notes; <code>check</code>, which
+    names any note line that no longer matches its script; and <code>write --apply</code>, which replaces only the exact string literal
+    each line came from.</dd>
+    <dt>What happened</dt><dd>375 edited lines went into 21 scripts in one pass; the check then showed 1,156 lines, 0 drifted. Until
+    write-back, the project rule was: if you change a line in a script, change its grey line in the note too.</dd>
+    <dt>The rule</dt><dd class="rule-line">The human edits text, a tool moves it. Never hand-copy edits between files.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="fourth-wall">
+  <div class="head"><h3>No fourth wall, no borrowed names</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>The rules</dt><dd>Characters are people living in their world: no winks at co-op, retries or saves, and no game words in anyone's
+    mouth (crosshair, HUD, meter, percent). And the lines are inspired by the books and films Kyle named but never borrow their names,
+    creatures, spells, places or scenes. A search for leaks found several in the game, now listed for fixing.</dd>
+  </dl>
+</article>
+
+<h2>The same pattern for menu text</h2>
+<p>Menu and HUD words follow the voice too: short, warm, in-world. "The well is still", not "Mana regen disabled". Warnings go on
+painted ribbon banners: red for danger, gold for the action to take, amber for caution. This site's headings borrow those ribbons.</p>
+
+<article class="lesson doing" id="translations">
+  <div class="head"><h3>Translations</h3><span class="tag doing">Doing</span></div>
+  <dl>
+    <dt>Where it stands</dt><dd>Eight machine translations exist and are flagged as such in the game. The critic caught washed-out Chinese
+    text drawn over the world (four rounds to fix the font and outline). Native-speaker checks come after the beta.</dd>
+  </dl>
+</article>
+
+<div class="pager"><a href="audio.html">&larr; Audio</a><a href="index.html">Start &rarr;</a></div>
+</main>
+<footer>Wizard War Hero field notes · December 2026</footer>
+</body>
+</html>

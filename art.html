@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art direction: every surface painted · Wizard War Hero field notes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="sheet">
+<header class="topbar">
+  <a class="home" href="index.html">Wizard War Hero · Field Notes</a>
+  <nav aria-label="Topics">
+    <a href="index.html">Start</a>
+    <span class="navgroup"><span class="navlabel">The game</span> <a href="story.html">Story</a> <a href="missions.html">Missions</a> <a href="limits.html">Known limits</a> <a href="next.html">Next</a></span>
+    <span class="navgroup"><span class="navlabel">The method</span> <a href="sessions.html">Sessions</a> <a href="rules.html">Memory &amp; rules</a> <a href="critic.html">Critic</a> <a href="reviews.html">Review pages</a> <a href="tripo.html">Tripo</a> <a href="testing.html">Testing</a> <a href="art.html" aria-current="page">Art</a> <a href="levels.html">Levels</a> <a href="audio.html">Audio</a> <a href="words.html">Words</a></span>
+  </nav>
+</header>
+
+<h1>Art Direction: Every Surface Painted</h1>
+<p class="kicker">The living storybook, and how an AI keeps drifting away from it</p>
+
+<p class="lede">The game's style guide calls the look "the living storybook": objects with
+character but no faces, warm painted light, everything moving, ribbons and parchment for text.
+Writing that down was easy. The hard lesson was that AI builders drift back to flat, tidy,
+procedural output unless the rules are concrete, checked on every frame, and repeated in every brief.</p>
+
+<h2>Write the target as pictures and a table</h2>
+<p>On 1 November Kyle showed three mock frames of how he pictured the finished game. The style guide turned
+them into a table of what the target had and the build lacked. That table did more than any adjective:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Area</th><th>The target</th><th>Where we were</th></tr></thead>
+<tbody>
+<tr><td>Materials</td><td>Hand-painted: wood grain, chunky stone, moss on tops, edge highlights, dark crevices</td><td>Flat colour</td></tr>
+<tr><td>Light</td><td>A strong key, warm rim light, beams, smoke and mist for depth</td><td>Even daylight</td></tr>
+<tr><td>Density</td><td>Dressing within metres of the flight line</td><td>Open space with an odd prop</td></tr>
+<tr><td>Motion</td><td>Fire, embers, smoke, leaves, sparkles</td><td>Static scenes</td></tr>
+<tr><td>Speed</td><td>Tight gaps and structures close to the broom</td><td>Wide open flight</td></tr>
+</tbody></table></div>
+<p>"How we get there" came with it: <strong>shared systems first</strong> (the lighting stack, painted materials,
+effects, the HUD, a dressing kit), because they lift every map at once; then a dressing pass per map.</p>
+<div class="rule"><strong>The one-line test:</strong> could this element be a real object in the world, and does it
+show you something about that world? If it's a plain shape, a bare number or a grey box, it isn't done.</div>
+
+<article class="lesson tried" id="milk">
+  <div class="head"><h3>"A sea of milk"</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Layout passes kept showing Kyle flat, clay-coloured ground and dunes. On one rebuild: "add texture
+    to the land, it looks like a sea of milk and not sand dunes. You need textures on everything." He had to say it more than once.</dd>
+    <dt>What we tried</dt><dd>A standing rule in <code>CLAUDE.md</code>, in the critic's checklist and in every mission brief,
+    and a self-check before every critic round, aimed especially at procedural meshes that sit on a plain vertex-colour
+    material.</dd>
+    <dt>The rule</dt><dd class="rule-line">No flat, bald, clay or untextured surface in any frame a human or the critic sees,
+    even in a layout pass.</dd>
+  </dl>
+</article>
+<div class="pair">
+  <figure><img src="img/rock_before.jpg" alt="A smooth beige clay-looking rock arch over water" loading="lazy"><figcaption><b>Before</b> Clay: the right shape, no material.</figcaption></figure>
+  <figure><img src="img/rock_after.jpg" alt="Painted, bedded sea stacks with grass caps over blue water" loading="lazy"><figcaption><b>After</b> Same lane: painted, bedded stacks with turf caps.</figcaption></figure>
+</div>
+<div class="pair">
+  <figure><img src="img/hills_before.jpg" alt="Washed-out pale untextured hills from above" loading="lazy"><figcaption><b>Before</b> Bare pale hills.</figcaption></figure>
+  <figure><img src="img/hills_after.jpg" alt="Hedged fields, trees and painted ground" loading="lazy"><figcaption><b>After</b> Fields, hedges, trees.</figcaption></figure>
+</div>
+<div class="pair">
+  <figure><img src="img/tree_before.jpg" alt="Flat-shaded low-poly blob trees" loading="lazy"><figcaption><b>Before</b> Low-poly blobs.</figcaption></figure>
+  <figure><img src="img/tree_after.jpg" alt="Painted leaf clump trees" loading="lazy"><figcaption><b>After</b> Painted leaf clumps.</figcaption></figure>
+</div>
+
+<article class="lesson tried" id="rocks">
+  <div class="head"><h3>Copy-pasted rocks</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>On two reviews the same day, Kyle: "lazy stacked rocks" and "one rock copied and pasted over and
+    over? Nature does not look like that."</dd>
+    <dt>What we tried</dt><dd>Any rock wall, scree or stack gets random rotation on all axes, scale and mirroring, a mix
+    of several distinct blocks (generate more if there are too few) and staggered courses.</dd>
+    <dt>What happened</dt><dd>Better, but on cliff faces even varied courses read as "patterned wallpaper". That one
+    is a <a href="limits.html#heightfield">known limit</a>.</dd>
+    <dt>The rule</dt><dd class="rule-line">No two neighbours match. A concept sheet's tidy wall is not a licence to tile one rock.</dd>
+  </dl>
+</article>
+<div class="pair">
+  <figure><img src="img/rock_weave.jpg" alt="A cliff of repeated identical blocks in a weave pattern" loading="lazy"><figcaption><b>Fault</b> Repeated blocks read as a weave.</figcaption></figure>
+  <figure><img src="img/turf_repeat.jpg" alt="Visible tiling in a grass texture" loading="lazy"><figcaption><b>Fault</b> Texture tiling at the seat.</figcaption></figure>
+</div>
+
+<article class="lesson tried" id="distance">
+  <div class="head"><h3>Judge at play distance</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>The critic, given close crops, found faults at a zoom no player ever reaches, and rounds went into
+    cleaning them.</dd>
+    <dt>What we tried</dt><dd>Kyle, after seeing model repaints at hangar distance and close up: "if we don't get close
+    enough, I'm not worried about it. If we do, then we can clean it up." Critic crops now come only from real game
+    cameras: the hangar stand, the chase camera, the cockpit, the radio portrait, the debrief.</dd>
+    <dt>The rule</dt><dd class="rule-line">The bar is the closest a real game camera gets. Closer than that doesn't count.
+    If a camera does get that close, clean it up.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="seat">
+  <div class="head"><h3>Check from the player's seat</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>In one sitting Kyle found a scrambled loading card, enemy wraiths with spark eyes on their hoods and
+    T-posed arms (passed by the critic from chosen crops), coins falling behind a purse, a grid town with no roads, and a
+    ward that looked like a shield but let hits through. He asked what he was doing wrong. Nothing: headless tests, the
+    scripted pilot and staged crops all missed what a player sees.</dd>
+    <dt>What we tried</dt><dd>Every critic round adds a player's-seat pass: a real window at normal size, the whole mission
+    flown, full uncropped frames, including the frames the game freezes on (loading cards, results).</dd>
+    <dt>The rule</dt><dd class="rule-line">Anything that looks like a promise (a shield, an opening, a hit) must do what it
+    looks like, or not look like it.</dd>
+  </dl>
+</article>
+<div class="pair">
+  <figure><img src="img/loading_before.jpg" alt="A loading card with a flat drawn hourglass" loading="lazy"><figcaption><b>Before</b> The loading card.</figcaption></figure>
+  <figure><img src="img/loading_after.jpg" alt="The loading card with a painted 3D hourglass" loading="lazy"><figcaption><b>After</b> Frames the game freezes on get reviewed too.</figcaption></figure>
+</div>
+
+<article class="lesson tried" id="fix-dont-log">
+  <div class="head"><h3>Fix it, don't log it</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Paint bleeding across a dwarf model, a pilot sitting in the wheel with shrunken legs, a floating control
+    stick: all noted by the critic, then shipped as "logged look items".</dd>
+    <dt>The rule</dt><dd class="rule-line">A visible fault gets fixed before it's done. Only log what truly can't be fixed,
+    and say why. A critic SHIP isn't enough: look at the frames yourself.</dd>
+  </dl>
+</article>
+<p>A practical tip from the same fix: masking paint by hue doesn't hold when colours are similar. Mask by geometry.</p>
+
+<article class="lesson tried" id="volume">
+  <div class="head"><h3>A surface standing in for a volume</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>The most repeated cause in the whole issue log. A cloud deck, quay walls, a cave, a canyon head
+    and earth banks were each a painted surface pretending to be a 3D form. Paint can make colour; it can't make a lip
+    with a shadow under it.</dd>
+    <dt>What happened</dt><dd>Rounds of repainting moved the fault around without fixing it. The pieces that got past
+    it changed the geometry: modelled kit pieces, standing grass cards, a real overhang.</dd>
+    <dt>The rule</dt><dd class="rule-line">If the thing reads by its shape (an overhang, a lip, a heap, a rim), model the
+    shape. Don't ask paint to do it.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="perf">
+  <div class="head"><h3>Performance after the art</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Sessions wanted to shrink textures or cut models to save memory while the look was still being found.</dd>
+    <dt>What we tried</dt><dd>Kyle: "we need to get everything right first, then we can do a performance pass." Costs found along
+    the way go under one heading in the issue log (huge textures loaded uncompressed, missing level-of-detail, heavy map builds).</dd>
+    <dt>The rule</dt><dd class="rule-line">One performance pass at the end, from a written list. Don't optimise piecemeal.</dd>
+  </dl>
+</article>
+
+<h2 class="gold">Style-guide habits worth copying</h2>
+<ul>
+  <li><strong>A "follow this, not the image" list.</strong> Concept sheets set the look, but where one strays from the plan,
+  the list wins (words painted on a generated sheet are not names to use; a landmark sits where the plan puts it).</li>
+  <li><strong>A "don'ts" section of things you tried and dropped</strong>, so no session re-invents them: faces on objects,
+  thick black comic outlines, glossy plastic, neon glows, pure black text.</li>
+  <li><strong>A palette by material</strong> (wood, brass, parchment, leather, glass), with "3-4 colour families per object,
+  never pure black or white except in glints".</li>
+  <li><strong>A done checklist</strong> at the end of the guide that every new piece must pass.</li>
+</ul>
+
+<div class="pager"><a href="testing.html">&larr; Test pilots and seeds</a><a href="levels.html">Levels you fly inside &rarr;</a></div>
+</main>
+<footer>Wizard War Hero field notes · December 2026</footer>
+</body>
+</html>

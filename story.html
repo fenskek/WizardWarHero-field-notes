@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The story so far · Wizard War Hero field notes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="sheet">
+<header class="topbar">
+  <a class="home" href="index.html">Wizard War Hero · Field Notes</a>
+  <nav aria-label="Topics">
+    <a href="index.html">Start</a>
+    <span class="navgroup"><span class="navlabel">The game</span> <a href="story.html" aria-current="page">Story</a> <a href="missions.html">Missions</a> <a href="limits.html">Known limits</a> <a href="next.html">Next</a></span>
+    <span class="navgroup"><span class="navlabel">The method</span> <a href="sessions.html">Sessions</a> <a href="rules.html">Memory &amp; rules</a> <a href="critic.html">Critic</a> <a href="reviews.html">Review pages</a> <a href="tripo.html">Tripo</a> <a href="testing.html">Testing</a> <a href="art.html">Art</a> <a href="levels.html">Levels</a> <a href="audio.html">Audio</a> <a href="words.html">Words</a></span>
+  </nav>
+</header>
+
+<h1>The Story So Far</h1>
+<p class="kicker">October to December 2026, in dates and pictures</p>
+
+<p class="lede">The first lesson is the shape of the whole project. Claude Code is fast at
+<em>breadth</em>: sixteen missions, split-screen, online play and a hangar existed within two
+days. It's slow at <em>depth</em>: making one cliff look like a cliff took weeks. Plan your
+time the other way round from what the first week suggests.</p>
+
+<div class="pair">
+  <figure><img src="img/title_before.jpg" alt="Plain white menu text on black" loading="lazy"><figcaption><b>9 Oct</b> The first title screen.</figcaption></figure>
+  <figure><img src="img/title_after.jpg" alt="A painted spellbook menu with a wooden title plaque" loading="lazy"><figcaption><b>Now</b> The storybook menu.</figcaption></figure>
+</div>
+<div class="pair">
+  <figure><img src="img/day1_combat.jpg" alt="A grey-white world with primitive shapes and a debug HUD" loading="lazy"><figcaption><b>9 Oct</b> Day one combat: playable, grey, honest.</figcaption></figure>
+  <figure><img src="img/town_before.jpg" alt="Rows of identical houses on a flat plain seen from high above" loading="lazy"><figcaption><b>12 Nov</b> Kyle's own screenshot: "a grid town with no roads".</figcaption></figure>
+</div>
+<div class="pair">
+  <figure><img src="img/glass_before.jpg" alt="A milky white void with pale crystal spikes" loading="lazy"><figcaption><b>10 Oct</b> The glass city, first pass.</figcaption></figure>
+  <figure><img src="img/glass_after.jpg" alt="A walled arena interior with painted HUD and a rider" loading="lazy"><figcaption><b>Later</b> The same mission as a walled arena.</figcaption></figure>
+</div>
+
+<h2>October: rough draft to systems</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Date</th><th>What happened</th><th>What it taught</th></tr></thead>
+<tbody>
+<tr><td>9 Oct</td><td>First commit: a design bible, a playable Mission 1, spells, hangar, factions, split-screen and online play.</td><td>Breadth is cheap with AI. Depth isn't.</td></tr>
+<tr><td>10-11 Oct</td><td>All 16 missions in rough form; generated music, painterly procedural graphics, a flight-school tutorial, an export script.</td><td>A rough version of everything makes the real problems visible early.</td></tr>
+<tr><td>12-17 Oct</td><td>Painted-look slices; the storybook HUD as painted SVG objects; the style guide written.</td><td>Write the look down before scaling it.</td></tr>
+<tr><td>18 Oct</td><td>The <a href="critic.html">game-critic agent</a> is born: judge against named shipped games, answer SHIP or NOT YET plus the single biggest gap.</td><td>An AI reviewer only helps if it's harsh and specific.</td></tr>
+<tr><td>25 Oct</td><td>Kyle's own playtest: ring courses removed ("felt like Superman 64").</td><td>A person playing beats any automated metric.</td></tr>
+<tr><td>28-30 Oct</td><td>Concept sheets for all 16 maps from one brief; each becomes that map's target image.</td><td>A target picture per level gives the critic something to compare with.</td></tr>
+</tbody></table></div>
+
+<h2>November: the painted rebuild</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Date</th><th>What happened</th><th>What it taught</th></tr></thead>
+<tbody>
+<tr><td>1 Nov</td><td>Kyle's new bar: painted, dense, cinematic, flown <em>inside</em> the stage. A lighting stack (SSAO, SSIL, volumetric fog). Blender kits built by script overnight.</td><td>Shared systems first: they lift every map at once. See <a href="art.html">Art</a>.</td></tr>
+<tr><td>2-3 Nov</td><td>Tripo starts: 78 model prompts, all made in two days. 20 later rebuilt as "slop".</td><td><a href="tripo.html#image-first">Image first, never text-to-3D.</a></td></tr>
+<tr><td>5 Nov</td><td>Kyle sets the art bar (closest real camera) and the critic cap (4 rounds).</td><td>Without a cap, critic loops eat the budget. See <a href="critic.html#cap">the cap</a>.</td></tr>
+<tr><td>7 Nov</td><td>Claude redrafts all 870 dialog lines; Kyle hand-edits them.</td><td>See <a href="words.html">Words</a>.</td></tr>
+<tr><td>8 Nov</td><td>GitHub Actions minutes reach 90%. Everything is built and tested locally after this.</td><td>CI on every push is expensive for a big game repo.</td></tr>
+<tr><td>12-13 Nov</td><td>One session per mission, all at once. About 18 Godot runs lock the PC.</td><td><a href="sessions.html#gate">The run gate</a>; 3-5 working sessions.</td></tr>
+<tr><td>14 Nov</td><td>Process overhaul: "why not yet" analysis, a level build order, the critic must name a <em>cause</em>, the script guard, hand-over notes, test windows on a hidden desktop.</td><td>When everything fails the same way, the fault is the process.</td></tr>
+<tr><td>15 Nov</td><td>One Tripo shop session for everyone: 31 models in a day. Paint-overs become critic targets.</td><td><a href="tripo.html#shop">One shop, many customers.</a></td></tr>
+<tr><td>17 Nov</td><td>Picture-review pages begin. Work pauses at 92% of the weekly usage.</td><td><a href="reviews.html">Decisions as pictures.</a></td></tr>
+<tr><td>21 Nov</td><td>Blind critic briefs, frozen review shots, three tries per fault, "textures on everything".</td><td><a href="critic.html">Keeping the critic honest.</a></td></tr>
+<tr><td>25 Nov</td><td>Performance deliberately deferred: "get everything right first".</td><td>One performance pass at the end, costs logged meanwhile.</td></tr>
+<tr><td>27 Nov</td><td>Audio redo; a hung test held the graphics card for 4 hours.</td><td><a href="sessions.html#quit-timer">Quit timers.</a></td></tr>
+<tr><td>28 Nov</td><td>Kyle's 375 edited lines written back into 21 scripts.</td><td><a href="words.html#writeback">Scripted write-back.</a></td></tr>
+</tbody></table></div>
+
+<h2>December: kits, stalls and a reset bar</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Date</th><th>What happened</th><th>What it taught</th></tr></thead>
+<tbody>
+<tr><td>1-4 Dec</td><td>Four missions rebuilt with Tripo kits; many pieces stall at rounds 4-6.</td><td>Changing the method beats another round.</td></tr>
+<tr><td>3 Dec</td><td>Kyle rejects a review page that showed a broken-looking build.</td><td><a href="reviews.html#nothing-broken">Nothing broken reaches the human.</a></td></tr>
+<tr><td>4 Dec</td><td>A side route cut; one piece closed after Kyle asked why it had reached round 19.</td><td><a href="critic.html#stall">Rounds must improve.</a></td></tr>
+<tr><td>12-14 Dec</td><td>The bar audit: 13 missions re-scored blind against the new bar. All NOT YET, 27-56 out of 100, including the old reference mission at 31.</td><td><a href="critic.html#audit">Scores are relative to the bar.</a></td></tr>
+<tr><td>14-16 Dec</td><td>Reopens begin, worst first; seated rider poses; rider motion.</td><td>See <a href="next.html">What's next</a>.</td></tr>
+</tbody></table></div>
+
+<h2>Where to find old screenshots</h2>
+<p>Kyle wanted to show how the game grew, so screenshots are never squashed out of history. If you
+want the same, keep screenshots in the repo, overwrite them as screens change, and never rewrite
+history. Every old version stays reachable:</p>
+<pre><code># one old version by hand
+git show &lt;commit&gt;~1:docs/screenshots/&lt;name&gt; &gt; old.png
+
+# every replaced version, dated (the project's own helper)
+python tools/progress_shots.py</code></pre>
+<div class="rule"><strong>Rule:</strong> merge with merge commits, never squash, and keep an index of
+which screenshots were replaced and when. The "before" pictures on this page came out of git history.</div>
+
+<div class="pager"><a href="index.html">&larr; Start</a><a href="missions.html">Mission by mission &rarr;</a></div>
+</main>
+<footer>Wizard War Hero field notes · December 2026</footer>
+</body>
+</html>

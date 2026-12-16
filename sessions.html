@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running many Claude sessions at once · Wizard War Hero field notes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="sheet">
+<header class="topbar">
+  <a class="home" href="index.html">Wizard War Hero · Field Notes</a>
+  <nav aria-label="Topics">
+    <a href="index.html">Start</a>
+    <span class="navgroup"><span class="navlabel">The game</span> <a href="story.html">Story</a> <a href="missions.html">Missions</a> <a href="limits.html">Known limits</a> <a href="next.html">Next</a></span>
+    <span class="navgroup"><span class="navlabel">The method</span> <a href="sessions.html" aria-current="page">Sessions</a> <a href="rules.html">Memory &amp; rules</a> <a href="critic.html">Critic</a> <a href="reviews.html">Review pages</a> <a href="tripo.html">Tripo</a> <a href="testing.html">Testing</a> <a href="art.html">Art</a> <a href="levels.html">Levels</a> <a href="audio.html">Audio</a> <a href="words.html">Words</a></span>
+  </nav>
+</header>
+
+<h1>Running Many Sessions at Once</h1>
+<p class="kicker">A coordinator, a shop, a dozen workers, one PC and one git checkout</p>
+
+<p class="lede">Parallel Claude Code sessions multiply what you can get done, and they also
+multiply every shared-resource accident. Nearly every rule in the project's
+<code>CLAUDE.md</code> exists because two sessions collided over something: the CPU, the graphics card, a
+shared script, the test pilot or the usage limit.</p>
+
+<nav class="toc" aria-label="On this page"><ol>
+  <li><a href="#shape">The shape: coordinator, workers, shop</a></li>
+  <li><a href="#gate">The run gate</a></li>
+  <li><a href="#quit-timer">Quit timers</a></li>
+  <li><a href="#guard">One typo stops everyone</a></li>
+  <li><a href="#handover">Usage limits and hand-over notes</a></li>
+  <li><a href="#checkout">One checkout, many writers</a></li>
+  <li><a href="#ci">CI cost and building locally</a></li>
+  <li><a href="#claudemd">A CLAUDE.md to start from</a></li>
+</ol></nav>
+
+<h2 id="shape">The shape</h2>
+<ul>
+  <li><strong>The coordinator</strong> plans, writes briefs, starts sessions in waves, collects
+  their reports, keeps the work board (<code>docs/work.md</code>, Doing and Done) and turns Kyle's
+  decisions into next steps. It does little building itself.</li>
+  <li><strong>Worker sessions</strong>: one per mission, plus one per shared piece (ground,
+  shore foam, camera, HUD, radio cast, test pilot). Each owns its piece and its hand-over note.</li>
+  <li><strong>The shop</strong>: a single session that drives the 3D model tool and takes orders
+  from the others. Details on <a href="tripo.html#shop">the Tripo page</a>.</li>
+  <li><strong>Subagents</strong> inside a session do bounded jobs: the critic, research sweeps,
+  reading big logs. Their result comes back to the session that asked.</li>
+</ul>
+<p>Sessions message each other, and leave longer findings in a shared notes folder instead of
+pasting them into messages. Questions that can wait go into <code>docs/issues.md</code>, not to Kyle
+mid-flow.</p>
+
+<article class="lesson tried" id="gate">
+  <div class="head"><h3>The run gate</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Kyle asked for a session per mission "all at once". About 18 sessions each launched Godot,
+    and his PC locked up.</dd>
+    <dt>What we tried</dt><dd>Fewer sessions (3-5, up to 8 when the machine is quiet), and a wrapper script that every
+    engine run must go through.</dd>
+    <dt>What happened</dt><dd><code>tools/godot_gate.sh</code> starts a run only while CPU and memory are both under 80%,
+    and a windowed run only while graphics memory is under 85%. One run may always start; the rest queue.
+    The lockups stopped.</dd>
+    <dt>The rule</dt><dd class="rule-line">Never call the engine directly. Every run, from every session, goes through one gate that
+    checks the machine first.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="quit-timer">
+  <div class="head"><h3>Quit timers</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>A windowed scratch test read a mission object after the mission had freed it on a win. The
+    script died before calling <code>quit()</code>, the game sat on its results screen, and it held the graphics card
+    for four hours, blocking every other session's windowed runs.</dd>
+    <dt>What we tried</dt><dd>A hard quit timer armed at the very start of every scratch scene, separate from its main
+    logic, plus a validity check before touching objects after a win or loss.</dd>
+    <dt>What happened</dt><dd>No hung runs since. The gate also learned to watch graphics memory.</dd>
+    <dt>The rule</dt><dd class="rule-line">The first line of any test scene is its own death warrant.</dd>
+  </dl>
+</article>
+<pre><code># Godot 4: first thing in _ready() of any scratch or capture scene
+get_tree().create_timer(120.0, true, false, true).timeout.connect(get_tree().quit)</code></pre>
+<p>Two more machine-sharing tricks: every run is silent unless you ask for audio, and windowed
+test runs draw on a hidden Windows desktop so they never pop up over Kyle's work.</p>
+
+<article class="lesson tried" id="guard">
+  <div class="head"><h3>One typo stops everyone</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>All sessions share one checkout. About five times, one session saved a script with a parse
+    error and every session's runs broke. Worse, one mission's test "died with 0 kills" and read like a gameplay
+    result.</dd>
+    <dt>What we tried</dt><dd><code>tools/script_guard.sh</code>: after every script or shader edit, compile every script,
+    shader and the test pilot headless (about 10 seconds) and name the file and line. Then the gate itself refuses all runs
+    (exit code 97) while anything fails to compile.</dd>
+    <dt>What happened</dt><dd>A broken tree can no longer produce a fake result. A run with exit 97 "didn't happen".</dd>
+    <dt>The rule</dt><dd class="rule-line">Compile everything after every edit. A run on a broken tree must fail loudly, not
+    quietly produce numbers.</dd>
+  </dl>
+</article>
+<p>A Godot-specific gotcha from the same family: a new script with a <code>class_name</code> isn't visible to
+headless runs until the editor has cached it. New scripts get no <code>class_name</code> and are preloaded where
+used instead.</p>
+
+<article class="lesson tried" id="handover">
+  <div class="head"><h3>Usage limits and hand-over notes</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>The usage limit gives no warning. A critic round was cut off mid-report; whole waves paused at
+    92% of the weekly allowance, and the five-hour limit hit 60% within hours of a restart.</dd>
+    <dt>What we tried</dt><dd>One hand-over note per piece of work (<code>docs/handover/&lt;piece&gt;.md</code>), overwritten
+    (never appended) at pass start, after every critic round or frame batch, and before any long run.</dd>
+    <dt>What happened</dt><dd>A fresh session that has read only <code>CLAUDE.md</code> can pick up any piece. At each pause the
+    coordinator writes a state table: one row per piece, verdict, score, next step.</dd>
+    <dt>The rule</dt><dd class="rule-line">Assume you'll be cut off in the next minute. Write the note before the long thing,
+    not after.</dd>
+  </dl>
+</article>
+<p>The template's fields, which you can copy:</p>
+<pre><code>## Where it stands       (one paragraph)
+## Next step             (an instruction, not a wish)
+## Resume with           (exact commands)
+## Critic                (round N of 6, verdict, biggest gap, frame paths)
+## Frames                (where the latest frames are)
+## Uncommitted (mine)    (so your edits aren't confused with other sessions')
+## Shared files touched
+## Tests
+## Open questions</code></pre>
+<p>Link the note once from the work board, so five sessions aren't all editing the board every few minutes.</p>
+
+<article class="lesson tried" id="checkout">
+  <div class="head"><h3>One checkout, many writers</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>The scripted test pilot is shared by every mission's tests. One mission's fix for its own pilot
+    behaviour broke another mission. Review screenshots taken while another session saved a shader came out as a mix of
+    two builds.</dd>
+    <dt>What we tried</dt><dd>Mission-only pilot behaviour goes in opt-in <code>pilot_*</code> hooks on the mission, never in
+    the shared file; every edit to the shared pilot gets a dated log line and a hash stamp (<code>tools/pilot_log.py</code>).
+    Review shots run from a code snapshot copied aside for the shoot and deleted after.</dd>
+    <dt>What happened</dt><dd>A shoot taken during a live shader edit came out clean with the snapshot and broken without it.</dd>
+    <dt>The rule</dt><dd class="rule-line">Shared files change only with a log line; anything that must be consistent (a
+    review shoot, a test baseline) runs from a frozen copy.</dd>
+  </dl>
+</article>
+
+<article class="lesson doing">
+  <div class="head"><h3>Committing on a shared tree</h3><span class="tag doing">Doing</span></div>
+  <dl>
+    <dt>Problem</dt><dd>With many sessions in one working tree and a rule against committing unasked, almost every Doing
+    entry says "not committed". Git shows only about ten commits in five weeks, several of them checkpoints.</dd>
+    <dt>Where it stands</dt><dd>A "commit all" checkpoint is waiting for the beta cut.</dd>
+    <dt>What we'd do differently</dt><dd>Give each long-running piece its own git worktree and branch from the start, and
+    merge them in on a schedule. A shared tree is simple until you need to know which change broke something.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="ci">
+  <div class="head"><h3>CI cost and building locally</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Every pull request ran the full test suite (up to 75 minutes) and every push to main also ran a
+    45-minute export. The GitHub Actions minutes hit 90% in a month.</dd>
+    <dt>What we tried</dt><dd>Workflows switched to manual only; tests run locally with <code>tools/run_tests.sh</code>; playtest
+    builds for Windows, Linux and macOS come from <code>tools/export.sh</code>.</dd>
+    <dt>The rule</dt><dd class="rule-line">For a big game repo, CI that runs on every push needs a budget. Run it by hand before
+    releases.</dd>
+  </dl>
+</article>
+
+<h2 id="claudemd" class="gold">A CLAUDE.md to start from</h2>
+<p>These are the project's rules boiled down. Adapt the paths and numbers to your machine.</p>
+<pre><code># Rules for every session
+- Run the engine only through tools/gate.sh (waits for CPU/RAM &lt; 80%, GPU memory &lt; 85%).
+- 3-5 working sessions at a time. One engine run per session at a time.
+- Every scratch/test scene arms a hard quit timer at the start of _ready().
+- After editing any script or shader: run tools/script_guard.sh. Don't move on while it fails.
+- Shared files (the test pilot, shared shaders) change only with a dated log line.
+- Keep docs/handover/&lt;piece&gt;.md current: overwrite it at pass start, after every critic
+  round, and before any long run. The usage limit gives no warning.
+- Every visible change goes past the critic agent, briefed blind, at most 6 rounds per piece.
+- Three genuine tries per fault, then log it as a known limit with what was tried.
+- Judge art at the closest distance a real game camera gets. Nothing closer matters.
+- Every visible surface carries a painted texture. Check your own frames before the critic does.
+- Decisions for the human go on a picture-review page, never as a chain of chat questions.
+- Tests set a test flag so they never touch the player's real save.
+- Never import anything from reference packs: study only.</code></pre>
+
+<div class="pager"><a href="next.html">&larr; What's next</a><a href="rules.html">Memory, rules and models &rarr;</a></div>
+</main>
+<footer>Wizard War Hero field notes · December 2026</footer>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review pages for decisions · Wizard War Hero field notes</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .demo { background: #fffaf0; border: 2px solid var(--edge); border-radius: 6px; padding: 16px 18px; margin: 18px 0; box-shadow: 0 4px 10px rgba(80,40,5,.2); }
+  .demo .shots { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; align-items: start; }
+  .demo .shots figure { margin: 0; }
+  .demo fieldset { border: 1px solid rgba(138,90,36,.5); border-radius: 4px; margin: 12px 0 6px; padding: 8px 12px; }
+  .demo legend { font-family: var(--title); font-size: .85rem; color: var(--red); padding: 0 6px; }
+  .demo label { display: block; margin: 5px 0; cursor: pointer; }
+  .demo .rec { font-family: var(--hand); color: var(--moss); }
+  .demo textarea { width: 100%; min-height: 48px; font: inherit; font-size: .95rem; border: 1px solid var(--edge); border-radius: 3px; padding: 6px; background: #fffdf6; }
+  .copybar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: #3a2208; color: #f7e3b3; padding: 10px 14px; border-radius: 4px; margin-top: 18px; font-family: var(--hand); }
+  .copybar button { font: 1rem var(--title); background: linear-gradient(#ffd86a, var(--gold)); color: var(--ink); border: 1px solid #9a6a10; border-radius: 4px; padding: 6px 14px; cursor: pointer; }
+  #picks-out { width: 100%; min-height: 70px; font: .85rem Consolas, monospace; margin-top: 10px; display: none; }
+  @media (max-width: 700px) { .demo .shots { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="sheet">
+<header class="topbar">
+  <a class="home" href="index.html">Wizard War Hero · Field Notes</a>
+  <nav aria-label="Topics">
+    <a href="index.html">Start</a>
+    <span class="navgroup"><span class="navlabel">The game</span> <a href="story.html">Story</a> <a href="missions.html">Missions</a> <a href="limits.html">Known limits</a> <a href="next.html">Next</a></span>
+    <span class="navgroup"><span class="navlabel">The method</span> <a href="sessions.html">Sessions</a> <a href="rules.html">Memory &amp; rules</a> <a href="critic.html">Critic</a> <a href="reviews.html" aria-current="page">Review pages</a> <a href="tripo.html">Tripo</a> <a href="testing.html">Testing</a> <a href="art.html">Art</a> <a href="levels.html">Levels</a> <a href="audio.html">Audio</a> <a href="words.html">Words</a></span>
+  </nav>
+</header>
+
+<h1>Review Pages for Decisions</h1>
+<p class="kicker">One card per problem, a recommended pick, and one button that sends the answers back</p>
+
+<p class="lede">With a dozen sessions running, the human becomes the bottleneck. Decisions asked as
+chat questions or markdown lists get buried, skimmed, or answered without seeing the thing. Kyle's
+fix: every call he has to make arrives as a <strong>picture-review page</strong>. After the first one he said
+"all problem reviews should be this way." He decides faster by seeing the fault and clicking a choice.</p>
+
+<h2>The anatomy of a page</h2>
+<ol>
+  <li><strong>Title and summary</strong>: what was flown, on which build, how many problems.</li>
+  <li><strong>The bar</strong>: one frame that works, so every card is judged against it.</li>
+  <li><strong>One card per problem, biggest first</strong>, each with:
+    <ul>
+      <li>a close crop of the fault, and a small full frame with the spot boxed in red;</li>
+      <li><em>What's behind it</em>: the cause, in plain words, and the file, shader or model it lives in;</li>
+      <li><em>What I'd do</em>: the fix, and which other levels gain from it;</li>
+      <li><em>Your call</em>: two or three options, the recommended one marked and preselected, plus an optional note.</li>
+    </ul></li>
+  <li><strong>Things without a picture</strong> (test results, AI behaviour), each with its own call.</li>
+  <li><strong>A sticky "Copy my picks" bar</strong> that copies every pick and note as one message to paste back into the session.
+  Picks are kept in the browser's local storage, so the page survives a reload.</li>
+</ol>
+<p>The crops are made by a small Python script with PIL from the critic's frames and its pixel boxes. The page is static HTML kept in
+the repo next to its images.</p>
+
+<h2 class="gold">A working example</h2>
+<p>These cards are built the same way, with real frames and crops from the game's review pages. The causes and options are shortened
+for the example. Pick an option and press the button to see what comes back.</p>
+
+<div class="demo" id="card1" data-card="Card 1: milky turf patch, east slope">
+  <h3>1 · A milky patch on the east slope</h3>
+  <div class="shots">
+    <figure><img src="img/milky_crop.jpg" alt="Close crop of a pale, flat patch of grass on a slope" loading="lazy"><figcaption>The crop</figcaption></figure>
+    <figure><img src="img/milky_where.jpg" alt="Full frame with the patch boxed in red" loading="lazy"><figcaption>Where it is (boxed)</figcaption></figure>
+  </div>
+  <p><strong>What's behind it:</strong> a patch of ground with no painted detail at seat distance, so it reads as flat fill.
+  It lives in the shared terrain shader, so other maps may show it too.</p>
+  <p><strong>What I'd do:</strong> fix it in the shared material, so every grassy map gains.</p>
+  <fieldset>
+    <legend>YOUR CALL</legend>
+    <label><input type="radio" name="c1" value="A: fix in the shared terrain material" checked> A: fix it in the shared material <span class="rec">(recommended)</span></label>
+    <label><input type="radio" name="c1" value="B: repaint this map's turf only"> B: repaint this map's turf only</label>
+    <label><input type="radio" name="c1" value="C: accept at play distance"> C: accept at play distance</label>
+  </fieldset>
+  <textarea aria-label="Note for card 1" placeholder="Optional note"></textarea>
+</div>
+
+<div class="demo" id="card2" data-card="Card 2: faceted chalk walls">
+  <h3>2 · Chalk walls read as flat facets</h3>
+  <div class="shots">
+    <figure><img src="img/walls_faceted.jpg" alt="Chalk cliffs reading as flat faceted planes" loading="lazy"><figcaption>The crop</figcaption></figure>
+    <figure><img src="img/walls_faceted_where.jpg" alt="Full frame with the cliffs boxed" loading="lazy"><figcaption>Where it is (boxed)</figcaption></figure>
+  </div>
+  <p><strong>What's behind it:</strong> the generated models are smooth sculpts sized for 300 m, seen here at 30 m. Paint can't add
+  grain the form doesn't have.</p>
+  <p><strong>What I'd do:</strong> one form-following chalk material for every chalk surface, proved first on this frame.</p>
+  <fieldset>
+    <legend>YOUR CALL</legend>
+    <label><input type="radio" name="c2" value="A: form-following chalk material, prove on worst frame" checked> A: one form-following material <span class="rec">(recommended)</span></label>
+    <label><input type="radio" name="c2" value="B: order a modelled chalk kit"> B: order a modelled chalk kit</label>
+    <label><input type="radio" name="c2" value="C: park the wall"> C: park the wall</label>
+  </fieldset>
+  <textarea aria-label="Note for card 2" placeholder="Optional note"></textarea>
+</div>
+
+<div class="copybar">
+  <span id="count">2 of 2 picked</span>
+  <button type="button" id="copy">Copy my picks</button>
+  <textarea id="picks-out" readonly aria-label="Your picks as one message"></textarea>
+</div>
+
+<script>
+(function () {
+  var cards = document.querySelectorAll('.demo');
+  var KEY = 'wwh-lessons-demo-picks';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  cards.forEach(function (c) {
+    var name = c.id;
+    if (saved[name]) {
+      c.querySelectorAll('input').forEach(function (i) { i.checked = (i.value === saved[name].pick); });
+      c.querySelector('textarea').value = saved[name].note || '';
+    }
+    c.addEventListener('change', store); c.addEventListener('input', store);
+  });
+  function collect() {
+    var out = {};
+    cards.forEach(function (c) {
+      var p = c.querySelector('input:checked');
+      out[c.id] = { pick: p ? p.value : '', note: c.querySelector('textarea').value };
+    });
+    return out;
+  }
+  function store() {
+    var d = collect();
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+    var n = Object.keys(d).filter(function (k) { return d[k].pick; }).length;
+    document.getElementById('count').textContent = n + ' of ' + cards.length + ' picked';
+  }
+  document.getElementById('copy').addEventListener('click', function () {
+    var d = collect(), lines = ['My picks:'];
+    cards.forEach(function (c) {
+      var x = d[c.id];
+      lines.push('- ' + c.dataset.card + ': ' + x.pick + (x.note ? ' (note: ' + x.note + ')' : ''));
+    });
+    var text = lines.join('\n'), box = document.getElementById('picks-out');
+    box.value = text; box.style.display = 'block';
+    var btn = this;
+    function done(ok) { btn.textContent = ok ? 'Copied!' : 'Select and copy below'; setTimeout(function () { btn.textContent = 'Copy my picks'; }, 1800); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { box.select(); done(false); });
+    } else { box.select(); try { done(document.execCommand('copy')); } catch (e) { done(false); } }
+  });
+  store();
+})();
+</script>
+
+<h2>Rules that grew around the pages</h2>
+<article class="lesson tried" id="nothing-broken">
+  <div class="head"><h3>Nothing broken reaches the human</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>A page showed a stone kit as scattered chips on a 40&deg; slope, offering "accept it" as an option. Kyle: "This looks
+    terrible, why did this even make it to me? You should have fixed it or not even built it like this in the first place."</dd>
+    <dt>The rule</dt><dd class="rule-line">Frames that fail your own check never go on a page, not even as an option. Pages are for real
+    trade-offs between options that each look right.</dd>
+  </dl>
+</article>
+<article class="lesson tried" id="no-more-rounds">
+  <div class="head"><h3>Watch for picks that quietly reopen the loop</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Stalled pieces kept offering "fix X, then one more round" as the recommended pick. A piece reached round 19 that
+    way (<a href="critic.html#stall">the story</a>).</dd>
+    <dt>The rule</dt><dd class="rule-line">A page for a piece past the round cap never recommends another round. Its options are accept,
+    change method, or close.</dd>
+  </dl>
+</article>
+<article class="lesson tried" id="note-wins">
+  <div class="head"><h3>When the note contradicts the pick, the note wins</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Example</dt><dd>Kyle picked option C on one card and wrote "fine with it as is" in the note. That means accept. Record picks word
+    for word, notes included, and act on what he meant.</dd>
+  </dl>
+</article>
+
+<h2>Calls Kyle made this way</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Problem</th><th>His call</th></tr></thead>
+<tbody>
+<tr><td>A cloud deck under the finale that read as a desert</td><td>Accepted as built: "Honestly this looks great and I'm fine with it as is."</td></tr>
+<tr><td>A small waterfall side route</td><td>Cut it; it would need to be a real cave shortcut.</td></tr>
+<tr><td>Foam on every post and plank in the harbour</td><td>Trim: posts get none, the mole and hulls keep it.</td></tr>
+<tr><td>Rider's fists hidden on the broom shaft</td><td>A seated pose per broom class.</td></tr>
+<tr><td>A canyon rim at round 18</td><td>Close it on the current build; no round 19.</td></tr>
+<tr><td>Thirteen missions after the bar audit</td><td>Four reopened at full scope, nine given targeted fixes.</td></tr>
+</tbody></table></div>
+
+<div class="pager"><a href="critic.html">&larr; The critic loop</a><a href="tripo.html">Tripo: image first &rarr;</a></div>
+</main>
+<footer>Wizard War Hero field notes · December 2026</footer>
+</body>
+</html>

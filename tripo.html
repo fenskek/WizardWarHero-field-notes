@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tripo: image first · Wizard War Hero field notes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="sheet">
+<header class="topbar">
+  <a class="home" href="index.html">Wizard War Hero · Field Notes</a>
+  <nav aria-label="Topics">
+    <a href="index.html">Start</a>
+    <span class="navgroup"><span class="navlabel">The game</span> <a href="story.html">Story</a> <a href="missions.html">Missions</a> <a href="limits.html">Known limits</a> <a href="next.html">Next</a></span>
+    <span class="navgroup"><span class="navlabel">The method</span> <a href="sessions.html">Sessions</a> <a href="rules.html">Memory &amp; rules</a> <a href="critic.html">Critic</a> <a href="reviews.html">Review pages</a> <a href="tripo.html" aria-current="page">Tripo</a> <a href="testing.html">Testing</a> <a href="art.html">Art</a> <a href="levels.html">Levels</a> <a href="audio.html">Audio</a> <a href="words.html">Words</a></span>
+  </nav>
+</header>
+
+<h1>Tripo: Image First</h1>
+<p class="kicker">AI-generated 3D models, a shop session that makes them, and fitting them to a game</p>
+
+<p class="lede">Tripo is an AI service that turns text or an image into a textured 3D model. The
+project has made several hundred models with it (78 planned in the first list, about 560 files today
+counting variants), from riders and dragons to quay walls and chalk cliffs. It saved weeks. It also
+produced the project's first round of "slop", and its models brought a specific set of faults with
+them that paint can't fix.</p>
+
+<article class="lesson tried" id="image-first">
+  <div class="head"><h3>Image first, never text-to-3D</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>The first batch, 14 models made from Kyle's own concept images, came out clean. The next 49 were
+    queued from text prompts, because the available images were whole-level paintings. Graded on a textured contact sheet,
+    many were slop: "melted gold mask", "purple goo", a flat white lump with two eye-like pits. The critic found a face on a
+    sandbag and a grin on a barge deck. Kyle listed 20 to rebuild ("does it look melted?").</dd>
+    <dt>What we tried</dt><dd>In Tripo Studio, use the free image tool first: four concept images from the prompt, pick the one
+    that reads best, then generate 3D from it.</dd>
+    <dt>What happened</dt><dd>The image-based models were the cleanest every time.</dd>
+    <dt>The rule</dt><dd class="rule-line">Judge the picture before you spend the 3D credits: a clear silhouette, clean colour
+    areas, no faces.</dd>
+  </dl>
+</article>
+<div class="pair">
+  <figure><img src="img/hut_concepts.jpg" alt="Four concept images of a fisher hut" loading="lazy"><figcaption><b>Step 1</b> Four free concepts for one hut. Pick one.</figcaption></figure>
+  <figure><img src="img/hut_models.jpg" alt="3D models of an arch, three huts and two boats" loading="lazy"><figcaption><b>Step 2</b> The 3D models made from the picked concepts.</figcaption></figure>
+</div>
+<p>Prompt words that helped the rebuilds: <em>"hard clean edges, every part separate, no drips, no melted shapes,
+no blobs"</em>, plus naming three or four colour families.</p>
+
+<article class="lesson tried" id="shop">
+  <div class="head"><h3>One shop session for everyone</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Many mission sessions all wanted models. Several driving one Studio account at once shifted buttons
+    under each other and wasted credits.</dd>
+    <dt>What we tried</dt><dd>One "shop" session drives Tripo for everyone. Missions send orders; the shop makes them in a queue,
+    hero and close-camera pieces first, and nothing is made that nobody ordered.</dd>
+    <dt>What happened</dt><dd>31 models in its first day, with no failed runs.</dd>
+    <dt>The rule</dt><dd class="rule-line">Shared, metered tools get one operator. Everyone else places orders.</dd>
+  </dl>
+</article>
+<p>An order that works carries a spec, not a wish:</p>
+<pre><code>ORDER: m03 fisher hut, variant A
+size:            6 m wide x 5 m tall
+closest camera:  15 m (chase camera on the harbour lane)
+facing:          +Z front (door side)
+origin:          centre of the base
+colour ref:      style guide wood + slate, 3-4 families
+file name:       m03_hut_a.glb
+reference:       blockout frame painted over at these exact proportions</code></pre>
+<p>Shop gotchas we hit:</p>
+<ul>
+  <li>One object per concept image. Three objects in one image fuse into one mesh.</li>
+  <li>Paint over a blockout at the exact spec proportions and feed <em>that</em> as the reference. Asked in words for a
+  straight slot, the image model gave a V notch and a deep terrace.</li>
+  <li>Wait after an export before navigating away, or the file is lost.</li>
+  <li>A failed run can charge credits and make nothing.</li>
+  <li>Studio credits expire monthly. Kyle gave a standing go-ahead to spend them on requested models rather than lose them.</li>
+</ul>
+
+<article class="lesson tried" id="fit">
+  <div class="head"><h3>Fit every model to the game</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Raw exports arrive at random scales and facings, with heavy meshes and huge textures.</dd>
+    <dt>What we tried</dt><dd>A Blender script (<code>fit.py</code>) fits each export: one mesh, a triangle budget (about 40k),
+    a texture size (2048), facing and origin, scale in metres. Per-type fitters handle sheds and berths, and a grading step
+    pulls colours toward a kit's measured average.</dd>
+    <dt>The rule</dt><dd class="rule-line">Nothing goes from the generator straight into the game. Every model passes the
+    fitter and a line in the tracker.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="back">
+  <div class="head"><h3>Check the back</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>A chase camera sees riders and fliers from behind most of the time, and generators guess the back.</dd>
+    <dt>The rule</dt><dd class="rule-line">Grade every model on a contact sheet under game light, front and back.</dd>
+  </dl>
+</article>
+<div class="pair">
+  <figure><img src="img/batch1_front.jpg" alt="The first 14 Tripo models lined up, front view" loading="lazy"><figcaption><b>Front</b> The first batch from Kyle's own concepts.</figcaption></figure>
+  <figure><img src="img/batch1_back.jpg" alt="The same 14 models from behind" loading="lazy"><figcaption><b>Back</b> What the chase camera mostly sees.</figcaption></figure>
+</div>
+
+<article class="lesson tried" id="repaint">
+  <div class="head"><h3>Fix the source, not the shader</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Some generated textures carried their own faults: olive turf that read as tar on chalk stacks, pale lichen
+    blotches baked into a rock that read as stains.</dd>
+    <dt>What we tried</dt><dd>Shader tricks first (masking the blots, lichen only on upward faces). The mask couldn't catch the
+    blots without catching the rock's own light beds.</dd>
+    <dt>What happened</dt><dd>Repainting the texture itself, by script or with an image-model edit of only the bad areas, fixed
+    both at once.</dd>
+    <dt>The rule</dt><dd class="rule-line">When a generated texture is wrong, edit the texture. A shader can't tell a
+    fault from the material around it.</dd>
+  </dl>
+</article>
+<figure><img src="img/caps_repaint.jpg" alt="Six chalk stacks before and after a texture repaint of their grass caps" loading="lazy"><figcaption>Chalk stack caps before (top) and after a scripted repaint.</figcaption></figure>
+
+<article class="lesson tried" id="existing">
+  <div class="head"><h3>Use the models you already have</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>A vague comment ("the radio characters don't match the current designs") was read as a mandate to
+    redesign. Sessions made new cast figures in a different style, then rebuilt everyone on one shared kit. Kyle had asked
+    for neither. The original chibi characters already existed.</dd>
+    <dt>The rule</dt><dd class="rule-line">Before making any character or prop, check the tracker and the assets for one that
+    exists. Treat a complaint as a request to fix what exists. If a fix would change a model's style, ask first, in one
+    plain question.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="paintover">
+  <div class="head"><h3>Paint-overs as critic targets</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>The critic needs a target for <em>this</em> camera, not a concept sheet from a different angle.</dd>
+    <dt>What we tried</dt><dd>The shop takes 2-3 blockout frames from the player's seat and runs them through the image
+    model with the style guide's style block. The result is the target the critic compares against.</dd>
+    <dt>A warning</dt><dd>One paint-over was painted on a blockout frame that contained a code bug (a sign error swung a cave's
+    brow 95 m out over the river). Rounds were then spent dressing a 5 m lip against a painting of a 90 m reach. Before
+    building to a paint-over, project it through the frozen camera onto the live geometry and check it still matches.</dd>
+  </dl>
+</article>
+<figure><img src="img/m13_paintover.jpg" alt="An image-model paint-over of a stadium level" loading="lazy"><figcaption>A paint-over used as a critic target.</figcaption></figure>
+
+<article class="lesson tried" id="local">
+  <div class="head"><h3>A free fallback: local open models</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>What happens when the credits run out?</dd>
+    <dt>What we tried</dt><dd>Open image-to-3D models (TRELLIS.2 and Pixal3D) on local ComfyUI, driven over its HTTP API on an
+    8 GB card, against Tripo on the same wall concept.</dd>
+    <dt>What happened</dt><dd>Tripo was crispest front and back. Pixal3D was sharp in front, guessed the back and lay on its side.
+    TRELLIS.2 was upright but soft. Each took 6-16 minutes. And the local setup had no image model for the concept step, so in
+    practice orders waited for the monthly credits instead.</dd>
+    <dt>The rule</dt><dd class="rule-line">Test the fallback end to end, including the concept-image step, before you need it.</dd>
+  </dl>
+</article>
+<figure><img src="img/comfy_vs_tripo.jpg" alt="The same wall model made by Tripo and by open local models, front and back" loading="lazy"><figcaption>One wall concept, three generators, front and back.</figcaption></figure>
+
+<h2>What AI models can't do (yet)</h2>
+<p>Most of the project's stubborn faults trace back to one fact: <strong>image-to-3D gives the forms but not the
+grain</strong>. Masonry is painted on, not modelled; chalk cliffs come out as smooth sculpts sized for 300 m that read as
+"bald clay" at 30 m. See <a href="limits.html#clay">the chalk cliffs</a> and <a href="limits.html#quay">the quay walls</a>.
+A modular kit of real modelled pieces did better than one big generated piece wherever the camera came close.</p>
+
+<div class="pager"><a href="reviews.html">&larr; Review pages</a><a href="testing.html">Test pilots and seeds &rarr;</a></div>
+</main>
+<footer>Wizard War Hero field notes · December 2026</footer>
+</body>
+</html>

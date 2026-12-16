@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test pilots and seeds · Wizard War Hero field notes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="sheet">
+<header class="topbar">
+  <a class="home" href="index.html">Wizard War Hero · Field Notes</a>
+  <nav aria-label="Topics">
+    <a href="index.html">Start</a>
+    <span class="navgroup"><span class="navlabel">The game</span> <a href="story.html">Story</a> <a href="missions.html">Missions</a> <a href="limits.html">Known limits</a> <a href="next.html">Next</a></span>
+    <span class="navgroup"><span class="navlabel">The method</span> <a href="sessions.html">Sessions</a> <a href="rules.html">Memory &amp; rules</a> <a href="critic.html">Critic</a> <a href="reviews.html">Review pages</a> <a href="tripo.html">Tripo</a> <a href="testing.html" aria-current="page">Testing</a> <a href="art.html">Art</a> <a href="levels.html">Levels</a> <a href="audio.html">Audio</a> <a href="words.html">Words</a></span>
+  </nav>
+</header>
+
+<h1>Test Pilots and Seeds</h1>
+<p class="kicker">A scripted pilot is an instrument. Check the instrument first.</p>
+
+<p class="lede">An AI can't play your game, so it writes a scripted pilot that does: it flies each
+mission headless, fights, and reports wins, losses and numbers. That pilot became one of the most
+useful and most misleading tools in the project. Almost every "the fix didn't work" turned out to be
+partly a fault in the test.</p>
+
+<article class="lesson tried" id="instrument">
+  <div class="head"><h3>Prove the pilot alone before tuning the game</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Tuning a chase so the enemy overshoots when you brake, four changes to the enemy measured nothing.</dd>
+    <dt>What we found</dt><dd>The scripted pilot pulled near full stick whatever the error, so it broke every target lock
+    itself. Tuning the thing being measured and the measuring tool at the same time hid the real fix for two rounds.</dd>
+    <dt>What happened</dt><dd>With the pilot fixed, the enemy fix measured, and Kyle flew it: combat "feels much better now".</dd>
+    <dt>The rule</dt><dd class="rule-line">When a number won't move under several different fixes, test the instrument alone
+    (here: lock and hold a target on a steady line). Then change one knob per run across several starts.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="rng">
+  <div class="head"><h3>Randomness tied to frame rate</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Results reproduced only headless. Godot's CPU particles draw from the engine's global random generator
+    every frame they emit, even with a fixed seed, so gameplay dice depended on frame rate.</dd>
+    <dt>What we tried</dt><dd>Gameplay rolls moved to their own seeded generator (a small <code>Dice</code> class). Eye-candy rolls
+    stay on the global one.</dd>
+    <dt>What happened</dt><dd>Win rates didn't change, which was itself useful: one mission's low win rate turned out to be a real
+    balance bug (escort wards locking onto the lead ship), fixed from 4 of 8 to 7 of 8.</dd>
+    <dt>The rule</dt><dd class="rule-line">Keep game-logic randomness on its own seeded generator, apart from anything visual.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="flaky">
+  <div class="head"><h3>Flaky tests that were really the test</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Hangar crashes</dt><dd>A race in Godot's headless dummy renderer when loading on a thread. Fix: no threaded loads when
+    headless; 50 clean runs in a row.</dd>
+    <dt>"Never connects" online test</dt><dd>With <code>--fixed-fps</code>, the headless host ran faster than real time and used
+    up its 50-second window before the client joined.</dd>
+    <dt>Tests that touched the real save</dt><dd>Every test run now sets a test flag so it reads and writes a separate save.</dd>
+    <dt>The rule</dt><dd class="rule-line">Find which side is broken (the game or the test) before touching the game.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="seeds">
+  <div class="head"><h3>Count wins over seeds, not single runs</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>One late mission wins 2 of 5 seeds and doesn't fly the same seed the same way twice. Elsewhere, a small
+    guidance change flipped a first try from a win to a crash with no damage taken. A test passed on try 2 twice, then failed
+    0 of 5 on identical code.</dd>
+    <dt>The rule</dt><dd class="rule-line">"Pass" means a stated rate over several seeds. Record the tree (commit or hash) with
+    every result, or old results can't be compared.</dd>
+  </dl>
+</article>
+
+<article class="lesson doing" id="steer">
+  <div class="head"><h3>Teaching the pilot not to fly into masts</h3><span class="tag doing">Doing</span></div>
+  <dl>
+    <dt>Problem</dt><dd>The shared pilot flew into masts and banked into the storm ceiling, so missions failed for the test's
+    reasons.</dd>
+    <dt>What we tried</dt><dd>A look-ahead steer: fly candidate stick inputs 1.6 s ahead through the broom's real flight model in
+    1/15 s steps, check them against solids and ground, and pick the clear one nearest the intended heading. Eight versions, each
+    logged with what it taught.</dd>
+    <dt>Where it stands</dt><dd>Version 8 cut near-hits from 12 to 0 and solid contacts from 26 to 2 across four seeds, overriding
+    the stick on only 1-2% of frames. The goal (three first-try passes in a row on the hardest mission) isn't met, and the
+    steer stays opt-in.</dd>
+  </dl>
+</article>
+<div class="tablewrap"><table>
+<thead><tr><th>Version</th><th>What it taught</th></tr></thead>
+<tbody>
+<tr><td>v1</td><td>No hold: chattered into masts</td></tr>
+<tr><td>v2</td><td>Held everywhere: held banks pulled it into the ceiling</td></tr>
+<tr><td>v3</td><td>A ceiling rule on its own stick overrode 20% of frames</td></tr>
+<tr><td>v4</td><td>Good on one mission, reversed another mission's pilot into a gate</td></tr>
+<tr><td>v5</td><td>Too strict</td></tr>
+<tr><td>v6</td><td>Ground crashes from banking near the ground</td></tr>
+<tr><td>v7</td><td>A height measured from grandstand tops switched the guard off at the masts</td></tr>
+<tr><td>v8</td><td>Near-hits 12 &rarr; 0, contacts 26 &rarr; 2, overrides 1-2% of frames</td></tr>
+</tbody></table></div>
+
+<article class="lesson tried" id="hardware">
+  <div class="head"><h3>Hardware the tests never see</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Kyle's gamepad did nothing on the debrief screen though it flew fine. Synthetic input events passed every
+    test. His PC also reports five "joypads" from an analog keyboard.</dd>
+    <dt>The rule</dt><dd class="rule-line">Synthetic input proves the code path, not the device. A person with the real pad
+    signs off each screen.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="measure">
+  <div class="head"><h3>Own your measuring errors</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>One mission's lane numbers stepped the pilot along one axis at 68 m/s. Where the gorge runs at 45&deg;, that's
+    about 96 m/s along the path, so the numbers were about 1.4&times; too kind. Another "not detected" result came from a run that
+    stopped 100 m short of where the meter peaks.</dd>
+    <dt>The rule</dt><dd class="rule-line">Correct the record where the number was published, and re-measure along the real path at
+    true speed.</dd>
+  </dl>
+</article>
+
+<article class="lesson totry" id="humans">
+  <div class="head"><h3>Fresh players</h3><span class="tag totry">To try</span></div>
+  <dl>
+    <dt>The plan</dt><dd>3-5 fresh testers plus Kyle finishing every mission on a pad, with a playtest-report tool that summarises
+    runs, win rate, length, deaths and quits per mission. Not done yet. No scripted pilot replaces this.</dd>
+  </dl>
+</article>
+
+<div class="pager"><a href="tripo.html">&larr; Tripo: image first</a><a href="art.html">Art direction &rarr;</a></div>
+</main>
+<footer>Wizard War Hero field notes · December 2026</footer>
+</body>
+</html>

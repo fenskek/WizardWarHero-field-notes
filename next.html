@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's next before the beta · Wizard War Hero field notes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="sheet">
+<header class="topbar">
+  <a class="home" href="index.html">Wizard War Hero · Field Notes</a>
+  <nav aria-label="Topics">
+    <a href="index.html">Start</a>
+    <span class="navgroup"><span class="navlabel">The game</span> <a href="story.html">Story</a> <a href="missions.html">Missions</a> <a href="limits.html">Known limits</a> <a href="next.html" aria-current="page">Next</a></span>
+    <span class="navgroup"><span class="navlabel">The method</span> <a href="sessions.html">Sessions</a> <a href="rules.html">Memory &amp; rules</a> <a href="critic.html">Critic</a> <a href="reviews.html">Review pages</a> <a href="tripo.html">Tripo</a> <a href="testing.html">Testing</a> <a href="art.html">Art</a> <a href="levels.html">Levels</a> <a href="audio.html">Audio</a> <a href="words.html">Words</a></span>
+  </nav>
+</header>
+
+<h1>What's Next Before the Beta</h1>
+<p class="kicker">Where things stand in mid-December 2026, and everything still to try</p>
+
+<p class="lede">The target is a finished game by about the end of December 2026, then a private
+beta. Kyle's call on timing: "as close to done as possible so we don't have to beta test the same
+stuff over and over." Here's what stands between now and then, written so you can see what a
+project like this looks like near the end.</p>
+
+<h2>What "polished" means here</h2>
+<p>The project's polish plan defines seven bars. They're a good checklist for any small game:</p>
+<ol>
+  <li>The game starts on Windows, macOS and Linux.</li>
+  <li>A new player learns it from the tutorial.</li>
+  <li>The whole campaign can be finished with no crash or soft-lock.</li>
+  <li>Every action has a response you can see, hear and feel.</li>
+  <li>No placeholders.</li>
+  <li>Full options.</li>
+  <li>60 fps on Low on a modest laptop.</li>
+</ol>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Phase</th><th>Exit check</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>0 · Foundations</td><td>Tests green, downloadable builds, a performance baseline</td><td><span class="tag doing">Doing</span> done except the laptop baseline</td></tr>
+<tr><td>1 · In front of players</td><td>Every mission finished by a person; a ranked issue list</td><td><span class="tag totry">To try</span> Kyle's own sign-off flights still pending</td></tr>
+<tr><td>2 · Feel and clarity</td><td>No blanks in the action-response audit; testers rate feel 4/5+</td><td><span class="tag doing">Doing</span> partly done</td></tr>
+<tr><td>3 · Complete and consistent</td><td>Style guide's "next" table empty; one full script read without a note</td><td><span class="tag doing">Doing</span> credits screen built, dialog edits written back</td></tr>
+<tr><td>4 · Ship readiness</td><td>A release candidate passes tests, the performance bar and a fresh-player run</td><td><span class="tag doing">Doing</span> early; performance deliberately held</td></tr>
+</tbody></table></div>
+
+<h2>Underway now</h2>
+<article class="lesson doing">
+  <div class="head"><h3>Reopens after the bar audit</h3><span class="tag doing">Doing</span></div>
+  <dl>
+    <dt>Full scope</dt><dd>Four missions reopened in full: the finale (paint its exterior and rebuild a tunnel as a closed, lit cave;
+    first in line, already 41 &rarr; 48 &rarr; 58 over three rounds), a crystal city (a painted crystal material, hand-placed home clusters),
+    a mission of halls (hall zones and materials, modelled ducts) and a sky-island duel (6-8 modelled island bodies, composed clusters).</dd>
+    <dt>Targeted fixes</dt><dd>The other nine: model the storm looms and keep the camera off their hubs; authored stadium rim sectors; composed
+    groups and clumped trees; gorge outcrops; terrace blocks with breaks; a curved harbour; a modelled cathedral shell; cave rock as a closed
+    volume; a close ground layer.</dd>
+  </dl>
+</article>
+<article class="lesson doing">
+  <div class="head"><h3>Riders</h3><span class="tag doing">Doing</span></div>
+  <dl>
+    <dt>Seated pose</dt><dd>Both fists on the shaft, a pose per broom class, then glove detail.</dd>
+    <dt>Rider motion</dt><dd>A long cape that flaps, legs that kick, one class riding astride. Six-round budget.</dd>
+  </dl>
+</article>
+<article class="lesson doing">
+  <div class="head"><h3>The long look loops</h3><span class="tag doing">Doing</span></div>
+  <dl>
+    <dt>Where they stand</dt><dd>The harbour, the chalk coast, the river gorge and the cliff wards are each in their own look loop, several
+    stopped at the cap with Kyle's calls pending or parked. See <a href="limits.html">Known limits</a>.</dd>
+  </dl>
+</article>
+
+<h2 class="gold">The beta checklist</h2>
+<ul>
+  <li>The shop's reset list of models built in.</li>
+  <li>The two finale missions and the ground pass reporting "held" (nothing more planned before beta).</li>
+  <li>A "commit all" checkpoint of the large uncommitted working tree.</li>
+  <li>Scratch tests cleaned out.</li>
+  <li>Kyle checks the audio generators' terms for a sold game.</li>
+  <li>Export Windows, Linux and macOS builds locally, through the run gate; publish as a private pre-release.</li>
+</ul>
+
+<h2>Still to try</h2>
+<p>Ideas named in the known-limits list and the lessons audit that nobody has tried yet. If you build something similar, these are the
+cheapest experiments to start with.</p>
+
+<article class="lesson totry">
+  <div class="head"><h3>Process</h3><span class="tag totry">To try</span></div>
+  <dl>
+    <dt>Enclosure first</dt><dd>Build the level's enclosure as plain geometry, flight-test it, then do art. The build order says so; most maps
+    predate it.</dd>
+    <dt>Art budget per distance</dt><dd>Decide per camera distance how much detail a piece needs before ordering it.</dd>
+    <dt>Cause from round 1</dt><dd>The critic names the method-level cause in the first round, and every round compares against a paint-over of the
+    real camera's frame.</dd>
+    <dt>One worktree per piece</dt><dd>Separate branches for long-running pieces instead of one shared checkout.</dd>
+  </dl>
+</article>
+<article class="lesson totry">
+  <div class="head"><h3>Look</h3><span class="tag totry">To try</span></div>
+  <dl>
+    <dt>Clouds</dt><dd>Raymarched volumetric heaps within about 1.5 km of the camera (cost measured first), or rows of lit cloud tops with
+    shadowed bellies, proved on one patch.</dd>
+    <dt>Water</dt><dd>Depth-buffer contact foam (needs a transparent sea everywhere); foam lit by the scene with a dark wet line at the contact.</dd>
+    <dt>Rock</dt><dd>A flat-backed veneer piece with 3 m of relief or less for faces near the action; painting terrain steeper than about 55&deg; as
+    the kit's stone in the shader; the kit as the wall with collision that follows the face.</dd>
+    <dt>Ground</dt><dd>A close-range ground layer everywhere (scattered heather and grass meshes plus a detail texture); tuft cards on steep banks;
+    a modelled talus kit instead of scattered props.</dd>
+    <dt>Diagnosis</dt><dd>A debug view per terrain-shader term; hiding one mesh class at a time as a standard first step.</dd>
+  </dl>
+</article>
+<article class="lesson totry">
+  <div class="head"><h3>Gameplay</h3><span class="tag totry">To try</span></div>
+  <dl>
+    <dt>Hazards that bite both ways</dt><dd>Let each level's hazards hit enemies the player drags into them. No mission does this yet, and one shared
+    change would lift most of them.</dd>
+    <dt>Aces with a signature</dt><dd>Each named ace gets their own flying trick, speaker colour and way of falling.</dd>
+    <dt>Praise on the radio</dt><dd>Lines for good flying, not just mistakes.</dd>
+    <dt>A low-altitude skim</dt><dd>Spray, dust and a tighter wind sound when you fly close to the ground or water.</dd>
+    <dt>Ranks per mission</dt><dd>Grades that measure each mission's own goal, not one generic score.</dd>
+  </dl>
+</article>
+<article class="lesson totry">
+  <div class="head"><h3>After the beta</h3><span class="tag totry">To try</span></div>
+  <dl>
+    <dt>Performance pass</dt><dd>GPU texture compression for the 8K textures, level-of-detail back on landmarks, caching or threading the heavy map
+    builds (some take 3-17 s).</dd>
+    <dt>Co-op</dt><dd>Fly all sixteen missions in split-screen and online, settle player two's callsign, and check the radio lines with a human in the
+    wingman's seat.</dd>
+    <dt>Players</dt><dd>3-5 fresh testers; native-speaker translation checks.</dd>
+  </dl>
+</article>
+
+<hr>
+<p><strong>If you're starting a project like this:</strong> copy the <a href="sessions.html#claudemd">CLAUDE.md rules</a>, set up the
+<a href="critic.html">critic</a> with a cap and blind briefs from day one, build your levels <a href="levels.html#order">from the camera
+out</a>, and send your human <a href="reviews.html">pictures, not questions</a>. You'll still hit your own known limits. Write them down.</p>
+
+<div class="pager"><a href="limits.html">&larr; Known limits</a><a href="sessions.html">Running many sessions &rarr;</a></div>
+</main>
+<footer>Wizard War Hero field notes · December 2026</footer>
+</body>
+</html>

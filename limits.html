@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Known limits and open problems · Wizard War Hero field notes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="sheet">
+<header class="topbar">
+  <a class="home" href="index.html">Wizard War Hero · Field Notes</a>
+  <nav aria-label="Topics">
+    <a href="index.html">Start</a>
+    <span class="navgroup"><span class="navlabel">The game</span> <a href="story.html">Story</a> <a href="missions.html">Missions</a> <a href="limits.html" aria-current="page">Known limits</a> <a href="next.html">Next</a></span>
+    <span class="navgroup"><span class="navlabel">The method</span> <a href="sessions.html">Sessions</a> <a href="rules.html">Memory &amp; rules</a> <a href="critic.html">Critic</a> <a href="reviews.html">Review pages</a> <a href="tripo.html">Tripo</a> <a href="testing.html">Testing</a> <a href="art.html">Art</a> <a href="levels.html">Levels</a> <a href="audio.html">Audio</a> <a href="words.html">Words</a></span>
+  </nav>
+</header>
+
+<h1>Known Limits and Open Problems</h1>
+<p class="kicker">Faults that beat three honest tries, and what each one teaches</p>
+
+<p class="lede">The project's <a href="critic.html#three-tries">three-tries rule</a> says that a fault
+surviving three genuine fixes gets written down with what was tried and why each attempt failed.
+That list turned out to be the most educational document in the repo. The pattern is clear: most
+stubborn faults came from asking <strong>a surface to stand in for a volume</strong>, or from
+<strong>art built for one distance and seen at another</strong>.</p>
+
+<nav class="toc" aria-label="On this page"><ol>
+  <li><a href="#clouds">A cloud deck that reads as a desert</a></li>
+  <li><a href="#heightfield">Walls made of heightfield terrain</a></li>
+  <li><a href="#quay">Masonry painted onto generated models</a></li>
+  <li><a href="#foam">Edge foam on water</a></li>
+  <li><a href="#arc">A shoreline that's a perfect arc</a></li>
+  <li><a href="#streaks">Grass streaks on steep banks</a></li>
+  <li><a href="#banks">Earth banks painted from pixel masks</a></li>
+  <li><a href="#clay">Clay-looking generated rock</a></li>
+  <li><a href="#bisect">The fill mesh nobody could see</a></li>
+  <li><a href="#wrong-term">Three repaints of the wrong term</a></li>
+  <li><a href="#camera">The chase camera inside halls</a></li>
+  <li><a href="#riders">Riders at chase distance</a></li>
+  <li><a href="#bugs">Open bugs from the bar audit</a></li>
+</ol></nav>
+
+<article class="lesson tried" id="clouds">
+  <div class="head"><h3>A cloud deck that reads as a desert</h3><span class="tag tried">Tried &middot; accepted</span></div>
+  <dl>
+    <dt>Problem</dt><dd>The gold cloud deck under the final duel read as "a desert of dunes", and it fills most of every frame.</dd>
+    <dt>Tries</dt><dd>Colour only (white became golden sand). Billowy cushions with per-pixel normals (meringue, then dunes). Soft light
+    falloff with a silver lining (calmer, still dunes). Painted cloud cards heaped on the deck (flat cut-outs). About 8,800 soft puffs
+    (soft but see-through). Opaque lobed mounds ("cobblestones, marshmallows"). Cards near, mounds far (scores 5, 5, 4, 5).</dd>
+    <dt>Why</dt><dd>A displaced surface seen low from the side can't give volume; clouds read by soft silhouettes and light through thin
+    edges. Heaps tall enough to read hid the enemy fliers.</dd>
+    <dt>Status</dt><dd>Kyle accepted it: "Honestly this looks great and I'm fine with it as is." Untried: raymarched volumetric heaps near
+    the fight, or stacked rows of lit cloud tops with shadowed bellies.</dd>
+  </dl>
+</article>
+
+<article class="lesson doing" id="heightfield">
+  <div class="head"><h3>Walls made of heightfield terrain</h3><span class="tag doing">Doing</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Cliffs on four maps are the world's heightfield: one height per spot, so no overhangs, ledges or block faces. Rock
+    pieces laid over them as cladding show the slab wherever they stop.</dd>
+    <dt>Tries</dt><dd>Stone courses over every steep face ("patterned wallpaper, not a mountain", stalled at 65). A generated rim-face kit
+    ("brick wallpaper", 4/10). A deeper shelf test (worse, reverted). Gap-filling sections (each closed bare ground; the flat ends showed).</dd>
+    <dt>Why</dt><dd>Lots of small dressing over a heightfield that is still the real wall.</dd>
+    <dt>Where it stands</dt><dd>Big shelf pieces (blocks 6-15 m, 3-4 strata bands) are being seated, or the kit becomes the wall with the
+    terrain cut back. The general lesson: <a href="levels.html#order">block out the route first and build art for that space</a>.</dd>
+  </dl>
+</article>
+<figure><img src="img/rock_stickers.jpg" alt="Rock texture patches reading as stickers on a cliff face" loading="lazy"><figcaption>Rock patches on a heightfield cliff read as stickers.</figcaption></figure>
+
+<article class="lesson doing" id="quay">
+  <div class="head"><h3>Masonry painted onto generated models</h3><span class="tag doing">Doing</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Harbour quay walls read as "a textured slab".</dd>
+    <dt>Tries</dt><dd>Pilasters and a weed band (52, then 46). The shop's plinth, bays and coping (44, falling). A Blender kit of 12 modelled
+    pieces (50, 44, 56, 56). Smaller staggered blocks: about 30 thin courses gave 0.1-0.65 m of relief, under a pixel at play distance.
+    A basin-edge set (scores of 5-6 out of 10).</dd>
+    <dt>Why</dt><dd>"Image-to-3D, so the masonry is painted, not modelled." Every round changed stone size and paint, never the volume, and
+    each fix moved the fault to the next junction.</dd>
+    <dt>Where it stands</dt><dd>A big-block rebuild as a new piece. The critic's latest diagnosis is the layout itself: the wall is 11 m or
+    more above the water and reads as a fortress.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="foam">
+  <div class="head"><h3>Edge foam on water</h3><span class="tag tried">Tried &middot; accepted</span></div>
+  <dl>
+    <dt>Tries</dt><dd>Shore surf baked from a distance field (6 rounds, 55 to 79, then 52 blind). A dusk mode for the water (7 rounds, best 72).
+    Contact foam cut along each mesh's waterline (6 rounds, best 70).</dd>
+    <dt>Why</dt><dd>A bake knows where mass is, not where the surface crosses the water, so small sea stacks seen from 300 m stand on a pale
+    oval. A fixed-width strip reads as a shelf from high up and a hairline up close. The real fix, foam from the depth buffer, would push the
+    sea into the transparent pass on every map (no screen-space reflections, sorting fights with haze and smoke).</dd>
+    <dt>Status</dt><dd>Accepted. Kyle trimmed foam off posts and debris.</dd>
+  </dl>
+</article>
+
+<article class="lesson doing" id="arc">
+  <div class="head"><h3>A shoreline that's a perfect arc</h3><span class="tag doing">Doing</span></div>
+  <dl>
+    <dt>Tries</dt><dd>A wandering row of rocks on the sand (sat under the sea). A shingle band (didn't read from the seat). Dark wet sand
+    (invisible past the surf line). Bays and points (an even sawtooth). A crescent ("a compass-perfect arc").</dd>
+    <dt>Why</dt><dd>The waterline comes from a smoothstep in the height function, and the shore bake traces that line. Anything laid on top sits
+    under water or foam.</dd>
+    <dt>Lesson</dt><dd class="rule-line">Fix shape faults where the shape is made, not in the layers drawn on top.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="streaks">
+  <div class="head"><h3>Grass streaks on steep banks</h3><span class="tag tried">Tried &middot; known limit</span></div>
+  <dl>
+    <dt>Tries</dt><dd>Anisotropic sampling (crisper, streaks stay). Handing fine paint to a coarser scale by pixel footprint (no change). The
+    same by footprint squash (traded crisp tufts for coarse brushwork). Three ways of turning the texture down the fall line (contour lines or
+    moiré).</dd>
+    <dt>Why</dt><dd>"It's foreshortening of flat paint, not sampling; a flat stamp seen edge-on is a streak."</dd>
+    <dt>What would close it</dt><dd>Grass that stands up (tuft cards), or a bank material that switches past about 35-40&deg;. A related fix
+    did land: steep slopes now blend top and side projections by the mesh normal raised to the 8th power, handing over at 45&deg; with no
+    frame cost.</dd>
+  </dl>
+</article>
+<div class="pair">
+  <figure><img src="img/flank_before.jpg" alt="A cliff with a stretched, smeared texture band boxed in red" loading="lazy"><figcaption><b>Before</b> Steep-slope smear (boxed).</figcaption></figure>
+  <figure><img src="img/flank_after.jpg" alt="The same cliff with the smear fixed" loading="lazy"><figcaption><b>After</b> The projection fix.</figcaption></figure>
+</div>
+
+<article class="lesson tried" id="banks">
+  <div class="head"><h3>Earth banks painted from pixel masks</h3><span class="tag tried">Tried &middot; closed for beta</span></div>
+  <dl>
+    <dt>Scores</dt><dd>45, 54, 58, 64, 55, 63 over six rounds. The earth bands read as planks, then camouflage, then flat tan cut-outs.</dd>
+    <dt>Why</dt><dd>"A bank reads by its lip, an overhang with a shadow, and paint can't make one."</dd>
+    <dt>Status</dt><dd>Closed for the beta at round 6; a modelled turf-lip strip is ordered.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="clay">
+  <div class="head"><h3>Clay-looking generated rock</h3><span class="tag tried">Tried &middot; parked</span></div>
+  <dl>
+    <dt>Problem</dt><dd>At 20-40 m, generated chalk pieces read as "bald clay" or "inflated clay pillows".</dd>
+    <dt>Tries</dt><dd>Eleven rounds (with Kyle's extensions), scores 45-74: a bake per set piece (seams at every join); one shared chalk material
+    (lost the darks); darks baked back in (still one pale value); sculpted Blender wall runs; a painted chalk sheet (read as sandstone masonry);
+    a chalk kit with turf caps (faces read as clay, caps "as plates with frosting drips").</dd>
+    <dt>Why</dt><dd>The models are smooth sculpts sized for 300 m. Image-to-3D gives the forms but no grain.</dd>
+    <dt>Status</dt><dd>Parked by Kyle. Recommended path: one form-following chalk material, proved first on the worst frame.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="bisect">
+  <div class="head"><h3>The fill mesh nobody could see</h3><span class="tag tried">Tried &middot; fixed</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Dark purple striped wedges at the foot of canyon walls, logged as a known limit after three cover-ups (more scree, a rock
+    skin, resized pieces).</dd>
+    <dt>What found it</dt><dd>Hiding one mesh class at a time. It was a fill mesh behind the walls that a "never out of the ground" clamp had
+    pinned to the cut's floor, leaving an open trench lit by the sky. A related bug: a reversed <code>smoothstep</code> made a NaN that bloomed
+    into a white orb that moved every run.</dd>
+    <dt>The rule</dt><dd class="rule-line">Cover-ups fail when the cause is unknown. Bisect by hiding each mesh class before trying a fourth patch.</dd>
+  </dl>
+</article>
+
+<article class="lesson doing" id="wrong-term">
+  <div class="head"><h3>Three repaints of the wrong term</h3><span class="tag doing">Doing</span></div>
+  <dl>
+    <dt>Problem</dt><dd>A pale patch on a hill above the harbour. Darker meadow colours changed the rest of the hill; a scree tint and darker rock
+    changed nothing; a fourth try drew a black sawtooth.</dd>
+    <dt>Why</dt><dd>None of the three edited the shader term that paints the patch.</dd>
+    <dt>Next</dt><dd>A debug mode that renders each terrain term alone. When three repaints of one spot do nothing, you aren't editing the right input.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="camera">
+  <div class="head"><h3>The chase camera inside halls</h3><span class="tag tried">Tried &middot; known limit</span></div>
+  <dl>
+    <dt>Faults</dt><dd>Rolled past about 90&deg; in a hall, the rider can be cropped at the frame's foot (7 of 54 frames). On the push-over into a
+    steep dive the aiming reticle sits on her hat for a quarter to half a second.</dd>
+    <dt>Why</dt><dd>Halls use a second camera path that the shared camera work never touched, and the outdoor dive lift is switched off indoors.
+    The shared camera piece stalled at 55, 80, 72, 72.</dd>
+    <dt>Lesson</dt><dd class="rule-line">Two camera code paths mean two sets of faults. Route every space through one.</dd>
+  </dl>
+</article>
+
+<article class="lesson doing" id="riders">
+  <div class="head"><h3>Riders at chase distance</h3><span class="tag doing">Doing</span></div>
+  <dl>
+    <dt>Fists on the shaft</dt><dd>Elbows out, more lean, grip further back: none showed the fists. The arms were at full reach (0.36 m reach
+    against a 0.30 m arm) and the chibi body and cape hide them. Kyle picked a seated pose per broom class, now being built.</dd>
+    <dt>Classes behind the cape</dt><dd>Four classes read the same from behind. Per-class legs and seats didn't help; lifting the cape at speed
+    showed it edge-on as a black slab, because it is one rigid sheet on one pivot.</dd>
+    <dt>Glove colour</dt><dd>Stalled at 4, 4, 4. A warm rim-light overlay copied onto the first-person view was washing every glove tan whatever
+    the paint. The real cause: "nobody designed the closest camera."</dd>
+  </dl>
+</article>
+<figure><img src="img/class_models.jpg" alt="Dwarf and wraith class models before and after a rebuild" loading="lazy"><figcaption>Class models before and after. Readability from behind is still the open part.</figcaption></figure>
+
+<article class="lesson doing" id="bugs">
+  <div class="head"><h3>Open bugs from the bar audit</h3><span class="tag doing">Doing</span></div>
+  <dl>
+    <dt>The list</dt><dd>Cameras pressing into crystals, loom hubs and gate masts; rain streaks spawning at the lens as white bars; a second moon;
+    black voids in caves; a cave texture projected on the wrong axis; a river drawn as a raised tube; vortex quads cutting through islands.
+    About 25 in all, each found by eye in full frames from a real flight. None of them showed up in a headless test.</dd>
+  </dl>
+</article>
+<div class="pair">
+  <figure><img src="img/audit_hall.jpg" alt="A tiled brick hall interior" loading="lazy"><figcaption><b>28/100</b> One tiled brick room.</figcaption></figure>
+  <figure><img src="img/m11_bald.jpg" alt="A review frame with two bald turf domes boxed in red" loading="lazy"><figcaption><b>Annotated</b> "Bald turf domes", boxed by the critic.</figcaption></figure>
+</div>
+
+<div class="pager"><a href="missions.html">&larr; Mission by mission</a><a href="next.html">What's next &rarr;</a></div>
+</main>
+<footer>Wizard War Hero field notes · December 2026</footer>
+</body>
+</html>

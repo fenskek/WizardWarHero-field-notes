@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wizard War Hero: what we learned making a game with Claude Code</title>
+<meta name="description" content="A field guide for indie developers making a game with many Claude Code sessions, Godot, Tripo and an AI critic loop: what we tried, what worked, what failed and the rules it left us.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="sheet">
+<header class="topbar">
+  <a class="home" href="index.html">Wizard War Hero · Field Notes</a>
+  <nav aria-label="Topics">
+    <a href="index.html" aria-current="page">Start</a>
+    <span class="navgroup"><span class="navlabel">The game</span> <a href="story.html">Story</a> <a href="missions.html">Missions</a> <a href="limits.html">Known limits</a> <a href="next.html">Next</a></span>
+    <span class="navgroup"><span class="navlabel">The method</span> <a href="sessions.html">Sessions</a> <a href="rules.html">Memory &amp; rules</a> <a href="critic.html">Critic</a> <a href="reviews.html">Review pages</a> <a href="tripo.html">Tripo</a> <a href="testing.html">Testing</a> <a href="art.html">Art</a> <a href="levels.html">Levels</a> <a href="audio.html">Audio</a> <a href="words.html">Words</a></span>
+  </nav>
+</header>
+
+<h1>Making a Game with a Room Full of Claudes</h1>
+<p class="kicker">Field notes from Wizard War Hero: a broom-flying storybook game built in Godot by one developer, a dozen Claude Code sessions, a 3D model shop and a very harsh critic</p>
+
+<figure>
+  <img src="img/town_after.jpg" alt="A rider on a broom flying low down a painted cobbled street between timber houses" width="1600" height="900">
+  <figcaption>Port Vael after its rebuild: flying inside the town, not over it.</figcaption>
+</figure>
+
+<p class="lede">Kyle started Wizard War Hero on 9 October 2026. Within a day there was a playable
+mission. Within two days, all sixteen existed in rough form. Getting from there to something that
+looks and plays like a finished game took months, and almost every hour of it was spent
+learning how to steer a lot of AI help without drowning in it.</p>
+
+<p>The site has two strands. <a href="#game">The game</a> is the development progress: how Wizard War Hero got from
+greybox to painted, mission by mission, and what's left before the beta. <a href="#method">The method</a> is how Kyle builds it
+with Claude, written as a tutorial for anyone doing the same: making a game with <strong>Claude Code</strong>
+sessions in parallel, an engine like <strong>Godot</strong>, AI-generated 3D models from
+<strong>Tripo</strong>, and an <strong>AI critic</strong> that grades screenshots. It isn't a
+victory lap. Most pages are about things that went wrong, why they went wrong, and the rule
+each one left behind. Copy the rules. Skip the mistakes. Both strands mark each lesson:</p>
+
+<div class="legend" aria-label="Status key">
+  <span><span class="tag tried">Tried</span> settled: we did it and know the answer</span>
+  <span><span class="tag doing">Doing</span> underway now</span>
+  <span><span class="tag totry">To try</span> not tried yet</span>
+</div>
+
+<h2 id="game">The game: how it got here</h2>
+<p class="strand-intro">The development progress: from greybox to painted, mission by mission, with what's still open before the beta.</p>
+<div class="cards">
+  <a class="card" href="story.html"><img src="img/title_before.jpg" alt="" loading="lazy"><div class="txt"><span class="num">The game</span><h3>The story so far</h3><p>From a grey day-one build to painted missions, in dates and pictures.</p></div></a>
+  <a class="card" href="missions.html"><img src="img/now_m07.jpg" alt="" loading="lazy"><div class="txt"><span class="num">The game</span><h3>Mission by mission</h3><p>All seventeen missions: October frames, December frames, scores and what's left.</p></div></a>
+  <a class="card" href="limits.html"><img src="img/walls_faceted.jpg" alt="" loading="lazy"><div class="txt"><span class="num">The game</span><h3>Known limits and open problems</h3><p>The faults that beat three honest tries, and why.</p></div></a>
+  <a class="card" href="next.html"><img src="img/glass_after.jpg" alt="" loading="lazy"><div class="txt"><span class="num">The game</span><h3>What's next before the beta</h3><p>The reopen list, the beta checklist and everything still to try.</p></div></a>
+</div>
+
+<h2 id="method">The method: building it with Claude</h2>
+<p class="strand-intro">How Kyle works with Claude Code, as a tutorial: the parallel sessions, the rules and memory, the critic loop, review pages, the model shop and the tests.</p>
+<div class="cards">
+  <a class="card" href="sessions.html"><img src="img/m14_after.jpg" alt="" loading="lazy"><div class="txt"><span class="num">The method</span><h3>Running many sessions at once</h3><p>The coordinator, the shop, waves, hand-over notes and the run gate.</p></div></a>
+  <a class="card" href="rules.html"><img src="img/now_m01.jpg" alt="" loading="lazy"><div class="txt"><span class="num">The method</span><h3>Memory, rules and models</h3><p>CLAUDE.md, feedback notes, the story behind each rule, and where the tokens go.</p></div></a>
+  <a class="card" href="critic.html"><img src="img/rim_r18.jpg" alt="" loading="lazy"><div class="txt"><span class="num">The method</span><h3>The critic loop</h3><p>An AI reviewer that says NOT YET, and how to keep it honest and affordable.</p></div></a>
+  <a class="card" href="reviews.html"><img src="img/milky_where.jpg" alt="" loading="lazy"><div class="txt"><span class="num">The method</span><h3>Review pages for decisions</h3><p>One card per problem, a recommended pick, and a working example.</p></div></a>
+  <a class="card" href="tripo.html"><img src="img/hut_concepts.jpg" alt="" loading="lazy"><div class="txt"><span class="num">The method</span><h3>Tripo: image first</h3><p>A model shop session, concepts before credits, fitting models to the game.</p></div></a>
+  <a class="card" href="testing.html"><img src="img/day1_combat.jpg" alt="" loading="lazy"><div class="txt"><span class="num">The method</span><h3>Test pilots and seeds</h3><p>A scripted pilot is an instrument. Check the instrument first.</p></div></a>
+  <a class="card" href="art.html"><img src="img/rock_after.jpg" alt="" loading="lazy"><div class="txt"><span class="num">The method</span><h3>Directing the art</h3><p>The target frames, the sea of milk, play distance and the player's seat.</p></div></a>
+  <a class="card" href="levels.html"><img src="img/m04_paintover.jpg" alt="" loading="lazy"><div class="txt"><span class="num">The method</span><h3>Levels you fly inside</h3><p>Broom-scale gaps, a ceiling with teeth, building from the camera out.</p></div></a>
+  <a class="card" href="audio.html"><img src="img/loading_after.jpg" alt="" loading="lazy"><div class="txt"><span class="num">The method</span><h3>Audio</h3><p>Record real things, build the magic, and remember the AI can't hear.</p></div></a>
+  <a class="card" href="words.html"><img src="img/title_after.jpg" alt="" loading="lazy"><div class="txt"><span class="num">The method</span><h3>Dialog voice and hand edits</h3><p>Redraft every line, let the human edit, write it back by script.</p></div></a>
+</div>
+
+<h2 class="gold">Twelve rules worth stealing</h2>
+<p>If you read nothing else, these are the rules that cost the most to learn. Each one links to
+the story behind it.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th>#</th><th>Rule</th><th>Learned when</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>Every engine run goes through a gate</strong> that waits while CPU, memory or GPU memory are busy.</td><td><a href="sessions.html#gate">~18 runs at once locked up the PC</a></td></tr>
+<tr><td>2</td><td><strong>Every test or scratch scene arms a hard quit timer first.</strong></td><td><a href="sessions.html#quit-timer">a hung window held the graphics card 4 hours</a></td></tr>
+<tr><td>3</td><td><strong>Compile every shared script after every edit</strong>, and refuse all runs while one fails.</td><td><a href="sessions.html#guard">one typo stopped every session</a></td></tr>
+<tr><td>4</td><td><strong>Keep a hand-over note per piece of work</strong>, overwritten at every step.</td><td><a href="sessions.html#handover">usage limits end sessions without warning</a></td></tr>
+<tr><td>5</td><td><strong>Cap critic rounds</strong> (we use 6), and stop early if the score stalls.</td><td><a href="critic.html#cap">12 and 14 rounds on zoom-only faults</a></td></tr>
+<tr><td>6</td><td><strong>Brief the critic blind</strong>: frames, concept and round number, never what you changed.</td><td><a href="critic.html#blind">scores drifted with the builder's framing</a></td></tr>
+<tr><td>7</td><td><strong>Frozen review cameras</strong>: the same 5-6 poses every round.</td><td><a href="critic.html#frozen">score changes were really camera changes</a></td></tr>
+<tr><td>8</td><td><strong>Three tries per fault</strong>, then it's a written-down known limit.</td><td><a href="critic.html#three-tries">single faults ate whole round budgets</a></td></tr>
+<tr><td>9</td><td><strong>Judge art from the closest real game camera</strong>, never closer.</td><td><a href="art.html#distance">faults chased at zoom no player reaches</a></td></tr>
+<tr><td>10</td><td><strong>Every visible surface is painted.</strong> No flat fill, no copy-pasted rocks.</td><td><a href="art.html#milk">"a sea of milk"</a></td></tr>
+<tr><td>11</td><td><strong>AI 3D models: image first, then 3D.</strong> Never straight from text.</td><td><a href="tripo.html#image-first">20 models rebuilt as slop</a></td></tr>
+<tr><td>12</td><td><strong>Decisions go to the human as picture pages</strong>: crop, cause, recommended pick, copy-my-picks.</td><td><a href="reviews.html">questions buried in chat</a></td></tr>
+</tbody>
+</table></div>
+
+<h2>The setup, in one paragraph</h2>
+<p>One person (Kyle) directs. A <strong>coordinator</strong> Claude Code session plans the work
+and starts other sessions: one per mission (seventeen, m00 to m16, counting the tutorial), plus sessions for
+shared pieces like ground textures, water foam, the HUD and the camera. One <strong>shop</strong>
+session drives Tripo for 3D models and takes orders from the others. Every session shares one
+git checkout on one Windows PC with an 8 GB graphics card. Visible work goes past a
+<strong>game-critic</strong> agent, a Claude subagent with a harsh brief, before it counts as
+done. When Kyle has to decide something, he gets a <strong>picture-review page</strong>. Kyle's
+wife makes the music and sound as her own learning project.</p>
+
+<blockquote>The one-line test from the game's style guide, which turned out to apply to the
+process too: could this be a real object in the world, and does it show you something about
+that world? If it's a plain shape, a bare number or a grey box, it isn't done yet.</blockquote>
+
+<div class="pager"><span></span><a href="story.html">The story so far &rarr;</a></div>
+</main>
+<footer>Wizard War Hero field notes · written December 2026 while the game is still being made · fonts: Cinzel Decorative and MedievalSharp (SIL Open Font License, see <a href="fonts/OFL-CinzelDecorative.txt">OFL</a>)</footer>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio · Wizard War Hero field notes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="sheet">
+<header class="topbar">
+  <a class="home" href="index.html">Wizard War Hero · Field Notes</a>
+  <nav aria-label="Topics">
+    <a href="index.html">Start</a>
+    <span class="navgroup"><span class="navlabel">The game</span> <a href="story.html">Story</a> <a href="missions.html">Missions</a> <a href="limits.html">Known limits</a> <a href="next.html">Next</a></span>
+    <span class="navgroup"><span class="navlabel">The method</span> <a href="sessions.html">Sessions</a> <a href="rules.html">Memory &amp; rules</a> <a href="critic.html">Critic</a> <a href="reviews.html">Review pages</a> <a href="tripo.html">Tripo</a> <a href="testing.html">Testing</a> <a href="art.html">Art</a> <a href="levels.html">Levels</a> <a href="audio.html" aria-current="page">Audio</a> <a href="words.html">Words</a></span>
+  </nav>
+</header>
+
+<h1>Audio</h1>
+<p class="kicker">Record real things, build the magic, and remember the AI can't hear</p>
+
+<p class="lede">Claude can't listen. Everything it knows about a sound comes from numbers and
+pictures of the waveform. That shapes the whole audio workflow: the tools can prove a file is
+deliverable, but only a human ear can say it sounds right. Kyle's wife took on the music and sound
+as her own learning project, which also meant the AI's job was to hand her good material, not to
+take her work over.</p>
+
+<article class="lesson tried" id="source">
+  <div class="head"><h3>Source before process</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>An AI-generated coin sound was a thump plus noise along its whole length, with one clink at 1.7 s that a scan
+    stopped at 1.2 s missed. Trimming it and adding 25 dB gave a "wet" tick. A library recording Kyle found was right at once.
+    Later an AI-trimmed cork kept a bright 4 kHz ring and cut away the hollow pop that makes a cork a cork.</dd>
+    <dt>Why</dt><dd>Real objects (coins, corks, paper, brass, wood, water, gulls) have real resonance, a sharp transient and natural
+    decay. Generated audio blurs specific physical events, and editing can only take away what's there.</dd>
+    <dt>The rule</dt><dd class="rule-line">Measure the source first. If what the sound needs isn't in it, change the source; don't
+    process harder. Know the object's physics before shaping it.</dd>
+  </dl>
+</article>
+
+<h2>The build-or-source table</h2>
+<p>That one coin turned into a rule for every part of the game (<code>docs/pipeline/INDEX.md</code>). Three questions decide each
+part: does it exist in the real world and is it generic (source it); does our look or code shape it (build it); is it the game's
+identity (build it even if stock exists)?</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Part</th><th>Source</th><th>Build</th></tr></thead>
+<tbody>
+<tr><td>Sound effects</td><td>Real objects (coin, cork, paper, gulls, wind)</td><td>Magic, wards, sounds the code drives</td></tr>
+<tr><td>Music</td><td>Nothing</td><td>All of it; AI drafts only as sketches</td></tr>
+<tr><td>3D models</td><td>Stock only as blockout stand-ins</td><td>Tripo image-first, Blender kits, procedural builders</td></tr>
+<tr><td>Textures</td><td>Raw CC0 grain masks only</td><td>Every colour texture, painted</td></tr>
+<tr><td>Sky and light</td><td>No HDRIs or skyboxes</td><td>The sky shader and each map's light</td></tr>
+<tr><td>Animation</td><td>Nothing</td><td>Procedural</td></tr>
+<tr><td>UI</td><td>Fonts (OFL)</td><td>Every panel and trinket</td></tr>
+<tr><td>Translations</td><td>Native speakers (machine for now, flagged in game)</td><td>&ndash;</td></tr>
+</tbody></table></div>
+<p>Every sourced item gets a licence check and a line in <code>CREDITS.md</code>, and downloads need the developer's go-ahead.</p>
+
+<h2>Tools that let a deaf assistant work on sound</h2>
+<ul>
+  <li><strong>A spectrogram viewer</strong> (<code>audio_look.py</code>): draws the whole file as a spectrogram and waveform with
+  energy per band, so the clink at 1.7 s can't be missed.</li>
+  <li><strong>Local "ears"</strong> (<code>audio_ears.py</code>): two sound-classifier models that name what they hear and score it
+  against a description. They miss both ways: one heard a good page-turn as a zipper, another scored a wrong cork as a cork. A
+  first look only.</li>
+  <li><strong>A delivery check</strong> (<code>audio_check.py</code>): format, levels, loop seams. A PASS means deliverable, not
+  "sounds right".</li>
+  <li><strong>One command from library file to game</strong> (<code>audio_prep.py</code>): trim to the event, fade, mono 48 kHz,
+  level, seam loops, install, credit, check.</li>
+</ul>
+
+<article class="lesson tried" id="whole-file">
+  <div class="head"><h3>Check the whole file, not a score</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Two music tests sent to Kyle were "so terrible": one near-silent for 100 of its 150 seconds, another in mono
+    or jumping key. Both missed because only a repetition score was checked, and the classifier only labels a file's first ten
+    seconds.</dd>
+    <dt>The rule</dt><dd class="rule-line">Before any audio goes to a person, check level, key and stereo every ten seconds over
+    the whole file. Never call a score progress without that.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="music">
+  <div class="head"><h3>Music: audition styles short, and give every style a reason</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>What we tried</dt><dd>Several generators: local open models through ComfyUI (the fast mode sounded like a MIDI player whatever
+    the tags; the slow, larger model much better), cloud credits, then Suno, which sounded best by far. Full songs in one style before
+    the style was agreed wasted a day: Kyle judged a big-band swing take "wrong style".</dd>
+    <dt>The plan that stuck</dt><dd>One sound with recurring tunes and a colour per act. Only eight songs get their own style, each
+    because the world makes that music (dockworkers' shanty, a choir's hymn) or the story turns. Flight themes come in matched calm and
+    battle pairs (same tempo, key and length) so the game can cross-fade.</dd>
+    <dt>The rule</dt><dd class="rule-line">Audition styles with 30-second samples before full songs, and judge at full length before
+    calling it done: Kyle liked the instrumentals on 30-second clips, then found them too synthetic and repetitive at full length.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="redo">
+  <div class="head"><h3>Match the set, then remake the rest</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Once a newer, better effects set existed, the older sounds clashed with it.</dd>
+    <dt>What we tried</dt><dd>Remake the ten most-heard sounds first (hit, hurt, boom, fly-by, stall, death, launch, thud, lash, wind
+    loop), with a second take of each picked at random in play, paired within 3 dB. On Kyle's "put them in", the other 24 followed.</dd>
+    <dt>A small lesson</dt><dd>The spell "lash" fires 15 times a second, so any tone in it turns into a chime. It became an 80 ms pop over
+    a buzz. Think about how often a sound repeats before you design it.</dd>
+  </dl>
+</article>
+
+<article class="lesson doing" id="licence">
+  <div class="head"><h3>Licences for AI audio in a sold game</h3><span class="tag doing">Doing</span></div>
+  <dl>
+    <dt>Where it stands</dt><dd>Before the beta, Kyle is checking each generator's terms for use in a sold game and what credit they ask
+    for. Do this early: swapping a game's whole sound set late is expensive.</dd>
+  </dl>
+</article>
+
+<div class="pager"><a href="levels.html">&larr; Levels you fly inside</a><a href="words.html">Dialog voice &rarr;</a></div>
+</main>
+<footer>Wizard War Hero field notes · December 2026</footer>
+</body>
+</html>

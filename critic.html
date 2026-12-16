@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The critic loop · Wizard War Hero field notes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="sheet">
+<header class="topbar">
+  <a class="home" href="index.html">Wizard War Hero · Field Notes</a>
+  <nav aria-label="Topics">
+    <a href="index.html">Start</a>
+    <span class="navgroup"><span class="navlabel">The game</span> <a href="story.html">Story</a> <a href="missions.html">Missions</a> <a href="limits.html">Known limits</a> <a href="next.html">Next</a></span>
+    <span class="navgroup"><span class="navlabel">The method</span> <a href="sessions.html">Sessions</a> <a href="rules.html">Memory &amp; rules</a> <a href="critic.html" aria-current="page">Critic</a> <a href="reviews.html">Review pages</a> <a href="tripo.html">Tripo</a> <a href="testing.html">Testing</a> <a href="art.html">Art</a> <a href="levels.html">Levels</a> <a href="audio.html">Audio</a> <a href="words.html">Words</a></span>
+  </nav>
+</header>
+
+<h1>The Critic Loop</h1>
+<p class="kicker">An AI reviewer that says NOT YET, and the rules that keep it honest and affordable</p>
+
+<p class="lede">The builder session is the worst judge of its own work: it knows what it meant.
+So every gameplay, control, HUD, screen or model change goes past a separate <strong>game-critic</strong>
+subagent with screenshots before it counts as done. The critic was the best quality tool in the
+project and also its biggest token sink. Most of this page is about the second part.</p>
+
+<h2>How the critic is set up</h2>
+<p>It's a Claude Code subagent defined in <code>.claude/agents/game-critic.md</code>, with read-only
+tools. Its brief, condensed:</p>
+<pre><code>You are a veteran game critic and design lead. You did not build this.
+Praise is not useful.
+Judge against named shipped games (flight and HUD: Ace Combat 7; inputs: Helldivers 2;
+storybook look: Banjo-Kazooie, A Short Hike, Yooka-Laylee; menus: Hades), using real
+reference screenshots, compared side by side blind: describe both, pick the better, then reveal.
+Also judge against the project's style guide checklist.
+
+Answer with:
+1. Verdict: SHIP or NOT YET. ("Would this pass next to the named game, blind?")
+2. The single biggest gap.
+3. The cause: method, camera distance, material or layout order.
+   Say so when fixing the gap would only move the fault somewhere else.
+4. The smallest fix, or a change of method.
+5. At most five other issues.
+Don't hedge. Don't list strengths.</code></pre>
+
+<article class="lesson tried" id="cap">
+  <div class="head"><h3>Cap the rounds</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Without a limit, the loop ran on: the dwarf model's paint took 12 rounds and the hero's body
+    parts 14, mostly chasing faults only visible at extreme zoom. Kyle: it had "burned a ton of tokens on the same thing".</dd>
+    <dt>What we tried</dt><dd>A cap of 4 rounds per piece of work, raised to 6 a week later when the per-mission passes
+    started stopping at 4 still NOT YET.</dd>
+    <dt>What happened</dt><dd>Six is about right. At the last round the critic must say <em>why</em> it hasn't passed and
+    what would get it there: a different method, a model rebuild, or accepting it at play distance.</dd>
+    <dt>The rule</dt><dd class="rule-line">At most 6 rounds per piece. At the cap, stop and give the human a cause and
+    options, not another round.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="stall">
+  <div class="head"><h3>The cap leaked anyway</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>One cliff-head piece reached round 19. Each stalled round's decision page recommended "fix X, then
+    one more round", so every pick quietly reopened a piece that had sat near the same score since round 8. Its head
+    model was rebuilt five times. Kyle: "round 19 is insane. What is the malfunction?"</dd>
+    <dt>What we tried</dt><dd>Two new rules: extra rounds only while the score is climbing, and a page for a piece past
+    the cap never recommends another round.</dd>
+    <dt>The rule</dt><dd class="rule-line">Two rounds at the same score means stop. Name the cause, and offer a different
+    method, acceptance at play distance, or closing the piece.</dd>
+  </dl>
+</article>
+<div class="pair">
+  <figure><img src="img/rim_r17.jpg" alt="A canyon head with a waterfall, round 17" loading="lazy"><figcaption><b>Round 17</b></figcaption></figure>
+  <figure><img src="img/rim_r18.jpg" alt="The same canyon head, nearly identical, round 18" loading="lazy"><figcaption><b>Round 18</b> Spot the difference. Neither could the score.</figcaption></figure>
+</div>
+<figure style="max-width:560px;margin-inline:auto"><img src="img/rim_concept.jpg" alt="Concept of the canyon head: a slot, a shelf and a pool" loading="lazy"><figcaption>The concept it was chasing. The gap was in the method (a heightfield can't make a slot with overhangs), not the paint.</figcaption></figure>
+
+<article class="lesson tried" id="cause">
+  <div class="head"><h3>The critic chased symptoms</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>On five different pieces, each round "closed the gap named" and the next gap surfaced. The critic
+    names one biggest gap per round, so the real cause behind all of them only got named in round 6, when the budget
+    was gone.</dd>
+    <dt>What we tried</dt><dd>The critic must name the <em>cause</em> (the build method) every round, from round 1, and
+    compare against a paint-over of the same camera's frame.</dd>
+    <dt>What happened</dt><dd>It helped: the storm ceiling on one mission went through four methods at six rounds each
+    (best 75-86%), then a fifth method, a soft painted puff deck, shipped in four rounds.</dd>
+    <dt>The rule</dt><dd class="rule-line">When the method is the fault, the answer is "change the method", not "fix the
+    next gap".</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="blind">
+  <div class="head"><h3>Brief it blind</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Scores drifted with the builder's story. A brief that said "we fixed the rock seams" got a critic
+    looking for rock seams, and finding them fixed.</dd>
+    <dt>What we tried</dt><dd>Adopted from another project's write-up: for a look review the brief holds only the piece's
+    name, the frame paths, the concept image and the round number. Never what changed, why, or what you expect. The
+    critic doesn't read code, hand-overs or the changelog for a look review. (Feel and controls reviews may name the
+    scripts to read.)</dd>
+    <dt>The rule</dt><dd class="rule-line">The critic sees what a player sees, plus the target. Nothing about your
+    intentions.</dd>
+  </dl>
+</article>
+<p>One exception that is <em>not</em> a leak: list the piece's accepted known limits in the brief. On one mission
+the brief left out two things Kyle had already accepted, so the critic scored them afresh and the score carried
+points lost on decisions already made. Before each brief, search the issue log for every accepted item and known
+limit on the piece.</p>
+
+<article class="lesson tried" id="frozen">
+  <div class="head"><h3>Frozen review shots</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>A score change was often a camera change: the builder picked a kinder angle.</dd>
+    <dt>What we tried</dt><dd>Each map gets 5-6 fixed camera poses (<code>docs/review-shots/mNN.json</code>), set once
+    to match its concept views (establishing view, signature moment, tight space, one chase view from the player's
+    seat) and then never moved. <code>tools/review_shots.sh</code> loads the mission, lets it settle, hides the HUD and
+    pilot, and writes the frames plus a contact sheet at a fixed seed.</dd>
+    <dt>What happened</dt><dd>Comparable rounds. One setback: a seeding pass overwrote a map's hand-set poses, so pose files
+    are now written only with an explicit flag that refuses to overwrite.</dd>
+    <dt>The rule</dt><dd class="rule-line">Every look round sends the frozen shots plus the player's-seat frames. Move a
+    pose only when the layout itself changes, and say so in the file.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="three-tries">
+  <div class="head"><h3>Three tries per fault</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>A single stubborn fault could eat a whole round budget.</dd>
+    <dt>What we tried</dt><dd>A fault that survives three <em>genuine</em> fix attempts becomes a known limit: write what was
+    tried and why each failed in <code>docs/issues.md</code>, list it as known in the next critic brief, move on.</dd>
+    <dt>What happened</dt><dd>It produced the most useful document in the project: <a href="limits.html">the known-limits
+    list</a>. Writing down why three tries failed usually names the real cause.</dd>
+    <dt>The rule</dt><dd class="rule-line">Three tries, then write it down and move on. The 6-round cap still holds.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="audit">
+  <div class="head"><h3>Scores are relative to the bar</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>In mid-November, missions "shipped" at 83-97% "of the reference mission's bar". The reference
+    itself had signed off at about 90%.</dd>
+    <dt>What we tried</dt><dd>A bar audit a month later: every mission not in active work scored blind, one round each,
+    with the same templated brief, against the newer, higher bar set by two rebuilt missions.</dd>
+    <dt>What happened</dt><dd>All 13 came back NOT YET, from 27 to 56 out of 100. The old reference mission scored 31.</dd>
+    <dt>The rule</dt><dd class="rule-line">An AI critic's number only compares within one brief and one bar. When the bar
+    moves, re-audit everything with fixed cameras before trusting old passes.</dd>
+  </dl>
+</article>
+<div class="tablewrap"><table>
+<thead><tr><th>Bar item</th><th>What it checks</th></tr></thead>
+<tbody>
+<tr><td>B1</td><td>Painted close-range rock and ground at the player's seat</td></tr>
+<tr><td>B2</td><td>No tiled or repeated courses</td></tr>
+<tr><td>B3</td><td>Composed clusters, not rows</td></tr>
+<tr><td>B4</td><td>No bald or flat fill</td></tr>
+</tbody></table></div>
+<div class="pair">
+  <figure><img src="img/audit_orchard.jpg" alt="Orchard trees planted in perfect grid rows" loading="lazy"><figcaption><b>B3 fail</b> Orchards in grid rows: a loop, not a hand.</figcaption></figure>
+  <figure><img src="img/audit_loom.jpg" alt="A storm loom machine built from flat primitive shapes" loading="lazy"><figcaption><b>Reference mission</b> Its loom, built from flat primitives, scored 31.</figcaption></figure>
+</div>
+<p>The audit's pattern across every mission: <strong>procedural generation without hand placement</strong>
+(window rings stamped by a loop, props in radial rows, trees at even density) and <strong>ground built to be
+seen from high up</strong> that falls apart at the player's seat. Both are easy traps when code builds your
+levels. See <a href="levels.html">Levels</a>.</p>
+
+<h2 class="gold">A critic checklist you can copy</h2>
+<ul>
+  <li>Set the cap (6) and tell the critic which round it is.</li>
+  <li>Brief blind for looks: name, frames, concept, round. Plus the accepted known limits.</li>
+  <li>Send the frozen shots <em>and</em> full frames from a real window flying the whole mission.</li>
+  <li>Ask for the cause every round, not just the gap.</li>
+  <li>Check your own frames first. If they fail your own check, don't spend a round on them.</li>
+  <li>Two rounds at one score: stop and change the method.</li>
+  <li>Re-audit when the bar moves.</li>
+</ul>
+
+<div class="pager"><a href="rules.html">&larr; Memory, rules and models</a><a href="reviews.html">Review pages &rarr;</a></div>
+</main>
+<footer>Wizard War Hero field notes · December 2026</footer>
+</body>
+</html>

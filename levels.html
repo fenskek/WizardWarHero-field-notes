@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levels you fly inside · Wizard War Hero field notes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="sheet">
+<header class="topbar">
+  <a class="home" href="index.html">Wizard War Hero · Field Notes</a>
+  <nav aria-label="Topics">
+    <a href="index.html">Start</a>
+    <span class="navgroup"><span class="navlabel">The game</span> <a href="story.html">Story</a> <a href="missions.html">Missions</a> <a href="limits.html">Known limits</a> <a href="next.html">Next</a></span>
+    <span class="navgroup"><span class="navlabel">The method</span> <a href="sessions.html">Sessions</a> <a href="rules.html">Memory &amp; rules</a> <a href="critic.html">Critic</a> <a href="reviews.html">Review pages</a> <a href="tripo.html">Tripo</a> <a href="testing.html">Testing</a> <a href="art.html">Art</a> <a href="levels.html" aria-current="page">Levels</a> <a href="audio.html">Audio</a> <a href="words.html">Words</a></span>
+  </nav>
+</header>
+
+<h1>Levels You Fly Inside</h1>
+<p class="kicker">Broom-scale gaps, a ceiling with teeth, and building from the camera out</p>
+
+<p class="lede">The biggest level-design lesson came early and kept coming back. Code-built maps
+default to big open terrain seen from above. A flying game built that way makes the player "zoom over
+the top like a spy plane", and all the art in the world doesn't help when nothing is close enough to see.</p>
+
+<article class="lesson tried" id="inside">
+  <div class="head"><h3>Fly inside the stage, not over it</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Landmarks a kilometre wide, seen from above, with no reason to come close. One mission's test pilot won by
+    flying 418-630 m above the canyon rim; on another, bombers flew 140-170 m over a 1.1 km bowl and the flak was a token.</dd>
+    <dt>What we tried</dt><dd>Every map gets broom-scale gaps (arches, gaps between stacks, the space under piers, clefts, at
+    30-80 m); a <strong>ceiling with teeth</strong> (guns, a storm deck, beams or weather above the stage that the player hears
+    and sees before it bites); the action and the rewards down among the structures; something within 20-40 m of the broom
+    every few seconds.</dd>
+    <dt>The rule</dt><dd class="rule-line">If the player can win from above, the level is a postcard, not a stage. Critic
+    screenshots come from the flight line inside it.</dd>
+  </dl>
+</article>
+<div class="pair">
+  <figure><img src="img/vael_before.jpg" alt="White box houses on a flat green hill seen from high above the sea" loading="lazy"><figcaption><b>Over it</b> Port Vael, October: seen from the air.</figcaption></figure>
+  <figure><img src="img/town_after.jpg" alt="A rider flying low between painted houses down a street" loading="lazy"><figcaption><b>Inside it</b> The rebuilt town at rooftop height.</figcaption></figure>
+</div>
+
+<article class="lesson tried" id="water">
+  <div class="head"><h3>Not every mission over open water</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Kyle: "I don't want every mission where I'm just fighting over a giant body of water." He also found one
+    open-water courier mission confusing: "I'm already confused on what to do."</dd>
+    <dt>What we tried</dt><dd>That mission became a storm's corkscrew tunnel only: no land or sea built under it, the whole job
+    a winding climb breaking six storm looms, with two named aces as the only enemy fliers.</dd>
+    <dt>What happened</dt><dd>It was the first mission to pass the critic, and the analysis later said why: "the level <em>is</em>
+    the enclosure".</dd>
+    <dt>The rule</dt><dd class="rule-line">Pick a setting whose job is obvious from the place itself (a tunnel only goes up).
+    Make the goal the loudest thing on screen.</dd>
+  </dl>
+</article>
+<div class="pair">
+  <figure><img src="img/start_before.jpg" alt="A mission start over empty open sea" loading="lazy"><figcaption><b>Before</b> A start over empty sea.</figcaption></figure>
+  <figure><img src="img/start_after.jpg" alt="The same start with sea stacks in the foreground" loading="lazy"><figcaption><b>After</b> Something close to the broom from the first second.</figcaption></figure>
+</div>
+
+<article class="lesson tried" id="order">
+  <div class="head"><h3>Why the maps didn't pass: the build order</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Five maps in a row stopped at round 6, NOT YET. Reading every verdict side by side, none of the causes
+    were textures. They were the order things were built in: terrain first; props built for 100 m and flown past at 10-40 m;
+    paint that doesn't follow form; encounters at fixed world spots; patching one gap per round.</dd>
+    <dt>What we tried</dt><dd>A new build order (<code>docs/pipeline/levels.md</code>).</dd>
+    <dt>The rule</dt><dd class="rule-line">Build from the camera out, not from the terrain up.</dd>
+  </dl>
+</article>
+<ol>
+  <li><strong>Block out the route from the player's seat</strong>, with its own critic gate on layout only: structure fills about
+  60% of the frame, broom-scale gaps, a visible boundary.</li>
+  <li><strong>Paint over</strong> 2-3 seat frames with an image model to get the target look for those exact cameras.</li>
+  <li><strong>Build a kit for the closest camera</strong>, with real meshes for overhangs, never the heightfield.</li>
+  <li><strong>Place encounters relative to the player's line</strong>, not at fixed world spots.</li>
+  <li><strong>Dress last.</strong></li>
+</ol>
+<div class="pair">
+  <figure><img src="img/m04_blockout.jpg" alt="A siege camp blockout from the player's seat" loading="lazy"><figcaption><b>Blockout</b> The camp from the seat.</figcaption></figure>
+  <figure><img src="img/m04_paintover.jpg" alt="An image-model paint-over of the same frame, richer and darker" loading="lazy"><figcaption><b>Paint-over</b> The target for that camera.</figcaption></figure>
+</div>
+<figure><img src="img/m04_r6.jpg" alt="The build at critic round 6 with a large foreground object blocking the view" loading="lazy"><figcaption>Round 6 of the same camp: the paint-over promised more than the build delivered, and a foreground prop now blocks the camera. The build order came out of failures like this one.</figcaption></figure>
+
+<article class="lesson tried" id="side-routes">
+  <div class="head"><h3>Small versions of big moments fail</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>A side route behind a waterfall was meant to be a "fly under the water" moment. From the approach it was a pale
+    strip a tenth of the screen wide, with no visible opening and no marker, entered sideways for a few seconds. Claude had
+    recommended an even smaller rebuild (160 m, 2.4 s) because it was cheap.</dd>
+    <dt>What happened</dt><dd>Kyle cut it: "This is not the cool, fly under the water moment you think it is. It would need to be a
+    shortcut through a cave or something to that level to get that feeling."</dd>
+    <dt>The rule</dt><dd class="rule-line">Check an optional route from the approach: is the way in across the player's line of
+    flight, seen head-on for several seconds, marked in the game's own signs, long enough to feel like somewhere? If the cheap
+    version fails, offer full size or a cut, never smaller.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="collision">
+  <div class="head"><h3>Art density versus collision</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>Stone courses dressed onto a cliff carried 4,226 collision boxes. With them on, the automated campaign test
+    failed 0 of 5 in every variant across eight runs; off, it passed first time. The pilot and the AI steer around every box near
+    the fight.</dd>
+    <dt>The rule</dt><dd class="rule-line">Design collision with the kit, not after it. Dressing near the action is either
+    collision-free or part of the planned flight space.</dd>
+  </dl>
+</article>
+
+<article class="lesson tried" id="procedural">
+  <div class="head"><h3>Procedural placement reads as procedural</h3><span class="tag tried">Tried</span></div>
+  <dl>
+    <dt>Problem</dt><dd>The bar audit found the same fault on almost every map: window rings stamped by a loop, props in radial rows,
+    orchards in grid rows, one pine stamped at even density, terraces ruler-straight.</dd>
+    <dt>The rule</dt><dd class="rule-line">Code places, a hand composes: clusters with a focal piece, breaks in every row,
+    varied spacing. If the loop is visible from the seat, the map isn't done.</dd>
+  </dl>
+</article>
+<div class="pair">
+  <figure><img src="img/m14_before.jpg" alt="A flat pale valley with lone trees" loading="lazy"><figcaption><b>Before</b> Flat ground, lone trees.</figcaption></figure>
+  <figure><img src="img/m14_after.jpg" alt="The same valley with a stone viaduct and a boulder in front" loading="lazy"><figcaption><b>After</b> A composed foreground.</figcaption></figure>
+</div>
+
+<article class="lesson totry" id="hero-first">
+  <div class="head"><h3>Get one hero piece right before populating the map</h3><span class="tag totry">To try</span></div>
+  <dl>
+    <dt>The idea</dt><dd>From another project's lessons: finish one landmark to the final bar before building the rest. It was
+    declined here as too late in the schedule. If you're starting out, try it first.</dd>
+  </dl>
+</article>
+
+<div class="pager"><a href="art.html">&larr; Art direction</a><a href="audio.html">Audio &rarr;</a></div>
+</main>
+<footer>Wizard War Hero field notes · December 2026</footer>
+</body>
+</html>
